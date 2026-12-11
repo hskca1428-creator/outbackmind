@@ -360,6 +360,7 @@
     }
   </style>
   <link rel="stylesheet" href="/css/offline.css" />
+  <link rel="stylesheet" href="/css/towing.css" />
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
@@ -419,7 +420,7 @@
     <div id="offlineBanner" class="offline-banner" role="note" hidden>
       <svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg>
       <div>
-        <p><strong>You are offline.</strong> New AI answers, trip plans and checklists need signal. The Emergency screen, the Guides, the built-in Checklists and everything saved on this phone (questions, plans, ticks) work without signal, and Ask searches the saved guides.</p>
+        <p><strong>You are offline.</strong> New AI answers, trip plans and checklists need signal. The Emergency screen, the Guides, the Towing calculator, the built-in Checklists and everything saved on this phone (questions, plans, ticks and towing setups) work without signal, and Ask searches the saved guides.</p>
         <a class="offline-cta" href="#emergency">Open the Emergency screen</a>
         <a class="offline-cta offline-cta-alt" href="#guides">Browse offline guides</a>
       </div>
@@ -446,7 +447,7 @@
     </section>
 
     <nav id="homeFallback" class="home-fallback" aria-label="NomadMate screens" hidden>
-      <a class="btn-primary" href="#ask">Ask</a><a class="btn-secondary" href="#plans">Trip plans</a><a class="btn-secondary" href="#guides">Guides</a><a class="btn-secondary" href="#checklists">Checklists</a><a class="btn-secondary" href="#settings">Saved</a>
+      <a class="btn-primary" href="#ask">Ask</a><a class="btn-secondary" href="#plans">Trip plans</a><a class="btn-secondary" href="#guides">Guides</a><a class="btn-secondary" href="#checklists">Checklists</a><a class="btn-secondary" href="#towing">Towing</a><a class="btn-secondary" href="#settings">Saved</a>
     </nav>
 
     <div id="iosNoteHome"></div>
@@ -571,6 +572,170 @@
   </div>
 </section>
 
+<section id="view-towing" class="guides-view towing-view" aria-labelledby="towingTitle" hidden>
+  <div class="wrap">
+    <a class="back-link back-home" href="#" id="backHomeTowing"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg>Back to NomadMate</a>
+    <h1 id="towingTitle" tabindex="-1">Towing</h1>
+    <p class="tow-intro" id="towIntro">Work out whether this trip's load sits under the ratings on your plates and in your manuals. The result is a guide only. Weigh at a weighbridge before you rely on it.</p>
+    <aside class="tow-caveat" id="towCaveat" role="note">
+      <h2 id="towCaveatTitle">This is a guide only</h2>
+      <p id="towCaveatText">This is a guide only. The result is a guide, not a certificate, and not legal or engineering advice. Check the figures on your vehicle and van plates, the compliance plate and the owner's manuals. Weigh the packed vehicle and van at a weighbridge, or with a calibrated mobile service, before you rely on the numbers. Rules vary by state and territory. Manufacturer ratings, a lower towbar or coupling rating, and tyre ratings all apply: the lowest relevant figure is the one that counts. Figures and quotations from government sources on this screen were last reviewed on 11 December 2026, Australia/Sydney time, and can change.</p>
+    </aside>
+    <form id="towForm" class="tow-form" action="#" method="get">
+      <fieldset>
+        <legend id="towSecSetup">This setup</legend>
+        <div class="tow-field tow-span">
+          <label id="towNameLabel" for="towName">Setup name</label>
+          <input id="towName" name="name" type="text" maxlength="60" autocomplete="off" />
+          <p class="tow-hint" id="towNameHint">For example, the ute and the van.</p>
+        </div>
+        <div class="tow-field tow-span">
+          <label id="towSavedHeading" for="towSetupSelect">Saved setups on this phone</label>
+          <select id="towSetupSelect">
+            <option value="">Choose a saved setup</option>
+          </select>
+        </div>
+        <div class="tow-actions">
+          <button type="button" class="btn-secondary" id="towLoad">Load</button>
+          <button type="button" class="btn-secondary" id="towDelete">Delete</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend id="towSecVehicle">Tow vehicle ratings</legend>
+        <div class="tow-grid">
+        <div class="tow-field" id="wrap_veh_tare">
+          <label id="tow_veh_tareLabel" for="tow_veh_tare">Vehicle tare</label>
+          <input id="tow_veh_tare" name="veh_tare" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_veh_tareHint">Empty or handbook tare, in kilograms. Optional if you have a weighbridge mass for the unhitched vehicle.</p>
+        </div>
+        <div class="tow-field" id="wrap_veh_gvm">
+          <label id="tow_veh_gvmLabel" for="tow_veh_gvm">GVM</label>
+          <input id="tow_veh_gvm" name="veh_gvm" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_veh_gvmHint">Gross vehicle mass: the most the loaded vehicle may weigh, including the tow-ball mass once hitched.</p>
+        </div>
+        <div class="tow-field" id="wrap_veh_gcm">
+          <label id="tow_veh_gcmLabel" for="tow_veh_gcm">GCM</label>
+          <input id="tow_veh_gcm" name="veh_gcm" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_veh_gcmHint">Gross combination mass, if the manufacturer supplies one: the most the loaded vehicle and van may weigh together.</p>
+        </div>
+        <div class="tow-field" id="wrap_veh_tow_cap">
+          <label id="tow_veh_tow_capLabel" for="tow_veh_tow_cap">Braked towing capacity</label>
+          <input id="tow_veh_tow_cap" name="veh_tow_cap" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_veh_tow_capHint">The most the vehicle maker says you may tow, for a braked trailer. Use the figure in the owner's manual.</p>
+        </div>
+        <div class="tow-field" id="wrap_veh_tbm_limit">
+          <label id="tow_veh_tbm_limitLabel" for="tow_veh_tbm_limit">Vehicle tow-ball limit</label>
+          <input id="tow_veh_tbm_limit" name="veh_tbm_limit" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_veh_tbm_limitHint">The most tow-ball mass the vehicle is rated to carry. Check the manual. Do not exceed the lowest of the vehicle, towbar and coupling limits.</p>
+        </div>
+        <div class="tow-field" id="wrap_veh_towbar">
+          <label id="tow_veh_towbarLabel" for="tow_veh_towbar">Towbar or coupling rating</label>
+          <input id="tow_veh_towbar" name="veh_towbar" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_veh_towbarHint">Optional. The rated capacity of the towbar or coupling if it is lower than the vehicle's towing capacity.</p>
+        </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend id="towSecVan">Caravan or trailer ratings</legend>
+        <div class="tow-grid">
+        <div class="tow-field" id="wrap_van_tare">
+          <label id="tow_van_tareLabel" for="tow_van_tare">Van tare</label>
+          <input id="tow_van_tare" name="van_tare" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_van_tareHint">The van with no load, as on the plate. Water and waste tanks that are not needed for transport are usually empty in tare.</p>
+        </div>
+        <div class="tow-field" id="wrap_van_atm">
+          <label id="tow_van_atmLabel" for="tow_van_atm">ATM</label>
+          <input id="tow_van_atm" name="van_atm" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_van_atmHint">Aggregate trailer mass: the most the fully loaded van may weigh, unhitched, including the mass that will sit on the tow ball.</p>
+        </div>
+        <div class="tow-field" id="wrap_van_gtm">
+          <label id="tow_van_gtmLabel" for="tow_van_gtm">GTM</label>
+          <input id="tow_van_gtm" name="van_gtm" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_van_gtmHint">Gross trailer mass: the most the loaded van may weigh on its own tyres when it is hitched, not including the mass on the tow ball.</p>
+        </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend id="towSecTrip">This trip, estimated</legend>
+        <div class="tow-grid">
+        <div class="tow-field" id="wrap_trip_veh_load">
+          <label id="tow_trip_veh_loadLabel" for="tow_trip_veh_load">Load in the vehicle</label>
+          <input id="tow_trip_veh_load" name="trip_veh_load" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_trip_veh_loadHint">People, fuel, gear and accessories above tare, in kilograms. Used if you have not entered a weighbridge mass for the unhitched vehicle.</p>
+        </div>
+        <div class="tow-field" id="wrap_trip_van_load">
+          <label id="tow_trip_van_loadLabel" for="tow_trip_van_load">Load in the van</label>
+          <input id="tow_trip_van_load" name="trip_van_load" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_trip_van_loadHint">Everything above tare: water, gas, food, clothes and extras. Used if you have not entered a weighbridge mass for the unhitched van.</p>
+        </div>
+        <div class="tow-field" id="wrap_trip_tbm">
+          <label id="tow_trip_tbmLabel" for="tow_trip_tbm">Tow-ball mass (TBM)</label>
+          <input id="tow_trip_tbm" name="trip_tbm" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_trip_tbmHint">Measured on a ball scale, or your best estimate. Needed to check GVM once hitched, GTM on the van's wheels, and the 5 to 10 percent loading guide.</p>
+        </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend id="towSecWeighbridge">Weighbridge (optional)</legend>
+        <div class="tow-grid">
+        <div class="tow-field" id="wrap_wb_veh_unhitched">
+          <label id="tow_wb_veh_unhitchedLabel" for="tow_wb_veh_unhitched">Vehicle, unhitched</label>
+          <input id="tow_wb_veh_unhitched" name="wb_veh_unhitched" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_wb_veh_unhitchedHint">Weighbridge mass of the loaded vehicle without the van.</p>
+        </div>
+        <div class="tow-field" id="wrap_wb_veh_hitched">
+          <label id="tow_wb_veh_hitchedLabel" for="tow_wb_veh_hitched">Vehicle, hitched</label>
+          <input id="tow_wb_veh_hitched" name="wb_veh_hitched" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_wb_veh_hitchedHint">Weighbridge mass of the loaded vehicle with the van hitched. This should stay under GVM.</p>
+        </div>
+        <div class="tow-field" id="wrap_wb_van_unhitched">
+          <label id="tow_wb_van_unhitchedLabel" for="tow_wb_van_unhitched">Van, unhitched</label>
+          <input id="tow_wb_van_unhitched" name="wb_van_unhitched" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_wb_van_unhitchedHint">Weighbridge mass of the loaded van on its jockey wheel, unhitched. This should stay under ATM.</p>
+        </div>
+        <div class="tow-field" id="wrap_wb_van_hitched">
+          <label id="tow_wb_van_hitchedLabel" for="tow_wb_van_hitched">Van on its wheels, hitched</label>
+          <input id="tow_wb_van_hitched" name="wb_van_hitched" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_wb_van_hitchedHint">Weighbridge mass through the van's tyres only, with the van hitched. This should stay under GTM.</p>
+        </div>
+        <div class="tow-field" id="wrap_wb_tbm">
+          <label id="tow_wb_tbmLabel" for="tow_wb_tbm">Tow-ball mass, measured</label>
+          <input id="tow_wb_tbm" name="wb_tbm" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_wb_tbmHint">Mass on a ball scale. If you enter this, it is used instead of the estimated TBM.</p>
+        </div>
+        <div class="tow-field" id="wrap_wb_combo">
+          <label id="tow_wb_comboLabel" for="tow_wb_combo">Combination, hitched</label>
+          <input id="tow_wb_combo" name="wb_combo" type="number" inputmode="decimal" min="0" step="1" />
+          <p class="tow-hint" id="tow_wb_comboHint">Weighbridge mass of the loaded vehicle and van together. This should stay under GCM, if one is supplied.</p>
+        </div>
+        </div>
+      </fieldset>
+      <p class="tow-form-msg" id="towFormMsg" role="status" hidden></p>
+      <div class="tow-actions">
+        <button type="submit" class="btn-primary" id="towWorkOut">Work out</button>
+        <button type="button" class="btn-secondary" id="towSave">Save this setup</button>
+        <button type="button" class="btn-secondary" id="towClear">Clear the form</button>
+      </div>
+    </form>
+    <h2 id="towSecResults">Results</h2>
+    <div id="towResults" hidden></div>
+    <h2 id="towSecPayload">Payload remaining</h2>
+    <div id="towPayload" hidden></div>
+    <aside class="tow-caveat" id="towCaveatFoot" role="note">
+      <h2 id="towCaveatTitle2">This is a guide only</h2>
+      <p id="towCaveatText2">This is a guide only. The result is a guide, not a certificate, and not legal or engineering advice. Check the figures on your vehicle and van plates, the compliance plate and the owner's manuals. Weigh the packed vehicle and van at a weighbridge, or with a calibrated mobile service, before you rely on the numbers. Rules vary by state and territory. Manufacturer ratings, a lower towbar or coupling rating, and tyre ratings all apply: the lowest relevant figure is the one that counts. Figures and quotations from government sources on this screen were last reviewed on 11 December 2026, Australia/Sydney time, and can change.</p>
+    </aside>
+    <h2 id="towSecSources">Sources</h2>
+    <ul id="towSourcesList">
+      <li><a href="https://www.transport.nsw.gov.au/roadsafety/road-users/drivers/caravans" rel="noopener noreferrer" target="_blank">Transport for NSW: Caravans</a><span> — Definitions of ATM, GTM, tare, tow-ball mass, GVM and GCM, and the rule that the loaded van must not exceed the lowest of the relevant ratings. Last reviewed 2026-12-11.</span></li>
+      <li><a href="https://www.nsw.gov.au/topics/roads-safety-and-rules/vehicle-safety-and-compliance/towing-a-caravan" rel="noopener noreferrer" target="_blank">NSW Government: Towing a trailer or caravan</a><span> — The 5 to 10 percent coupling-load general rule, towing ratio (lowest of the ratings), NSW trailer brake bands, and the 100 km/h note when GVM or GCM is over 4.5 tonnes. Last reviewed 2026-12-11.</span></li>
+      <li><a href="https://www.infrastructure.gov.au/department/media/publications/vehicle-standards-bulletin-1-revision-6-trailers-aggregate-trailer-mass-45-tonnes-or-less" rel="noopener noreferrer" target="_blank">Vehicle Standards Bulletin 1 (Revision 6), August 2026</a><span> — Federal guidance for trailers with an aggregate trailer mass of 4.5 tonnes or less, under the Road Vehicle Standards legislation. The Australian Design Rules take precedence if they differ. Last reviewed 2026-12-11.</span></li>
+      <li><a href="https://www.nhvr.gov.au/about-us/who-we-are/what-is-a-heavy-vehicle" rel="noopener noreferrer" target="_blank">National Heavy Vehicle Regulator: What is a heavy vehicle?</a><span> — A heavy vehicle is one with a GVM or ATM of more than 4.5 tonnes, as defined in the Heavy Vehicle National Law. Last reviewed 2026-12-11.</span></li>
+      <li><a href="https://www.nhvr.gov.au/road-access/mass-and-dimension/mass-limits/manufacturers-mass-limits" rel="noopener noreferrer" target="_blank">National Heavy Vehicle Regulator: Manufacturer’s mass limits</a><span> — A vehicle must not be operated above the manufacturer's GVM or GCM, or above a component rating. Last reviewed 2026-12-11.</span></li>
+      <li><a href="https://www.caravanindustry.com.au/insights-campaigns/industry-data-stories/one-dot/" rel="noopener noreferrer" target="_blank">Caravan Industry Association of Australia: One Dot (registrations as at 31 January 2026)</a><span> — Industry context only, not a legal limit: Australia had 972,070 registered recreational vehicles on 31 January 2026. Last reviewed 2026-12-11.</span></li>
+    </ul>
+  </div>
+</section>
 <section id="view-emergency" class="emergency-view" aria-labelledby="emergencyTitle" hidden>
   <div class="wrap">
     <a class="back-link" href="#" id="backHome"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Back to NomadMate</a>
@@ -663,6 +828,8 @@
 <script src="/js/home.js"></script>
 <script src="/js/queue.js"></script>
 <script src="/js/queue-ui.js"></script>
+<script src="/js/towing-calc.js"></script>
+<script src="/js/towing-ui.js"></script>
 <script src="/js/app.js"></script>
 </body>
 </html>

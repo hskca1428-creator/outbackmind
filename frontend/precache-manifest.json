@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "0f849e83d998",
-  "built_at": "2026-11-25T09:10:44Z",
+  "version": "58c60fbd07a2",
+  "built_at": "2026-12-11T11:33:15Z",
   "content_reviewed_from": "2026-11-18",
-  "content_reviewed_to": "2026-11-18",
+  "content_reviewed_to": "2026-12-11",
   "draft_items": [],
   "files": [
     {
@@ -15,8 +15,8 @@
     {
       "url": "/config/home.json",
       "path": "config/home.json",
-      "hash": "ed2707ab6793bc94",
-      "size": 2114
+      "hash": "2bbb6785d21f146b",
+      "size": 2339
     },
     {
       "url": "/config/nav.json",
@@ -25,10 +25,22 @@
       "size": 1075
     },
     {
+      "url": "/config/towing.json",
+      "path": "config/towing.json",
+      "hash": "10c00d96767a02bf",
+      "size": 18622
+    },
+    {
       "url": "/css/offline.css",
       "path": "css/offline.css",
-      "hash": "d46cf33ab250c312",
-      "size": 41164
+      "hash": "4095747200826341",
+      "size": 41231
+    },
+    {
+      "url": "/css/towing.css",
+      "path": "css/towing.css",
+      "hash": "c5181e2002f0f93b",
+      "size": 4036
     },
     {
       "url": "/data/checklists.json",
@@ -45,8 +57,8 @@
     {
       "url": "/data/knowledge.json",
       "path": "data/knowledge.json",
-      "hash": "6a0c6040b6d4cba4",
-      "size": 134902
+      "hash": "ef1831e26872879a",
+      "size": 137245
     },
     {
       "url": "/data/settings.json",
@@ -111,14 +123,14 @@
     {
       "url": "/",
       "path": "index.html",
-      "hash": "f74a47e818db7b3d",
-      "size": 30170
+      "hash": "5191f31e2439f573",
+      "size": 44941
     },
     {
       "url": "/index.html",
       "path": "index.html",
-      "hash": "f74a47e818db7b3d",
-      "size": 30170
+      "hash": "5191f31e2439f573",
+      "size": 44941
     },
     {
       "url": "/js/app.js",
@@ -129,8 +141,8 @@
     {
       "url": "/js/boot.js",
       "path": "js/boot.js",
-      "hash": "352e4aece64a4a6a",
-      "size": 1291
+      "hash": "7837f099848aa36d",
+      "size": 1331
     },
     {
       "url": "/js/checklists.js",
@@ -159,8 +171,8 @@
     {
       "url": "/js/home.js",
       "path": "js/home.js",
-      "hash": "6a522c76d724421d",
-      "size": 8884
+      "hash": "c30f20cc64f2ab74",
+      "size": 8910
     },
     {
       "url": "/js/offline-page.js",
@@ -171,8 +183,8 @@
     {
       "url": "/js/offline.js",
       "path": "js/offline.js",
-      "hash": "61f4da8570df5cf0",
-      "size": 16317
+      "hash": "5518a21100bc24a3",
+      "size": 16656
     },
     {
       "url": "/js/print.js",
@@ -209,6 +221,18 @@
       "path": "js/store.js",
       "hash": "778b3a001a7d550b",
       "size": 22382
+    },
+    {
+      "url": "/js/towing-calc.js",
+      "path": "js/towing-calc.js",
+      "hash": "b12f47b425145896",
+      "size": 10044
+    },
+    {
+      "url": "/js/towing-ui.js",
+      "path": "js/towing-ui.js",
+      "hash": "8d9d4b565ec7a7ba",
+      "size": 13869
     },
     {
       "url": "/manifest.webmanifest",

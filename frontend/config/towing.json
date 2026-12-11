@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "note": "Towing, weight and payload calculator. Edit wording, thresholds and help here; the maths lives in js/towing-calc.js. Regulatory figures below are dated and cited. Do not invent new legal limits in code.",
+  "figures_reviewed": "2026-12-11",
+  "enabled": true,
+  "storage_key": "om_towing_setups_v1",
+  "max_setups": 10,
+  "max_name_chars": 60,
+  "max_mass_kg": 20000,
+  "near_limit_percent": 95,
+  "near_limit_note": "A result is marked near the limit when it is at or above this percentage of the rating, but still not over. This warning band is a NomadMate setting, not a legal threshold.",
+  "tbm_band": {
+    "min_percent": 5,
+    "max_percent": 10,
+    "kind": "general_rule",
+    "last_reviewed": "2026-12-11",
+    "source_name": "NSW Government: Towing a trailer or caravan",
+    "source_url": "https://www.nsw.gov.au/topics/roads-safety-and-rules/vehicle-safety-and-compliance/towing-a-caravan",
+    "text": "As a general rule, about 5 to 10 percent of the total mass of the trailer plus load should be supported by the vehicle through the coupling, with the drawbar level or slightly nose down. This is NSW government guidance, not a substitute for the rated tow-ball limit on your vehicle, towbar or coupling. Other states may word this differently.",
+    "status": "approved"
+  },
+  "heavy_vehicle": {
+    "threshold_kg": 4500,
+    "last_reviewed": "2026-12-11",
+    "source_name": "National Heavy Vehicle Regulator: What is a heavy vehicle?",
+    "source_url": "https://www.nhvr.gov.au/about-us/who-we-are/what-is-a-heavy-vehicle",
+    "text": "Under the Heavy Vehicle National Law, a heavy vehicle is one with a GVM or ATM of more than 4.5 tonnes. If your van's ATM, or your vehicle's GVM, is over this figure, extra heavy-vehicle rules can apply. The National Heavy Vehicle Law has not commenced in Western Australia or the Northern Territory, but it can still apply when a vehicle from those places travels into a participating state or territory.",
+    "status": "approved"
+  },
+  "nsw_speed_note": {
+    "threshold_kg": 4500,
+    "last_reviewed": "2026-12-11",
+    "source_name": "NSW Government: Towing a trailer or caravan",
+    "source_url": "https://www.nsw.gov.au/topics/roads-safety-and-rules/vehicle-safety-and-compliance/towing-a-caravan",
+    "text": "In NSW, a driver towing a single trailer must not exceed 100 km/h if the towing vehicle's GVM is over 4.5 tonnes, or if the vehicle and trailer combination's GCM is over 4.5 tonnes, even if a higher speed is signed. Always also follow the manufacturer's limits. This is an NSW rule. Check the roads authority in each state you travel through.",
+    "status": "approved"
+  },
+  "nsw_brakes": {
+    "last_reviewed": "2026-12-11",
+    "source_name": "NSW Government: Towing a trailer or caravan",
+    "source_url": "https://www.nsw.gov.au/topics/roads-safety-and-rules/vehicle-safety-and-compliance/towing-a-caravan",
+    "bands": [
+      {
+        "max_gtm_kg": 750,
+        "text": "In NSW, a trailer with a GTM of 0 to 750 kg needs no brakes. If brakes are fitted, they must still comply."
+      },
+      {
+        "min_gtm_kg": 751,
+        "max_gtm_kg": 2000,
+        "text": "In NSW, a trailer with a GTM of 751 to 2,000 kg needs an efficient braking system on both wheels of at least one axle."
+      },
+      {
+        "min_gtm_kg": 2001,
+        "max_gtm_kg": 4500,
+        "text": "In NSW, a trailer with a GTM of 2,001 to 4,500 kg needs an efficient braking system on all wheels. A trailer with a GTM over 2.0 tonnes must also have an automatic breakaway system, and the brakes must be operable from the driver's seat."
+      }
+    ],
+    "preamble": "These brake bands are NSW government figures, reviewed on 11 December 2026. They are a guide to what that source says, not a check that your van actually has the right brakes. Rules vary by state.",
+    "status": "approved"
+  },
+  "screen": {
+    "title": "Towing",
+    "tab_title": "Towing | NomadMate by OutbackMind",
+    "intro": "Work out whether this trip's load sits under the ratings on your plates and in your manuals. The result is a guide only. Weigh at a weighbridge before you rely on it.",
+    "work_out": "Work out",
+    "save": "Save this setup",
+    "load": "Load",
+    "delete": "Delete",
+    "clear": "Clear the form",
+    "saved_heading": "Saved setups on this phone",
+    "saved_empty": "No setups saved on this phone yet.",
+    "saved_full": "You already have the maximum number of saved setups. Delete one to save another.",
+    "need_name": "Give this setup a short name before saving.",
+    "need_ratings": "Enter the ratings from your plates or manuals, then add this trip's loads or weighbridge figures.",
+    "invalid_mass": "Masses must be numbers in kilograms, zero or more, and not above the maximum allowed in the settings.",
+    "gtm_above_atm": "The GTM you entered is higher than the ATM. GTM is usually lower than ATM, because ATM includes the mass on the tow ball. Check both figures on the van plate.",
+    "sections": {
+      "setup": "This setup",
+      "vehicle": "Tow vehicle ratings",
+      "van": "Caravan or trailer ratings",
+      "trip": "This trip, estimated",
+      "weighbridge": "Weighbridge (optional)",
+      "results": "Results",
+      "payload": "Payload remaining",
+      "sources": "Sources"
+    },
+    "setup_name_label": "Setup name",
+    "setup_name_hint": "For example, the ute and the van.",
+    "fields": {
+      "veh_tare": {
+        "label": "Vehicle tare",
+        "hint": "Empty or handbook tare, in kilograms. Optional if you have a weighbridge mass for the unhitched vehicle."
+      },
+      "veh_gvm": {
+        "label": "GVM",
+        "hint": "Gross vehicle mass: the most the loaded vehicle may weigh, including the tow-ball mass once hitched."
+      },
+      "veh_gcm": {
+        "label": "GCM",
+        "hint": "Gross combination mass, if the manufacturer supplies one: the most the loaded vehicle and van may weigh together."
+      },
+      "veh_tow_cap": {
+        "label": "Braked towing capacity",
+        "hint": "The most the vehicle maker says you may tow, for a braked trailer. Use the figure in the owner's manual."
+      },
+      "veh_tbm_limit": {
+        "label": "Vehicle tow-ball limit",
+        "hint": "The most tow-ball mass the vehicle is rated to carry. Check the manual. Do not exceed the lowest of the vehicle, towbar and coupling limits."
+      },
+      "veh_towbar": {
+        "label": "Towbar or coupling rating",
+        "hint": "Optional. The rated capacity of the towbar or coupling if it is lower than the vehicle's towing capacity."
+      },
+      "van_tare": {
+        "label": "Van tare",
+        "hint": "The van with no load, as on the plate. Water and waste tanks that are not needed for transport are usually empty in tare."
+      },
+      "van_atm": {
+        "label": "ATM",
+        "hint": "Aggregate trailer mass: the most the fully loaded van may weigh, unhitched, including the mass that will sit on the tow ball."
+      },
+      "van_gtm": {
+        "label": "GTM",
+        "hint": "Gross trailer mass: the most the loaded van may weigh on its own tyres when it is hitched, not including the mass on the tow ball."
+      },
+      "trip_veh_load": {
+        "label": "Load in the vehicle",
+        "hint": "People, fuel, gear and accessories above tare, in kilograms. Used if you have not entered a weighbridge mass for the unhitched vehicle."
+      },
+      "trip_van_load": {
+        "label": "Load in the van",
+        "hint": "Everything above tare: water, gas, food, clothes and extras. Used if you have not entered a weighbridge mass for the unhitched van."
+      },
+      "trip_tbm": {
+        "label": "Tow-ball mass (TBM)",
+        "hint": "Measured on a ball scale, or your best estimate. Needed to check GVM once hitched, GTM on the van's wheels, and the 5 to 10 percent loading guide."
+      },
+      "wb_veh_unhitched": {
+        "label": "Vehicle, unhitched",
+        "hint": "Weighbridge mass of the loaded vehicle without the van."
+      },
+      "wb_veh_hitched": {
+        "label": "Vehicle, hitched",
+        "hint": "Weighbridge mass of the loaded vehicle with the van hitched. This should stay under GVM."
+      },
+      "wb_van_unhitched": {
+        "label": "Van, unhitched",
+        "hint": "Weighbridge mass of the loaded van on its jockey wheel, unhitched. This should stay under ATM."
+      },
+      "wb_van_hitched": {
+        "label": "Van on its wheels, hitched",
+        "hint": "Weighbridge mass through the van's tyres only, with the van hitched. This should stay under GTM."
+      },
+      "wb_tbm": {
+        "label": "Tow-ball mass, measured",
+        "hint": "Mass on a ball scale. If you enter this, it is used instead of the estimated TBM."
+      },
+      "wb_combo": {
+        "label": "Combination, hitched",
+        "hint": "Weighbridge mass of the loaded vehicle and van together. This should stay under GCM, if one is supplied."
+      }
+    }
+  },
+  "status_labels": {
+    "pass": "Within the rating",
+    "near": "Near the limit",
+    "over": "Over the limit",
+    "skipped": "Not enough figures yet",
+    "info": "Please note"
+  },
+  "overall": {
+    "pass": "On the figures you entered, this setup is within the ratings we could check.",
+    "near": "On the figures you entered, at least one rating is close to its limit. Recheck the plates and weigh at a weighbridge.",
+    "over": "On the figures you entered, at least one rating is over its limit. Do not treat this as safe to tow until you have weighed the rig and, if needed, reduced the load or changed the setup.",
+    "skipped": "Enter ratings and this trip's loads, or weighbridge figures, then tap Work out.",
+    "incomplete": "Some checks could not be made because a figure is missing. Fill the gaps, or weigh the rig, before you rely on the result."
+  },
+  "payload": {
+    "van": "Payload left in the van",
+    "van_detail": "ATM minus the loaded van mass (unhitched).",
+    "vehicle": "Payload left in the vehicle, once hitched",
+    "vehicle_detail": "GVM minus the vehicle mass once the tow-ball mass is added.",
+    "over": "This is over the rating by {kg} kg.",
+    "left": "{kg} kg remaining.",
+    "skipped": "Enter the masses needed for this figure."
+  },
+  "checks": {
+    "atm": {
+      "title": "Loaded van against ATM",
+      "pass": "The loaded van mass is under the ATM on the plate.",
+      "near": "The loaded van mass is close to the ATM.",
+      "over": "The loaded van mass is over the ATM. The loaded van must not exceed its ATM.",
+      "skipped": "Enter the ATM and either the van's tare plus this trip's load, or an unhitched weighbridge mass.",
+      "why": "ATM is the most the fully loaded van may weigh, measured unhitched, including the mass that will sit on the tow ball (Transport for NSW)."
+    },
+    "gtm": {
+      "title": "Van on its wheels against GTM",
+      "pass": "The mass on the van's tyres is under the GTM.",
+      "near": "The mass on the van's tyres is close to the GTM.",
+      "over": "The mass on the van's tyres is over the GTM. GTM is the most the hitched van may put on its own tyres.",
+      "skipped": "Enter the GTM and either a hitched weighbridge mass for the van, or the loaded van mass and the tow-ball mass.",
+      "why": "GTM excludes the mass on the tow ball. Weigh the van while it is hitched to check it (Transport for NSW)."
+    },
+    "towing_capacity": {
+      "title": "Loaded van against towing capacity",
+      "pass": "The loaded van mass is under the vehicle's braked towing capacity.",
+      "near": "The loaded van mass is close to the vehicle's braked towing capacity.",
+      "over": "The loaded van mass is over the vehicle's braked towing capacity.",
+      "skipped": "Enter the braked towing capacity and the loaded van mass.",
+      "why": "The loaded mass of the van must not exceed the vehicle's maximum towing capacity (Transport for NSW; NSW Government)."
+    },
+    "towbar": {
+      "title": "Loaded van against the towbar or coupling",
+      "pass": "The loaded van mass is under the towbar or coupling rating you entered.",
+      "near": "The loaded van mass is close to the towbar or coupling rating.",
+      "over": "The loaded van mass is over the towbar or coupling rating you entered.",
+      "skipped": "Enter a towbar or coupling rating to run this check. If you have not, we only check the vehicle's towing capacity.",
+      "why": "The loaded mass of the van must not exceed the rated capacity of the towbar and tow coupling. The lowest of the relevant ratings is the one that counts (Transport for NSW; NSW Government)."
+    },
+    "gvm": {
+      "title": "Vehicle, once hitched, against GVM",
+      "pass": "The vehicle mass once hitched is under the GVM.",
+      "near": "The vehicle mass once hitched is close to the GVM.",
+      "over": "The vehicle mass once hitched is over the GVM. Tow-ball mass counts toward GVM.",
+      "skipped": "Enter the GVM, the unhitched vehicle mass (tare plus load, or a weighbridge figure) and the tow-ball mass, or a hitched weighbridge mass for the vehicle.",
+      "why": "GVM is the most the fully loaded vehicle may weigh. To check it, weigh the packed vehicle with the van hitched (Transport for NSW)."
+    },
+    "gcm": {
+      "title": "Combination against GCM",
+      "pass": "The combined mass is under the GCM.",
+      "near": "The combined mass is close to the GCM.",
+      "over": "The combined mass is over the GCM. You cannot use the full towing capacity and a full vehicle payload at the same time if GCM would be exceeded.",
+      "skipped": "Enter the GCM, if the manufacturer supplies one, and the loaded vehicle and van masses, or a combination weighbridge mass.",
+      "why": "If the manufacturer supplies a GCM, the combined mass of the loaded vehicle and van must not exceed it (Transport for NSW). If no GCM is supplied, this check is skipped."
+    },
+    "tbm_limit": {
+      "title": "Tow-ball mass against the vehicle limit",
+      "pass": "The tow-ball mass is under the vehicle's tow-ball limit.",
+      "near": "The tow-ball mass is close to the vehicle's tow-ball limit.",
+      "over": "The tow-ball mass is over the vehicle's tow-ball limit.",
+      "skipped": "Enter the vehicle's tow-ball limit and the tow-ball mass.",
+      "why": "You must not exceed the tow-ball mass capacity. Find it in the vehicle or coupling handbook, and measure it with a ball scale (Transport for NSW)."
+    },
+    "tbm_band": {
+      "title": "Tow-ball mass against the 5 to 10 percent guide",
+      "pass": "The tow-ball mass sits inside the 5 to 10 percent general rule, for the loaded van mass you entered.",
+      "low": "The tow-ball mass is below about 5 percent of the loaded van mass. This general rule is a loading guide, not a legal limit. Recheck how the van is loaded, and do not exceed the rated tow-ball limit.",
+      "high": "The tow-ball mass is above about 10 percent of the loaded van mass. This general rule is a loading guide, not a legal limit. Recheck how the van is loaded, and do not exceed the rated tow-ball limit.",
+      "skipped": "Enter the loaded van mass and the tow-ball mass to compare them with this guide.",
+      "why": "NSW government guidance, last reviewed 11 December 2026: as a general rule, about 5 to 10 percent of the total mass of the trailer plus load should be supported by the vehicle through the coupling. Always stay under the rated tow-ball limit as well."
+    }
+  },
+  "caveat": {
+    "title": "This is a guide only",
+    "text": "This is a guide only. The result is a guide, not a certificate, and not legal or engineering advice. Check the figures on your vehicle and van plates, the compliance plate and the owner's manuals. Weigh the packed vehicle and van at a weighbridge, or with a calibrated mobile service, before you rely on the numbers. Rules vary by state and territory. Manufacturer ratings, a lower towbar or coupling rating, and tyre ratings all apply: the lowest relevant figure is the one that counts. Figures and quotations from government sources on this screen were last reviewed on 11 December 2026, Australia/Sydney time, and can change."
+  },
+  "sources": [
+    {
+      "source_name": "Transport for NSW: Caravans",
+      "source_url": "https://www.transport.nsw.gov.au/roadsafety/road-users/drivers/caravans",
+      "last_reviewed": "2026-12-11",
+      "used_for": "Definitions of ATM, GTM, tare, tow-ball mass, GVM and GCM, and the rule that the loaded van must not exceed the lowest of the relevant ratings."
+    },
+    {
+      "source_name": "NSW Government: Towing a trailer or caravan",
+      "source_url": "https://www.nsw.gov.au/topics/roads-safety-and-rules/vehicle-safety-and-compliance/towing-a-caravan",
+      "last_reviewed": "2026-12-11",
+      "used_for": "The 5 to 10 percent coupling-load general rule, towing ratio (lowest of the ratings), NSW trailer brake bands, and the 100 km/h note when GVM or GCM is over 4.5 tonnes."
+    },
+    {
+      "source_name": "Vehicle Standards Bulletin 1 (Revision 6), August 2026",
+      "source_url": "https://www.infrastructure.gov.au/department/media/publications/vehicle-standards-bulletin-1-revision-6-trailers-aggregate-trailer-mass-45-tonnes-or-less",
+      "last_reviewed": "2026-12-11",
+      "used_for": "Federal guidance for trailers with an aggregate trailer mass of 4.5 tonnes or less, under the Road Vehicle Standards legislation. The Australian Design Rules take precedence if they differ."
+    },
+    {
+      "source_name": "National Heavy Vehicle Regulator: What is a heavy vehicle?",
+      "source_url": "https://www.nhvr.gov.au/about-us/who-we-are/what-is-a-heavy-vehicle",
+      "last_reviewed": "2026-12-11",
+      "used_for": "A heavy vehicle is one with a GVM or ATM of more than 4.5 tonnes, as defined in the Heavy Vehicle National Law."
+    },
+    {
+      "source_name": "National Heavy Vehicle Regulator: Manufacturer’s mass limits",
+      "source_url": "https://www.nhvr.gov.au/road-access/mass-and-dimension/mass-limits/manufacturers-mass-limits",
+      "last_reviewed": "2026-12-11",
+      "used_for": "A vehicle must not be operated above the manufacturer's GVM or GCM, or above a component rating."
+    },
+    {
+      "source_name": "Caravan Industry Association of Australia: One Dot (registrations as at 31 January 2026)",
+      "source_url": "https://www.caravanindustry.com.au/insights-campaigns/industry-data-stories/one-dot/",
+      "last_reviewed": "2026-12-11",
+      "used_for": "Industry context only, not a legal limit: Australia had 972,070 registered recreational vehicles on 31 January 2026."
+    }
+  ]
+}

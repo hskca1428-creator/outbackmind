@@ -1,0 +1,88 @@
+/* Towing, weight and payload calculator. Uses the same colour tokens as the rest of the app. */
+#view-towing { min-height: calc(100vh - 72px); }
+@supports (height: 100svh) { #view-towing { min-height: calc(100svh - 72px); } }
+html[data-boot="towing"] #view-towing { display: block !important; }
+
+.tow-intro { color: var(--muted); line-height: 1.55; margin: 0 0 16px; max-width: 46rem; }
+.tow-caveat {
+  border: 1px solid var(--accent);
+  background: rgba(217, 119, 6, 0.12);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 0 0 22px;
+}
+.tow-caveat h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.tow-caveat p { margin: 0; color: var(--muted); line-height: 1.5; }
+
+.tow-form fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 16px 8px;
+  margin: 0 0 18px;
+  background: var(--panel);
+}
+.tow-form legend {
+  font-size: 0.95rem;
+  padding: 0 6px;
+}
+.tow-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px 16px;
+}
+@media (min-width: 720px) {
+  .tow-grid { grid-template-columns: 1fr 1fr; }
+  .tow-grid .tow-span { grid-column: 1 / -1; }
+}
+.tow-field { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; }
+.tow-field label { font-size: 0.95rem; }
+.tow-field input[type="text"],
+.tow-field input[type="number"],
+.tow-field select {
+  width: 100%;
+  max-width: 100%;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+}
+.tow-hint { margin: 0; color: var(--muted-2); font-size: 0.85rem; line-height: 1.4; }
+.tow-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 16px; }
+.tow-form-msg { margin: 0 0 16px; color: var(--accent-2); }
+
+.tow-overall { border-radius: var(--radius); padding: 16px; margin: 0 0 18px; border: 1px solid var(--border); }
+.tow-overall p { margin: 8px 0 0; line-height: 1.5; }
+.tow-overall.is-pass { border-color: var(--ok-2); background: rgba(16, 185, 129, 0.12); }
+.tow-overall.is-near { border-color: var(--accent-2); background: rgba(245, 158, 11, 0.12); }
+.tow-overall.is-over { border-color: var(--danger); background: rgba(185, 28, 28, 0.16); }
+.tow-overall.is-skipped { background: var(--panel-2); }
+
+.tow-checks { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.tow-check { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--panel); }
+.tow-check h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.tow-check-status { margin: 0 0 8px; font-weight: 600; }
+.tow-check-text, .tow-check-meta, .tow-check-why { margin: 0 0 6px; line-height: 1.5; color: var(--muted); }
+.tow-check-why { font-size: 0.9rem; }
+.tow-check.is-pass { border-color: var(--ok-2); }
+.tow-check.is-near, .tow-check.is-low, .tow-check.is-high { border-color: var(--accent-2); }
+.tow-check.is-over { border-color: var(--danger); }
+.tow-check.is-skipped { opacity: 0.92; }
+
+.tow-notes { margin: 0 0 18px; }
+.tow-note { margin: 0 0 10px; padding: 12px 14px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--border); line-height: 1.5; color: var(--muted); }
+
+#towPayload { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 22px; }
+@media (min-width: 720px) { #towPayload { grid-template-columns: 1fr 1fr; } }
+.tow-payload-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--panel); }
+.tow-payload-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.tow-payload-value { margin: 0 0 6px; font-size: 1.15rem; }
+.tow-payload-detail { margin: 0; color: var(--muted-2); font-size: 0.9rem; line-height: 1.4; }
+.tow-payload-card.is-pass { border-color: var(--ok-2); }
+.tow-payload-card.is-near { border-color: var(--accent-2); }
+.tow-payload-card.is-over { border-color: var(--danger); }
+
+#towSourcesList { margin: 0; padding-left: 1.2rem; color: var(--muted); line-height: 1.55; }
+#towSourcesList li { margin: 0 0 8px; }
+#towSourcesList a { color: var(--accent-2); }
