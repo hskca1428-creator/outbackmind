@@ -145,10 +145,11 @@
     if (h === "#ask") return "ask";
     if (h === "#plans") return "plans";
     if (h === "#towing") return "towing";
+    if (h === "#solar") return "solar";
     return "home";
   }
   var lastView = null;
-  var TITLES = { emergency: "Emergency | NomadMate by OutbackMind", guides: "Guides | NomadMate by OutbackMind", checklists: "Checklists | NomadMate by OutbackMind", settings: "Saved | NomadMate by OutbackMind", ask: "Ask | NomadMate by OutbackMind", plans: "Trip plans | NomadMate by OutbackMind", towing: "Towing | NomadMate by OutbackMind", home: "NomadMate by OutbackMind" };
+  var TITLES = { emergency: "Emergency | NomadMate by OutbackMind", guides: "Guides | NomadMate by OutbackMind", checklists: "Checklists | NomadMate by OutbackMind", settings: "Saved | NomadMate by OutbackMind", ask: "Ask | NomadMate by OutbackMind", plans: "Trip plans | NomadMate by OutbackMind", towing: "Towing | NomadMate by OutbackMind", solar: "Solar and 12 V | NomadMate by OutbackMind", home: "NomadMate by OutbackMind" };
   function route() {
     var v = currentView();
     var home = $("view-home"), em = $("view-emergency"), gd = $("view-guides"), cl = $("view-checklists"), st = $("view-settings"), ak = $("view-ask"), pl = $("view-plans"), tw = $("view-towing");
@@ -165,6 +166,9 @@
     if (!ak && v === "ask") home.hidden = false;
     if (!pl && v === "plans") home.hidden = false;
     if (!tw && v === "towing") home.hidden = false;
+    var sol = $("view-solar");
+    if (sol) sol.hidden = v !== "solar";
+    if (!sol && v === "solar") home.hidden = false;
     document.title = TITLES[v] || TITLES.home;
     if (els.emergencyBtn) {
       if (v === "emergency") els.emergencyBtn.setAttribute("aria-current", "page"); else els.emergencyBtn.removeAttribute("aria-current");
@@ -174,7 +178,7 @@
     }
     if (lastView !== null && lastView !== v) {
       window.scrollTo(0, 0);
-      var target = v === "emergency" ? $("emergencyTitle") : (v === "guides" ? $("guidesTitle") : (v === "checklists" ? $("checklistsTitle") : (v === "settings" ? $("settingsTitle") : (v === "ask" ? ($("askTitle") || $("main")) : (v === "plans" ? ($("plansTitle") || $("main")) : (v === "towing" ? ($("towingTitle") || $("main")) : $("main")))))));
+      var target = v === "emergency" ? $("emergencyTitle") : (v === "guides" ? $("guidesTitle") : (v === "checklists" ? $("checklistsTitle") : (v === "settings" ? $("settingsTitle") : (v === "ask" ? ($("askTitle") || $("main")) : (v === "plans" ? ($("plansTitle") || $("main")) : (v === "towing" ? ($("towingTitle") || $("main")) : (v === "solar" ? ($("solarTitle") || $("main")) : $("main"))))))));
       if (target) { try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); } }
     }
     if (v === "emergency") document.dispatchEvent(new CustomEvent("om:emergency-shown"));
@@ -184,6 +188,7 @@
     if (v === "settings") document.dispatchEvent(new CustomEvent("om:settings-shown"));
     if (v === "ask") document.dispatchEvent(new CustomEvent("om:ask-shown"));
     if (v === "plans") document.dispatchEvent(new CustomEvent("om:plans-shown"));
+    if (v === "solar") document.dispatchEvent(new CustomEvent("om:solar-shown"));
     if (v === "towing") document.dispatchEvent(new CustomEvent("om:towing-shown"));
     lastView = v;
     document.documentElement.removeAttribute("data-boot");   // D3: the early screen hint in index.html has done its job

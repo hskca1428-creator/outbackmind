@@ -1,0 +1,788 @@
+{
+  "schema": 1,
+  "note": "Solar and 12 V power calculator. Edit appliances, assumptions, sunlight data and wording here, then run scripts/build_offline_pack.py. Manufacturer documents are examples only, not recommendations.",
+  "figures_reviewed": "2026-12-29",
+  "enabled": true,
+  "status": "approved",
+  "storage_key": "om_solar_setups_v1",
+  "max_setups": 10,
+  "max_name_chars": 60,
+  "max_items": 30,
+  "voltage": 12,
+  "limits": {
+    "qty": {
+      "min": 0,
+      "max": 100
+    },
+    "watts": {
+      "min": 0,
+      "max": 10000
+    },
+    "hours": {
+      "min": 0,
+      "max": 24
+    },
+    "duty": {
+      "min": 0,
+      "max": 100
+    },
+    "days": {
+      "min": 0.5,
+      "max": 14
+    },
+    "inverter": {
+      "min": 50,
+      "max": 100
+    },
+    "loss": {
+      "min": 0,
+      "max": 80
+    },
+    "battery": {
+      "min": 0,
+      "max": 10000
+    },
+    "solar": {
+      "min": 0,
+      "max": 50000
+    },
+    "charge": {
+      "min": 0,
+      "max": 100
+    },
+    "custom_sun": {
+      "min": 0.1,
+      "max": 15
+    }
+  },
+  "defaults": {
+    "region": "sydney",
+    "season": "winter",
+    "battery_type": "lithium",
+    "days": 2,
+    "inverter_percent": 87,
+    "system_loss_percent": 14,
+    "heat_loss_percent": 10,
+    "starter_items": [
+      "fridge",
+      "lights",
+      "phone"
+    ]
+  },
+  "batteries": {
+    "lithium": {
+      "label": "Lithium (LiFePO4)",
+      "usable_percent": 80,
+      "charge_efficiency_percent": 92,
+      "sources": [
+        "lithium",
+        "batterydoc"
+      ]
+    },
+    "agm": {
+      "label": "AGM",
+      "usable_percent": 50,
+      "charge_efficiency_percent": 80,
+      "sources": [
+        "agm",
+        "dometic",
+        "batterydoc"
+      ]
+    }
+  },
+  "supply": {
+    "dc": "12 V / USB (direct)",
+    "ac": "240 V through an inverter"
+  },
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "month_days": [
+    31,
+    28,
+    31,
+    30,
+    31,
+    30,
+    31,
+    31,
+    30,
+    31,
+    30,
+    31
+  ],
+  "seasons": {
+    "summer": {
+      "label": "Summer (December to February)",
+      "months": [
+        11,
+        0,
+        1
+      ]
+    },
+    "autumn": {
+      "label": "Autumn (March to May)",
+      "months": [
+        2,
+        3,
+        4
+      ]
+    },
+    "winter": {
+      "label": "Winter (June to August)",
+      "months": [
+        5,
+        6,
+        7
+      ]
+    },
+    "spring": {
+      "label": "Spring (September to November)",
+      "months": [
+        8,
+        9,
+        10
+      ]
+    }
+  },
+  "regions": {
+    "sydney": {
+      "label": "Sydney, NSW",
+      "latitude": -33.869,
+      "longitude": 151.209,
+      "monthly": [
+        6.4908,
+        5.6611,
+        4.8137,
+        3.8191,
+        2.9803,
+        2.357,
+        2.772,
+        3.6725,
+        4.8242,
+        5.6698,
+        6.2074,
+        6.5594
+      ],
+      "source": "nasa"
+    },
+    "melbourne": {
+      "label": "Melbourne, VIC",
+      "latitude": -37.814,
+      "longitude": 144.963,
+      "monthly": [
+        7.2242,
+        6.2813,
+        5.0486,
+        3.5021,
+        2.3798,
+        1.8593,
+        2.0414,
+        2.8651,
+        4.0944,
+        5.4161,
+        6.3607,
+        7.1414
+      ],
+      "source": "nasa"
+    },
+    "brisbane": {
+      "label": "Brisbane, QLD",
+      "latitude": -27.47,
+      "longitude": 153.025,
+      "monthly": [
+        6.6468,
+        6.0698,
+        5.2171,
+        4.4184,
+        3.6178,
+        2.9813,
+        3.467,
+        4.3529,
+        5.3851,
+        6.1274,
+        6.8122,
+        6.6982
+      ],
+      "source": "nasa"
+    },
+    "perth": {
+      "label": "Perth, WA",
+      "latitude": -31.952,
+      "longitude": 115.861,
+      "monthly": [
+        8.1898,
+        7.3253,
+        6.079,
+        4.4508,
+        3.3454,
+        2.7485,
+        2.9042,
+        3.7526,
+        5.0371,
+        6.5378,
+        7.7539,
+        8.4091
+      ],
+      "source": "nasa"
+    },
+    "adelaide": {
+      "label": "Adelaide, SA",
+      "latitude": -34.928,
+      "longitude": 138.601,
+      "monthly": [
+        7.8895,
+        6.9696,
+        5.6964,
+        4.128,
+        2.8774,
+        2.3899,
+        2.5949,
+        3.4613,
+        4.7086,
+        6.0991,
+        7.2002,
+        7.7299
+      ],
+      "source": "nasa"
+    },
+    "hobart": {
+      "label": "Hobart, TAS",
+      "latitude": -42.882,
+      "longitude": 147.327,
+      "monthly": [
+        6.6895,
+        5.6849,
+        4.303,
+        2.9119,
+        1.8614,
+        1.4578,
+        1.681,
+        2.4833,
+        3.7522,
+        5.0707,
+        5.9954,
+        6.6739
+      ],
+      "source": "nasa"
+    },
+    "darwin": {
+      "label": "Darwin, NT",
+      "latitude": -12.463,
+      "longitude": 130.846,
+      "monthly": [
+        5.1048,
+        5.3129,
+        5.4958,
+        5.7233,
+        5.2958,
+        5.0866,
+        5.3138,
+        5.9033,
+        6.433,
+        6.7154,
+        6.4063,
+        5.591
+      ],
+      "source": "nasa"
+    },
+    "canberra": {
+      "label": "Canberra, ACT",
+      "latitude": -35.281,
+      "longitude": 149.13,
+      "monthly": [
+        6.8683,
+        5.8762,
+        5.0345,
+        3.8767,
+        3.0209,
+        2.3297,
+        2.6693,
+        3.5722,
+        4.8389,
+        5.875,
+        6.5825,
+        6.9994
+      ],
+      "source": "nasa"
+    },
+    "alice": {
+      "label": "Alice Springs, NT",
+      "latitude": -23.698,
+      "longitude": 133.881,
+      "monthly": [
+        7.6013,
+        7.3397,
+        6.5563,
+        5.8049,
+        4.6637,
+        4.2432,
+        4.5218,
+        5.5699,
+        6.455,
+        7.3262,
+        7.5559,
+        7.4232
+      ],
+      "source": "nasa"
+    },
+    "cairns": {
+      "label": "Cairns, QLD",
+      "latitude": -16.919,
+      "longitude": 145.778,
+      "monthly": [
+        5.8829,
+        5.664,
+        5.2121,
+        4.9178,
+        4.3046,
+        3.8705,
+        4.2127,
+        5.0714,
+        6.0751,
+        6.6187,
+        6.8306,
+        6.5563
+      ],
+      "source": "nasa"
+    },
+    "broome": {
+      "label": "Broome, WA",
+      "latitude": -17.961,
+      "longitude": 122.236,
+      "monthly": [
+        6.3398,
+        6.3326,
+        6.1913,
+        5.9525,
+        5.1269,
+        4.8698,
+        5.1348,
+        6.013,
+        6.907,
+        7.3999,
+        7.5415,
+        6.985
+      ],
+      "source": "nasa"
+    }
+  },
+  "custom": {
+    "name": "Custom item",
+    "watts": "",
+    "hours": 1,
+    "qty": 1,
+    "duty": 100,
+    "supply": "dc",
+    "hint": "Enter the watts from the appliance label. If the label shows amps, multiply amps by volts. For example, 2 A at 12 V is 24 W."
+  },
+  "appliances": [
+    {
+      "id": "fridge",
+      "name": "12 V fridge",
+      "watts": 52,
+      "hours": 24,
+      "qty": 1,
+      "duty": 24,
+      "supply": "dc",
+      "source": "dometic",
+      "hint": "Example portable fridge, 52 W rated input. At 32 °C outside and 4 °C inside it averaged about 12.4 W, roughly 24 percent of its rated input. Built-in caravan fridges and hotter weather can use more. If you enter an average draw, set the duty cycle to 100 percent.",
+      "medical": false
+    },
+    {
+      "id": "lights",
+      "name": "LED lights",
+      "watts": 5,
+      "hours": 4,
+      "qty": 4,
+      "duty": 100,
+      "supply": "dc",
+      "source": "lights",
+      "hint": "Low-output LED lights are listed from 3 to 8 W for smaller sizes.",
+      "medical": false
+    },
+    {
+      "id": "pump",
+      "name": "12 V water pump",
+      "watts": 61.2,
+      "hours": 0.5,
+      "qty": 1,
+      "duty": 100,
+      "supply": "dc",
+      "source": "pump",
+      "hint": "Example pump drawing 5.1 A at 12 V (30 psi). Enter only the time the pump actually runs; 0.5 hours is 30 minutes.",
+      "medical": false
+    },
+    {
+      "id": "fan",
+      "name": "12 V fan",
+      "watts": 4.2,
+      "hours": 8,
+      "qty": 1,
+      "duty": 100,
+      "supply": "dc",
+      "source": "fan",
+      "hint": "Example efficient fan drawing 0.35 A at 12 V on high. Larger fans may use much more.",
+      "medical": false
+    },
+    {
+      "id": "phone",
+      "name": "Mobile phone charging",
+      "watts": 15,
+      "hours": 1,
+      "qty": 2,
+      "duty": 100,
+      "supply": "dc",
+      "source": "phone",
+      "hint": "One charge of about 15 Wh, shown as 15 W for 1 hour.",
+      "medical": false
+    },
+    {
+      "id": "laptop",
+      "name": "Laptop",
+      "watts": 38,
+      "hours": 3,
+      "qty": 1,
+      "duty": 100,
+      "supply": "dc",
+      "source": "sa",
+      "hint": "Top of a published laptop range of 10 to 38 W, charged from a 12 V or USB socket. Choose 240 V if you use the mains charger through an inverter.",
+      "medical": false
+    },
+    {
+      "id": "starlink_mini",
+      "name": "Starlink Mini (12 V)",
+      "watts": 40,
+      "hours": 6,
+      "qty": 1,
+      "duty": 100,
+      "supply": "dc",
+      "source": "starlink_mini",
+      "hint": "Top of the published average range of 20 to 40 W, connected to a suitable DC supply. Choose 240 V if you use the supplied mains adapter.",
+      "medical": false
+    },
+    {
+      "id": "starlink",
+      "name": "Starlink Standard (240 V)",
+      "watts": 100,
+      "hours": 6,
+      "qty": 1,
+      "duty": 100,
+      "supply": "ac",
+      "source": "starlink",
+      "hint": "Top of the published average range of 75 to 100 W for Standard kits, measured at the AC supply.",
+      "medical": false
+    },
+    {
+      "id": "tv",
+      "name": "Television (240 V)",
+      "watts": 40,
+      "hours": 3,
+      "qty": 1,
+      "duty": 100,
+      "supply": "ac",
+      "source": "qld",
+      "hint": "Queensland lists about 40 W for a 20 inch television, up to 180 W for larger screens. Switch to 12 V if you have a 12 V television.",
+      "medical": false
+    },
+    {
+      "id": "cpap",
+      "name": "CPAP machine (240 V)",
+      "watts": 56.1,
+      "hours": 8,
+      "qty": 1,
+      "duty": 100,
+      "supply": "ac",
+      "source": "cpap",
+      "hint": "Example CPAP typical consumption of 56.1 W. A heated humidifier or heated tube can change use. Measure your own machine and keep a backup power supply.",
+      "medical": true
+    },
+    {
+      "id": "microwave",
+      "name": "Microwave oven (240 V)",
+      "watts": 2000,
+      "hours": 0.2,
+      "qty": 1,
+      "duty": 100,
+      "supply": "ac",
+      "source": "qld",
+      "hint": "Top of a published range of 625 to 2,000 W. Use the input watts on the label, not only the cooking output. Check that your inverter can supply this much power.",
+      "medical": false
+    },
+    {
+      "id": "frypan",
+      "name": "Electric frypan (240 V)",
+      "watts": 1300,
+      "hours": 0.25,
+      "qty": 1,
+      "duty": 100,
+      "supply": "ac",
+      "source": "qld",
+      "hint": "Published example of 1,300 W. Check that your inverter can supply this much power.",
+      "medical": false
+    }
+  ],
+  "caveat": {
+    "title": "This is a guide only",
+    "text": "This is a guide only. Typical power draws vary between appliances and with the weather, so check the labels and measure your own use. Have fixed wiring and battery installations done by a qualified auto electrician; AS/NZS 3001.2:2022 covers electrical installations in connectable structures such as caravans. Do not rely on estimates alone for medical devices such as a CPAP machine: measure your device, carry backup power and speak to your supplier. Sunlight averages are not a forecast. Figures and sources were last reviewed on 29 December 2026, Australia/Sydney time, and can change."
+  },
+  "text": {
+    "title": "Solar and 12 V",
+    "back": "Back to NomadMate",
+    "intro": "Add what you use in a day to estimate the battery and solar power you need off grid. The starting list is an example: change it to suit your trip.",
+    "saved_title": "Saved setups",
+    "name": "Setup name",
+    "name_hint": "For example, winter trip. Saving under the same name updates that setup.",
+    "saved_label": "Saved setups on this phone",
+    "choose": "Choose a saved setup",
+    "load": "Load",
+    "delete": "Delete",
+    "save": "Save this setup",
+    "clear": "Start again",
+    "work_out": "Work out",
+    "appliances_title": "What you use each day",
+    "appliances_hint": "Add appliances and change any figure to match your own gear. Hours of use are example times, not measured habits.",
+    "add_label": "Appliance to add",
+    "add": "Add appliance",
+    "add_custom": "Add custom item",
+    "item_name": "Name",
+    "qty": "Quantity",
+    "watts": "Watts each (W)",
+    "hours": "Hours per day",
+    "duty": "Duty cycle (%)",
+    "supply": "Power supply",
+    "remove": "Remove",
+    "item_energy": "{wh} Wh a day",
+    "empty_list": "No appliances added. Add an appliance or a custom item.",
+    "duty_hint": "Duty cycle: 100 percent means the appliance runs the whole time it is switched on. A fridge switches its compressor on and off.",
+    "system_title": "Battery, location and sunlight",
+    "battery_type": "Battery type",
+    "days": "Days of autonomy",
+    "days_hint": "How many days the battery should run your gear with no solar charging.",
+    "region": "Nearest location",
+    "season": "Season or month",
+    "seasons_group": "Australian seasons",
+    "months_group": "Individual months",
+    "custom_region": "Enter my own peak sun hours",
+    "custom_sun": "Peak sun hours per day",
+    "custom_sun_hint": "For flat panels, use sunlight on a horizontal surface. Divide Bureau of Meteorology MJ per square metre per day by 3.6.",
+    "sun_info": "{place}, {period}: {sun} peak sun hours a day on a flat surface. Monthly averages for this period range from {low} to {high}.",
+    "sun_custom": "Using your own figure of {sun} peak sun hours a day.",
+    "losses_title": "Losses and inverter efficiency",
+    "inverter": "Inverter efficiency (%)",
+    "inverter_hint": "Used only for 240 V appliances. Lower efficiency means more power comes from the battery. Inverters also use some power while idle; switch yours off when it is not needed.",
+    "system_loss": "Solar system losses (%)",
+    "system_loss_hint": "Dust, light shade, wiring and other panel losses. Restore the default if unsure.",
+    "heat_loss": "Allowance for hot panels (%)",
+    "heat_loss_hint": "A NomadMate planning allowance of 10 percent, based on panels losing about 1 percent for each 3 to 4 °C of extra heat. Increase it for very hot places or heavy shade.",
+    "existing_title": "What you already have (optional)",
+    "existing_hint": "Uses the battery type chosen above. Enter a battery, solar panels, or both.",
+    "existing_battery": "Existing 12 V battery capacity (Ah)",
+    "existing_solar": "Existing solar panels (W)",
+    "charge": "Battery charge now (%)",
+    "charge_hint": "Leave blank to assume a full battery.",
+    "results_title": "Results",
+    "daily_title": "Daily use",
+    "daily": "{wh} Wh a day",
+    "daily_detail": "About {ah} Ah a day at 12 V, including inverter losses.",
+    "breakdown_title": "Daily use by appliance",
+    "breakdown": "{name}: {wh} Wh",
+    "battery_title": "{type} battery",
+    "battery": "{ah} Ah",
+    "battery_detail": "Days without solar: {days}. Uses {usable} percent of the battery.",
+    "solar_title": "Solar to replace daily use",
+    "solar": "{w} W",
+    "solar_detail": "Flat-mounted panels, battery type: {type}. Allows for panel, system and battery losses.",
+    "existing_results": "Your existing setup",
+    "existing_solar_pass": "Your solar keeps up on an average day",
+    "existing_solar_over": "Your solar does not keep up",
+    "existing_solar_detail": "Your panels would deliver about {gen} Wh a day. You use {use} Wh a day. {diff}",
+    "surplus": "That leaves about {amount} Wh spare.",
+    "deficit": "That is about {amount} Wh short each day.",
+    "existing_battery_pass": "Your battery covers your chosen days",
+    "existing_battery_over": "Your battery is smaller than your chosen days need",
+    "existing_battery_detail": "Starting from {charge} percent charge, about {usable} Wh is usable before reaching the reserve. With no sun, that lasts about {days} days ({hours} hours).",
+    "deficit_days": "If this daily shortfall continued, the usable battery charge would last about {days} days.",
+    "zero_use": "Your appliances use no power as entered. Add usage to see battery and solar requirements.",
+    "medical": "You have included a medical device. Do not rely on this estimate alone. Test your setup at home before leaving and carry backup power.",
+    "results_note": "Recommended sizes are minimum calculated figures, rounded up. Allow extra for cloudy days, shade, ageing and battery wear. Solar here replaces one average day; it does not add extra capacity to refill a flat battery quickly.",
+    "assumptions_title": "How this is worked out",
+    "assumptions": [
+      "Daily watt-hours (Wh) = quantity × watts × hours × duty cycle. For 240 V appliances, divide by the inverter efficiency.",
+      "Amp-hours (Ah) = Wh ÷ 12 V.",
+      "Battery Ah = daily Wh × days of autonomy ÷ 12 V ÷ usable share. The calculator uses 80 percent for lithium and 50 percent for AGM to help preserve battery life. Check your battery maker's limits.",
+      "Sunlight figures are for a horizontal surface, so they already represent flat-mounted panels. No extra flat-panel penalty is applied. Tilting a portable panel towards the sun can give more power, especially in winter in southern Australia.",
+      "A seasonal figure is the average of its three months, weighted by days in each month. Choose a single month for a closer estimate for that month.",
+      "Solar watts = daily Wh ÷ (peak sun hours × remaining power after system losses, heat and battery charging losses). All energy is assumed to pass through the battery, which is a cautious assumption: lithium 92 percent, AGM 80 percent.",
+      "Driver charging and mains power are not included. The calculator does not size cables, fuses, charge controllers or inverters."
+    ],
+    "sources_title": "Sources and default figures",
+    "source_reviewed": "Last reviewed {date}.",
+    "source_note": "Named products are examples used for starting figures only. They are not recommendations.",
+    "invalid": "Check {field}: enter a number from {min} to {max}.",
+    "invalid_choice": "Check {field}: choose one of the listed options.",
+    "invalid_name": "Give appliance {n} a name.",
+    "need_items": "Add at least one appliance.",
+    "too_many_items": "You can add up to {max} appliances.",
+    "need_name": "Give this setup a short name before saving.",
+    "saved": "Saved on this phone. Saved setups are included when you make a backup from the Saved screen.",
+    "save_failed": "This phone could not save the setup. Storage may be full or blocked.",
+    "saved_full": "You already have {max} saved setups. Delete one to save another.",
+    "deleted": "Saved setup deleted.",
+    "loaded": "Saved setup loaded.",
+    "load_failed": "The solar calculator could not load its settings. Emergency and your other screens are still available.",
+    "stale": "You have changed some entries. Select Work out to update the results.",
+    "remove_item": "Remove {name}",
+    "item_energy_ac": "{wh} Wh a day from the battery, including inverter losses",
+    "solar_for_type": "Solar to replace daily use with this battery: {w} W",
+    "choose_first": "Choose a saved setup first.",
+    "changed_options": "A battery type, location or season in this saved setup is no longer offered. A default has been selected; check it and select Work out.",
+    "sun_month": "{place}, {period}: {sun} peak sun hours a day on a flat surface."
+  },
+  "sources": {
+    "nasa": {
+      "source_name": "NASA POWER: solar climatology 2001 to 2025",
+      "source_url": "https://power.larc.nasa.gov/",
+      "used_for": "Monthly average daily sunlight on a horizontal surface, 2001 to 2025, retrieved for each location.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "bom": {
+      "source_name": "Bureau of Meteorology: daily global solar exposure",
+      "source_url": "https://www.bom.gov.au/climate/cdo/about/about-IDCJAC0016.shtml",
+      "used_for": "Sunlight is recorded on a horizontal surface; 1 kWh per square metre equals 3.6 MJ per square metre. Use it to compare local Australian data.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "yourhome": {
+      "source_name": "Australian Government YourHome: Photovoltaic systems",
+      "source_url": "https://www.yourhome.gov.au/energy/photovoltaic-systems",
+      "used_for": "Heat, dust, tilt and ventilation affect solar output. Flat or low-slope panels are cleaned less effectively by rain.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "nrel": {
+      "source_name": "U.S. National Renewable Energy Laboratory: PVWatts system losses",
+      "source_url": "https://pvwatts.nlr.gov/docs/help_system_sysloss.php",
+      "used_for": "Default solar system loss of 14 percent, excluding temperature and battery losses.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "lithium": {
+      "source_name": "Victron Energy: Lithium Battery Smart technical data",
+      "source_url": "https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/technical-data.html",
+      "used_for": "Cycle-life rating at 80 percent depth of discharge and 92 percent round-trip efficiency for one manufacturer's LiFePO4 batteries.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "agm": {
+      "source_name": "Victron Energy: Gel and AGM batteries datasheet",
+      "source_url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
+      "used_for": "AGM cycle life falls as discharge gets deeper; one model is rated for 600 cycles at 50 percent discharge and 400 at 80 percent.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "dometic": {
+      "source_name": "Dometic CFX3 45 specifications",
+      "source_url": "https://www.dometic.com/en/product/dometic-cfx3-45-9620009573",
+      "used_for": "Example 12 V portable fridge consumption, and usable capacities of lead-acid batteries (50 percent).",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "batterydoc": {
+      "source_name": "Victron Energy: Lithium-iron-phosphate batteries Smart datasheet (copy)",
+      "source_url": "https://cdn.shopify.com/s/files/1/2676/2576/files/BAT512110610_Datasheet-12_8-_-25_6-Volt-lithium-iron-phosphate-batteries-Smart-EN.pdf",
+      "used_for": "Round-trip energy efficiency of an average lead-acid battery (80 percent) and a lithium iron phosphate battery (92 percent).",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "inverter": {
+      "source_name": "Victron Energy: Phoenix Inverter VE.Direct datasheet",
+      "source_url": "https://www.victronenergy.com/upload/documents/Datasheet-Phoenix-Inverter-VE.Direct-250VA-1200VA-EN.pdf",
+      "used_for": "Peak inverter efficiency starts at 87 percent for the smallest models in this range.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "lights": {
+      "source_name": "Energy Rating: light bulb buying guide",
+      "source_url": "https://uploads.prod01.sydney.platformos.com/instances/210/assets/docs/energyrating-light-bulb-buying-guide.pdf",
+      "used_for": "LED lighting power examples.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "pump": {
+      "source_name": "Pentair Shurflo 4008 series pump data sheet",
+      "source_url": "https://www.pentair.com/content/dam/extranet/web/nam/shurflo/data-sheets/pds-4008-101-X65.pdf",
+      "used_for": "Example 12 V water pump: 5.1 A at 30 psi.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "fan": {
+      "source_name": "Caframo Sirocco II specifications",
+      "source_url": "https://www.caframo.com/7010-sirocco-ii/",
+      "used_for": "Example 12 V fan: 0.35 A on high.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "phone": {
+      "source_name": "EnergyAustralia: Powering your daily activities",
+      "source_url": "https://www.energyaustralia.com.au/blog/lifestyle/powering-your-daily-activities",
+      "used_for": "A typical smartphone charge uses about 15 Wh.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "sa": {
+      "source_name": "Government of South Australia: Save energy using the TV, computers and electronics",
+      "source_url": "https://www.sa.gov.au/topics/energy-and-environment/using-saving-energy/using-and-buying-appliances/electronics",
+      "used_for": "Laptop power range of 10 to 38 W.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "qld": {
+      "source_name": "Queensland Electrical Safety Office: Powering appliances with generators",
+      "source_url": "https://www.electricalsafety.qld.gov.au/powering-appliances-generators",
+      "used_for": "Television and microwave oven power figures.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "starlink": {
+      "source_name": "Starlink Help Centre: How much power does my Starlink need?",
+      "source_url": "https://starlink.com/support/article/18836c7e-2d97-6153-fe67-c18427bd0558",
+      "used_for": "Average power use of Starlink kits.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "starlink_mini": {
+      "source_name": "Starlink Help Centre: How can I power my Starlink Mini?",
+      "source_url": "https://starlink.com/support/article/a7fe6525-5356-a837-48e6-33df176cdbc5",
+      "used_for": "Starlink Mini average power and DC supply range.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "cpap": {
+      "source_name": "ResMed AirSense 11 user guide (copy)",
+      "source_url": "https://cdn.prod.website-files.com/6925b79c6d02b8094fe502d7/6979c3a721339042b1a0436a_AirSense%2011%20User%20Guide.pdf",
+      "used_for": "Example CPAP typical power consumption of 56.1 W.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "standard": {
+      "source_name": "Standards Australia: AS/NZS 3001.2:2022",
+      "source_url": "https://store.standards.org.au/product/as-nzs-3001-2-2022",
+      "used_for": "Requirements for electrical installations in connectable structures, including extra-low voltage systems such as 12 V.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    }
+  }
+}

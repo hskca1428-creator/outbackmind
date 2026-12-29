@@ -274,6 +274,150 @@
     }).then(function () { return true; });
   }
 
+  // ---- calculator setups (optional fields; schema 1 keeps older backups readable) ----
+  var CALC = {
+    towing: { field: "towing_setups", key: "om_towing_setups_v1", max: 10 },
+    solar: { field: "solar_setups", key: "om_solar_setups_v1", max: 10 }
+  };
+  var TOW_FIELDS = ["veh_tare", "veh_gvm", "veh_gcm", "veh_tow_cap", "veh_tbm_limit", "veh_towbar",
+    "van_tare", "van_atm", "van_gtm", "trip_veh_load", "trip_van_load", "trip_tbm",
+    "wb_veh_unhitched", "wb_veh_hitched", "wb_van_unhitched", "wb_van_hitched", "wb_tbm", "wb_combo"];
+  var SOL_SETTINGS = ["battery_type", "days", "region", "season", "custom_sun", "inverter", "system_loss", "heat_loss", "existing_battery", "existing_solar", "charge"];
+  var calcMessages = {
+    invalid: "The backup contains invalid {type} setups, so nothing was restored.",
+    solar: "solar", towing: "towing",
+    restored: " Added {towing} towing setup(s) and {solar} solar setup(s).",
+    restored_suffix: "restored",
+    exported: ", plus {towing} towing setup(s) and {solar} solar setup(s).",
+    skipped: " {count} calculator setup(s) could not be restored because of storage limits or an unavailable device storage."
+  };
+  function setCalculatorMessages(m) {
+    if (!m) return;
+    Object.keys(calcMessages).forEach(function (k) { if (typeof m[k] === "string") calcMessages[k] = m[k]; });
+  }
+  function calcText(k, v) {
+    return calcMessages[k].replace(/\{(\w+)\}/g, function (m, key) { return Object.prototype.hasOwnProperty.call(v, key) ? String(v[key]) : m; });
+  }
+  function isObj(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
+  function ownKey(x, k) { return Object.prototype.hasOwnProperty.call(x, k); }
+  function scalar(x) {
+    if (typeof x === "string" && x.length <= 100) return x;
+    if (typeof x === "number" && isFinite(x)) return String(x);
+    return null;
+  }
+  function cleanCalc(type, x) {
+    if (!isObj(x) || typeof x.name !== "string" || !x.name.trim() || x.name.length > 60) return null;
+    var out = {
+      id: typeof x.id === "string" && ID_RE.test(x.id) ? x.id : null,
+      name: x.name.trim(), saved_at: str(x.saved_at, 40)
+    }, bad = false;
+    function copy(src, keys, dst) {
+      keys.forEach(function (k) {
+        if (!ownKey(src, k)) return;
+        var v = scalar(src[k]);
+        if (v === null) bad = true; else dst[k] = v;
+      });
+      return dst;
+    }
+    if (type === "towing") {
+      var fields = ownKey(x, "fields") ? x.fields : x;
+      if (!isObj(fields)) return null;
+      out.fields = copy(fields, TOW_FIELDS, {});
+      out.fields.name = out.name;
+    } else {
+      if (!isObj(x.settings) || !Array.isArray(x.items) || !x.items.length || x.items.length > 30) return null;
+      out.settings = copy(x.settings, SOL_SETTINGS, {});
+      out.items = x.items.map(function (it) {
+        if (!isObj(it) || typeof it.name !== "string" || !it.name.trim() || it.name.length > 60 ||
+            (it.supply !== "dc" && it.supply !== "ac") ||
+            (it.medical !== undefined && typeof it.medical !== "boolean")) { bad = true; return null; }
+        var preset = it.preset === undefined ? "custom" : it.preset;
+        if (typeof preset !== "string" || !/^[a-z0-9_]{1,60}$/.test(preset)) { bad = true; return null; }
+        var item = { name: it.name.trim(), preset: preset, supply: it.supply, medical: it.medical === true };
+        ["qty", "watts", "hours", "duty"].forEach(function (k) {
+          var v = ownKey(it, k) ? scalar(it[k]) : null;
+          if (v === null || v.trim() === "" || !isFinite(Number(v)) || Number(v) < 0) bad = true;
+          item[k] = v;
+        });
+        if (preset === "cpap" || it.name.toLowerCase().indexOf("cpap") >= 0) item.medical = true;
+        return item;
+      });
+    }
+    return bad ? null : out;
+  }
+  function readCalc(type) {
+    var raw = localStorage.getItem(CALC[type].key);
+    var list = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(list) || list.some(function (x) { return !isObj(x); })) throw new Error("Invalid calculator storage");
+    return list;
+  }
+  function addCalcExport(data) {
+    Object.keys(CALC).forEach(function (type) {
+      try {
+        var list = readCalc(type).map(function (x) { return cleanCalc(type, x); }).filter(Boolean);
+        if (list.length) data[CALC[type].field] = list;
+      } catch (e) { /* Other saved data can still be backed up if this calculator's storage is unavailable. */ }
+    });
+    return data;
+  }
+  function calcContent(type, x) {
+    return JSON.stringify(type === "towing" ? x.fields : [x.settings, x.items]);
+  }
+  // Compare key-independent content: imported and original objects use the same whitelisted order.
+  function restoreCalc(d, added, skipped) {
+    var changed = false;
+    Object.keys(CALC).forEach(function (type) {
+      var incoming = d[CALC[type].field];
+      if (!incoming) return;
+      added[type] = 0;
+      try {
+        var list = readCalc(type), count = 0, miss = 0;
+        incoming.forEach(function (x) {
+          var content = calcContent(type, x), name = x.name;
+          function existing(nm) {
+            return list.filter(function (s) { return typeof s.name === "string" && s.name.trim().toLowerCase() === nm.toLowerCase(); })[0];
+          }
+          var match = null, n = 1;
+          while (true) {
+            if (n > 1) {
+              var suffix = " (" + calcMessages.restored_suffix + (n > 2 ? " " + n : "") + ")";
+              name = x.name.slice(0, 60 - suffix.length) + suffix;
+            }
+            var sameName = existing(name);
+            if (!sameName) break;
+            var clean = cleanCalc(type, sameName);
+            if (clean) {
+              if (type === "towing") clean.fields.name = x.name;
+              if (calcContent(type, clean) === content) { match = sameName; break; }
+            }
+            n++;
+            if (n > 100) break;
+          }
+          if (match) return;
+          if (list.length >= CALC[type].max) { miss++; return; }
+          var used = {};
+          list.forEach(function (s) { used[String(s.id)] = true; });
+          var rec = JSON.parse(JSON.stringify(x)), id = rec.id;
+          while (!id || used[id]) id = "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+          rec.id = id;
+          rec.name = name;
+          if (type === "towing") rec.fields.name = name;
+          list.push(rec); count++;
+        });
+        if (count) {
+          localStorage.setItem(CALC[type].key, JSON.stringify(list));
+          changed = true;
+        }
+        added[type] = count;
+        skipped.count += miss;
+      } catch (e) {
+        added[type] = 0;
+        skipped.count += incoming.length;
+      }
+    });
+    if (changed) document.dispatchEvent(new CustomEvent("om:calculator-setups-restored"));
+  }
+
   // ---- export / import ------------------------------------------------------------------------------------
   var BACKUP_KIND = "nomadmate-local-backup";
   function exportData() {
@@ -287,7 +431,7 @@
         checklists: r[2].map(function (x) { return { id: x.id, request: x.request, text: x.text, created_at: x.created_at, saved_at: x.saved_at, ticks: x.ticks || {} }; }),
         template_ticks: r[3].map(function (x) { return { id: x.id, ticks: x.ticks || {} }; })
       };
-    });
+    }).then(addCalcExport);
   }
 
   function str(v, max) { return typeof v === "string" ? v.slice(0, max) : ""; }
@@ -325,6 +469,22 @@
       if (!x || typeof x !== "object" || !/^[a-z0-9-]{1,60}$/.test(String(x.id || ""))) return;
       out.template_ticks.push({ id: x.id, ticks: cleanTicks(x.ticks) });
     });
+    var calcError = null;
+    Object.keys(CALC).forEach(function (type) {
+      var field = CALC[type].field;
+      if (!ownKey(obj, field) || calcError) return;
+      var list = obj[field], cleaned = [];
+      if (!Array.isArray(list) || list.length > 50) calcError = calcText("invalid", { type: calcMessages[type] });
+      else {
+        list.forEach(function (x) {
+          var c = cleanCalc(type, x);
+          if (!c) calcError = calcText("invalid", { type: calcMessages[type] });
+          else cleaned.push(c);
+        });
+      }
+      out[field] = cleaned;
+    });
+    if (calcError) return { error: calcError };
     return { data: out };
   }
 
@@ -357,7 +517,11 @@
         if (options.useClientId && d.client_id) return setMeta("client_id", d.client_id);
       }).then(function () {
         if (d.selected_state) return setMeta("om_state", d.selected_state);
-      }).then(function () { return { ok: true, added: added, client_id: d.client_id }; });
+      }).then(function () {
+        var skipped = { count: 0 };
+        restoreCalc(d, added, skipped);
+        return { ok: true, added: added, client_id: d.client_id, calculator_skipped: skipped.count };
+      });
   }
 
   var api = {
@@ -374,7 +538,7 @@
     getTemplateTicks: getTemplateTicks, setTemplateTick: setTemplateTick, clearTemplateTicks: clearTemplateTicks, allTemplateTicks: allTemplateTicks,
     counts: counts, estimate: estimate, requestPersist: requestPersist, clearLocalData: function () { return serial(clearLocalData); },
     exportData: exportData, importData: function (o, opt) { return serial(function () { return importData(o, opt); }); }, validateBackup: validateBackup,
-    limits: LIMITS, uuidRe: UUID_RE
+    limits: LIMITS, uuidRe: UUID_RE, setCalculatorMessages: setCalculatorMessages, calculatorText: calcText
   };
   window.OMStore = api;
 })();

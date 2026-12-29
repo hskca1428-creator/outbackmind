@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "58c60fbd07a2",
-  "built_at": "2026-12-11T11:33:15Z",
+  "version": "ef5fca4b0686",
+  "built_at": "2026-12-29T09:00:50Z",
   "content_reviewed_from": "2026-11-18",
-  "content_reviewed_to": "2026-12-11",
+  "content_reviewed_to": "2026-12-29",
   "draft_items": [],
   "files": [
     {
@@ -15,14 +15,20 @@
     {
       "url": "/config/home.json",
       "path": "config/home.json",
-      "hash": "2bbb6785d21f146b",
-      "size": 2339
+      "hash": "71e4693b7e01e399",
+      "size": 2563
     },
     {
       "url": "/config/nav.json",
       "path": "config/nav.json",
       "hash": "3e7f240e1bc6ac34",
       "size": 1075
+    },
+    {
+      "url": "/config/solar.json",
+      "path": "config/solar.json",
+      "hash": "dcf304eac28dabfc",
+      "size": 26776
     },
     {
       "url": "/config/towing.json",
@@ -33,8 +39,14 @@
     {
       "url": "/css/offline.css",
       "path": "css/offline.css",
-      "hash": "4095747200826341",
-      "size": 41231
+      "hash": "45458303fa886a93",
+      "size": 41294
+    },
+    {
+      "url": "/css/solar.css",
+      "path": "css/solar.css",
+      "hash": "0de2e6139d20a252",
+      "size": 1940
     },
     {
       "url": "/css/towing.css",
@@ -57,14 +69,14 @@
     {
       "url": "/data/knowledge.json",
       "path": "data/knowledge.json",
-      "hash": "ef1831e26872879a",
-      "size": 137245
+      "hash": "9ac593fea7c69d94",
+      "size": 139566
     },
     {
       "url": "/data/settings.json",
       "path": "data/settings.json",
-      "hash": "e0f84dbc45d1e947",
-      "size": 2430
+      "hash": "cf652bbddd8c0d25",
+      "size": 2951
     },
     {
       "url": "/data/synonyms.json",
@@ -123,14 +135,14 @@
     {
       "url": "/",
       "path": "index.html",
-      "hash": "5191f31e2439f573",
-      "size": 44941
+      "hash": "889615064b406733",
+      "size": 71127
     },
     {
       "url": "/index.html",
       "path": "index.html",
-      "hash": "5191f31e2439f573",
-      "size": 44941
+      "hash": "889615064b406733",
+      "size": 71127
     },
     {
       "url": "/js/app.js",
@@ -141,8 +153,8 @@
     {
       "url": "/js/boot.js",
       "path": "js/boot.js",
-      "hash": "7837f099848aa36d",
-      "size": 1331
+      "hash": "4b2bf28d1433cd40",
+      "size": 1369
     },
     {
       "url": "/js/checklists.js",
@@ -171,8 +183,8 @@
     {
       "url": "/js/home.js",
       "path": "js/home.js",
-      "hash": "c30f20cc64f2ab74",
-      "size": 8910
+      "hash": "46daf71f08eadb2d",
+      "size": 8934
     },
     {
       "url": "/js/offline-page.js",
@@ -183,8 +195,8 @@
     {
       "url": "/js/offline.js",
       "path": "js/offline.js",
-      "hash": "5518a21100bc24a3",
-      "size": 16656
+      "hash": "2768cfe7a2deffa2",
+      "size": 17005
     },
     {
       "url": "/js/print.js",
@@ -213,14 +225,26 @@
     {
       "url": "/js/settings.js",
       "path": "js/settings.js",
-      "hash": "bcf6bba95695735e",
-      "size": 18164
+      "hash": "8cd69afc205c88a6",
+      "size": 18694
+    },
+    {
+      "url": "/js/solar-calc.js",
+      "path": "js/solar-calc.js",
+      "hash": "11efdfffd631090d",
+      "size": 6026
+    },
+    {
+      "url": "/js/solar-ui.js",
+      "path": "js/solar-ui.js",
+      "hash": "09a9d1e84e782136",
+      "size": 17711
     },
     {
       "url": "/js/store.js",
       "path": "js/store.js",
-      "hash": "778b3a001a7d550b",
-      "size": 22382
+      "hash": "f7d1544ff5620651",
+      "size": 29997
     },
     {
       "url": "/js/towing-calc.js",
@@ -231,8 +255,8 @@
     {
       "url": "/js/towing-ui.js",
       "path": "js/towing-ui.js",
-      "hash": "8d9d4b565ec7a7ba",
-      "size": 13869
+      "hash": "eaf8d24bb802db5a",
+      "size": 14113
     },
     {
       "url": "/manifest.webmanifest",

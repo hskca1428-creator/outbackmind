@@ -9,7 +9,7 @@
   function getJson(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); }
   function ready() {
     if (cfg) return Promise.resolve(cfg);
-    if (!loading) loading = getJson("/data/settings.json").then(function (d) { cfg = d; return d; }).catch(function (e) { loading = null; throw e; });
+    if (!loading) loading = getJson("/data/settings.json").then(function (d) { cfg = d; if (window.OMStore && window.OMStore.setCalculatorMessages) window.OMStore.setCalculatorMessages(d.calculator_backup); return d; }).catch(function (e) { loading = null; throw e; });
     return loading;
   }
   function el(tag, attrs, kids) {
@@ -246,8 +246,9 @@
       a.href = URL.createObjectURL(blob); a.download = "nomadmate-backup-" + ymd + ".json";
       document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1000);
-      var n = d.history.length + d.plans.length + d.checklists.length;
-      setStatus("Backup file created with " + d.history.length + " questions, " + d.plans.length + " plans and " + d.checklists.length + " checklists.");
+      var nt = (d.towing_setups || []).length, ns = (d.solar_setups || []).length;
+      var n = d.history.length + d.plans.length + d.checklists.length + nt + ns;
+      setStatus("Backup file created with " + d.history.length + " questions, " + d.plans.length + " plans and " + d.checklists.length + " checklists" + (nt || ns ? S.calculatorText("exported", { towing: nt, solar: ns }) : "."));
       var m = document.getElementById("importMsg"); if (m) m.textContent = "Backup file created (" + n + " saved items). Keep it somewhere private.";
     });
   }
@@ -256,7 +257,9 @@
     S.importData(obj, { useClientId: useId }).then(function (r) {
       if (!r.ok) { msg.textContent = r.error; return; }
       var a = r.added;
-      msg.textContent = "Restored. Added " + a.history + " questions, " + a.plans + " plans and " + a.checklists + " checklists. Existing items were kept." + (useId && r.client_id ? " This phone now uses the ID from the backup." : "");
+      var calcMsg = (a.towing || a.solar) ? S.calculatorText("restored", { towing: a.towing || 0, solar: a.solar || 0 }) : "";
+      if (r.calculator_skipped) calcMsg += S.calculatorText("skipped", { count: r.calculator_skipped });
+      msg.textContent = "Restored. Added " + a.history + " questions, " + a.plans + " plans and " + a.checklists + " checklists. Existing items were kept." + calcMsg + (useId && r.client_id ? " This phone now uses the ID from the backup." : "");
       if (useId && r.client_id && OM().setClientId) OM().setClientId(r.client_id);
       document.dispatchEvent(new CustomEvent("om:local-data-changed"));
       var dl = document.getElementById("setFacts"); if (dl) refreshCounts(dl);

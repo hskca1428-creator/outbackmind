@@ -1,0 +1,27 @@
+/* Solar and 12 V calculator. Shared calculator styles come from css/towing.css. */
+#view-solar [hidden] { display: none !important; }
+#view-solar fieldset, #view-solar .tow-field { min-width: 0; }
+#view-solar .wrap { overflow-wrap: anywhere; }
+#view-solar summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600; color: var(--text); }
+#view-solar input, #view-solar select { box-sizing: border-box; min-height: 44px; font-size: 16px; }
+#view-solar button { min-height: 44px; }
+#view-solar [aria-invalid="true"] { border-color: var(--danger); outline: 2px solid var(--danger); outline-offset: 1px; }
+.sol-items { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.sol-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px; min-width: 0; }
+.sol-item-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.sol-remove { margin-top: 26px; }
+.sol-item-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.sol-item-energy { margin: 8px 0 0; color: var(--text); font-weight: 600; }
+.sol-gap { margin-top: 8px; margin-bottom: 12px; }
+.sol-details { border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 16px; margin: 0 0 18px; background: var(--panel); }
+.sol-details[open] { padding-bottom: 14px; }
+.sol-details li, #solSources li { margin-bottom: 8px; line-height: 1.5; color: var(--muted); }
+.sol-value { margin: 6px 0; font-size: 1.65rem; line-height: 1.2; font-weight: 700; color: var(--text); }
+.sol-subhead { margin-top: 22px; }
+#solSources a { color: var(--accent-2); }
+#solResultsTitle { scroll-margin-top: 90px; }
+#solMsg ul { margin: 0; padding-left: 1.3rem; }
+@media (min-width: 720px) {
+  .sol-item-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sol-summary { display: grid; grid-template-columns: 1fr 1fr; }
+}

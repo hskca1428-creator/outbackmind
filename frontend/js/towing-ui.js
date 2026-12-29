@@ -346,6 +346,9 @@
     }
   }
 
+  document.addEventListener("om:calculator-setups-restored", function () { if (cfg) refreshSetupSelect(); });
+  window.addEventListener("storage", function (e) { if (cfg && (e.key === storageKey() || e.key === null)) refreshSetupSelect(); });
+
   cfgReady.then(function () {
     if (!cfg || cfg.enabled === false) return;
     applyLabels();
