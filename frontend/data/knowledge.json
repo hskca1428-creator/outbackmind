@@ -22,7 +22,7 @@
    "id": "planning",
    "title": "Trip planning",
    "blurb": "Plans, routes, seasons, fuel, packing and fatigue.",
-   "count": 7
+   "count": 8
   },
   {
    "id": "comms",
@@ -191,7 +191,7 @@
    "id": "plan-fuel",
    "kind": "guide",
    "title": "Plan your fuel stops",
-   "text": "Fuel use varies a lot on remote tracks, so plan every leg.\n- Carry enough fuel between all stops. Soft sand, muddy tracks and slow hilly terrain all increase fuel use (South Australia).\n- The lighter you travel, the lower your fuel use and the less wear on your vehicle (South Australia).\n- Calculate driving distances, check refuelling points and allow plenty of travelling time (Queensland Parks).\n- Check where fuel and food are available before you go. For remote trips, consider carrying extra fuel in a suitable fuel container, plus spare tyres and wheel-changing equipment (NSW National Parks).\n- Towing a caravan: fuel use rises for most light vehicles, particularly at speeds over 90 km/h, so plan to refuel more often (Transport for NSW).",
+   "text": "Fuel use varies a lot on remote tracks, so plan every leg.\n- Carry enough fuel between all stops. Soft sand, muddy tracks and slow hilly terrain all increase fuel use (South Australia).\n- The lighter you travel, the lower your fuel use and the less wear on your vehicle (South Australia).\n- Calculate driving distances, check refuelling points and allow plenty of travelling time (Queensland Parks).\n- Check where fuel and food are available before you go. For remote trips, consider carrying extra fuel in a suitable fuel container, plus spare tyres and wheel-changing equipment (NSW National Parks).\n- Towing a caravan: fuel use rises for most light vehicles, particularly at speeds over 90 km/h, so plan to refuel more often (Transport for NSW).\n- Before leaving, confirm that remote roadhouses will be open and have the fuel you need. Fuel adds weight. To estimate your range, see the guide \"Use the fuel range calculator\".",
    "category": "planning",
    "region": "Australia-wide",
    "tags": [
@@ -218,6 +218,53 @@
     {
      "source_name": "Transport for NSW: Caravans",
      "source_url": "https://www.transport.nsw.gov.au/roadsafety/road-users/drivers/caravans"
+    }
+   ],
+   "source_type": "government",
+   "source_notes": [
+    "This page still names an older South Australian transport department. Agency names may have changed.",
+    "Page last updated 22 September 2024."
+   ]
+  },
+  {
+   "id": "fuel-range-calculator",
+   "kind": "guide",
+   "title": "Use the fuel range calculator",
+   "text": "NomadMate includes a Fuel range calculator that works without signal. Open Calculators from the Home screen, then Fuel range. Use it alongside the guide \"Plan your fuel stops\". The result is a guide only.\n- Enter your tank capacity and the fuel now in the tank. If you are towing, use your own measured consumption in L/100 km while towing. Fuel use varies a lot on remote tracks (South Australia).\n- To measure consumption, fill the tank completely, drive, then fill it completely again. Divide the litres used by the kilometres driven and multiply by 100. Include any fuel transferred from jerry cans.\n- You can add the fuel in your jerry cans. NSW National Parks suggests considering extra fuel in a suitable fuel container for remote trips.\n- The starting tank, consumption, jerry can and reserve figures are editable examples without a published source. Change them before relying on the results.\n- Safe range is the distance you can travel while keeping your chosen reserve. You can set the reserve in litres or as a percentage of tank capacity.\n- Add an optional percentage allowance if conditions will increase fuel use. Soft sand, muddy tracks and slow, hilly terrain all increase fuel use (South Australia). If your measured consumption already includes those conditions, leave the allowance blank.\n- Add up to 12 legs, including detours. For each later leg, choose whether to continue without refuelling, fill the main tank only, or fill the main tank and restore jerry cans to their starting amounts.\n- OK means you arrive with your reserve and more than 10% of the tank capacity above it. Close means you arrive with your reserve but no more than that extra amount. Too far means you would use part of your reserve or run out; the calculator shows how many extra litres are needed. The close margin is a calculator setting, not an official safety standard.\n- You can type a fuel price in cents per litre to estimate the cost of fuel used on the trip. The calculator has no live prices and no list of fuel stations.\n- Calculate driving distances and check refuelling points (Queensland Parks). Before leaving, and again before each long stretch, confirm that remote roadhouses will be open when you arrive and have the fuel you need.\n- WorkSafe WA advises carrying petrol in approved jerry cans that meet AS 2906. Secure containers in a trailer or ute tray where possible. Otherwise seal them tightly, secure them upright and ventilate the vehicle. Do not smoke or vape nearby, and keep petrol away from fertilisers and oxidising agents.\n- Fuel adds weight. Conventional diesel weighs 0.82 to 0.85 kg per litre at 15 degrees Celsius, before adding the weight of any containers. Include extra fuel and containers in your load and check your weight limits.\n- Save up to 10 setups on this phone. They are included in backups made from the Saved screen.\n- Sources and figures were last reviewed on 29 December 2026, Melbourne time.",
+   "category": "planning",
+   "region": "Australia-wide",
+   "tags": [
+    "calculator",
+    "fuel",
+    "range",
+    "petrol",
+    "diesel",
+    "jerry can",
+    "towing",
+    "fuel economy",
+    "L/100 km"
+   ],
+   "source_file": "knowledge/guides-planning.txt",
+   "last_reviewed": "2026-12-29",
+   "status": "approved",
+   "source_name": "South Australia Landscape Board: Outback safety",
+   "source_url": "https://www.landscape.sa.gov.au/saal/get-involved/visiting-our-region/outback-safety",
+   "extra_sources": [
+    {
+     "source_name": "NSW National Parks: Stay safe in Outback NSW",
+     "source_url": "https://www.nationalparks.nsw.gov.au/safety/outback-safety"
+    },
+    {
+     "source_name": "Queensland Parks: Four-wheel drive with care",
+     "source_url": "https://parks.qld.gov.au/before-you-visit/visit-with-care/four-wheel-drive-with-care"
+    },
+    {
+     "source_name": "WorkSafe WA: Transporting containers of petrol",
+     "source_url": "https://www.worksafe.wa.gov.au/transporting-containers-petrol"
+    },
+    {
+     "source_name": "Australian Government: Fuel Quality Standards (Conventional Diesel) Determination 2025",
+     "source_url": "https://www.legislation.gov.au/F2025L00164/latest"
     }
    ],
    "source_type": "government",

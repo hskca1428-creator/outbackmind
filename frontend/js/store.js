@@ -278,16 +278,21 @@
   var CALC = {
     towing: { field: "towing_setups", key: "om_towing_setups_v1", max: 10 },
     solar: { field: "solar_setups", key: "om_solar_setups_v1", max: 10 },
-    supplies: { field: "supplies_setups", key: "om_supplies_setups_v1", max: 10 }
+    supplies: { field: "supplies_setups", key: "om_supplies_setups_v1", max: 10 },
+    fuel: { field: "fuel_setups", key: "om_fuel_setups_v1", max: 10 }
   };
   var TOW_FIELDS = ["veh_tare", "veh_gvm", "veh_gcm", "veh_tow_cap", "veh_tbm_limit", "veh_towbar",
     "van_tare", "van_atm", "van_gtm", "trip_veh_load", "trip_van_load", "trip_tbm",
     "wb_veh_unhitched", "wb_veh_hitched", "wb_van_unhitched", "wb_van_hitched", "wb_tbm", "wb_combo"];
   var SOL_SETTINGS = ["battery_type", "days", "region", "season", "custom_sun", "inverter", "system_loss", "heat_loss", "existing_battery", "existing_solar", "charge"];
   var SUP_FIELDS = ["people", "pets", "trip_days", "reserve_days", "conditions", "water_plan", "water_per_person", "water_per_pet", "extra_water", "water_carried", "use_gas", "food_days", "food_per_person", "food_per_pet", "other_weight", "use_waste", "grey_capacity", "grey_current", "grey_daily", "black_capacity", "black_current", "black_daily", "payload_source", "payload_manual", "towing_id", "towing_part", "payload_share", "payload_includes"];
+  var FUEL_FIELDS = ["tank_capacity", "tank_fuel", "consumption", "use_jerry", "jerry_count", "jerry_fuel", "reserve_mode", "reserve_litres", "reserve_percent", "allowance", "price"];
+  var FUEL_LEG_FIELDS = ["distance", "start", "allowance"];
   var calcMessages = {
     invalid: "The backup contains invalid {type} setups, so nothing was restored.",
-    solar: "solar", towing: "towing", supplies: "supplies",
+    solar: "solar", towing: "towing", supplies: "supplies", fuel: "fuel",
+    restored_fuel: " Added {count} fuel setup(s).",
+    exported_fuel: " Added {count} fuel setup(s) to the backup.",
     restored_supplies: " Added {count} supplies setup(s).",
     exported_supplies: " Added {count} supplies setup(s) to the backup.",
     restored: " Added {towing} towing setup(s) and {solar} solar setup(s).",
@@ -349,6 +354,38 @@
           return item;
         });
       });
+    } else if (type === "fuel") {
+      if (!isObj(x.settings) || !Array.isArray(x.legs) || x.legs.length > 12) return null;
+      out.settings = {};
+      function fuelCheck(k, val, leg) {
+        if (typeof val !== "string") { bad = true; return; }
+        if (!leg && k === "use_jerry") { if (val !== "yes" && val !== "no") bad = true; return; }
+        if (!leg && k === "reserve_mode") { if (val !== "litres" && val !== "percent") bad = true; return; }
+        if (leg && k === "start") { if (["carry", "tank", "all"].indexOf(val) < 0) bad = true; return; }
+        var optional = (!leg && (k === "allowance" || k === "price")) || (leg && k === "allowance");
+        if (optional && val.trim() === "") return;
+        if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(val.trim()) || !isFinite(Number(val)) || Number(val) < 0) { bad = true; return; }
+        var n = Number(val);
+        if ((!leg && (k === "tank_capacity" || k === "consumption" || k === "price") || leg && k === "distance") && n <= 0) bad = true;
+        if (!leg && k === "jerry_count" && Math.floor(n) !== n) bad = true;
+        if (!leg && k === "reserve_percent" && n > 100) bad = true;
+      }
+      FUEL_FIELDS.forEach(function (k) {
+        var val = ownKey(x.settings, k) ? scalar(x.settings[k]) : null;
+        fuelCheck(k, val, false);
+        out.settings[k] = val;
+      });
+      if (Number(out.settings.tank_fuel) > Number(out.settings.tank_capacity)) bad = true;
+      out.legs = x.legs.map(function (it) {
+        if (!isObj(it) || typeof it.name !== "string" || !it.name.trim() || it.name.length > 60) { bad = true; return null; }
+        var item = { name: it.name.trim() };
+        FUEL_LEG_FIELDS.forEach(function (k) {
+          var val = ownKey(it, k) ? scalar(it[k]) : null;
+          fuelCheck(k, val, true);
+          item[k] = val;
+        });
+        return item;
+      });
     } else {
       if (!isObj(x.settings) || !Array.isArray(x.items) || !x.items.length || x.items.length > 30) return null;
       out.settings = copy(x.settings, SOL_SETTINGS, {});
@@ -386,7 +423,7 @@
     return data;
   }
   function calcContent(type, x) {
-    return JSON.stringify(type === "towing" ? x.fields : (type === "supplies" ? [x.settings, x.bottles, x.appliances] : [x.settings, x.items]));
+    return JSON.stringify(type === "towing" ? x.fields : type === "fuel" ? [x.settings, x.legs] : (type === "supplies" ? [x.settings, x.bottles, x.appliances] : [x.settings, x.items]));
   }
   // Compare key-independent content: imported and original objects use the same whitelisted order.
   function restoreCalc(d, added, skipped) {

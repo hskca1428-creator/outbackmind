@@ -22,6 +22,12 @@
       "icon": "drop",
       "title": "Water, gas and food",
       "hint": "See how long your supplies will last off grid and how much they weigh."
+    },
+    {
+      "href": "#fuel",
+      "icon": "pin",
+      "title": "Fuel range",
+      "hint": "Check how far your fuel will take you and whether each leg is too long."
     }
   ]
 }

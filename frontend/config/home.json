@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "Home screen tiles. Edit this file to change, reorder, rename or hide a tile; no code change is needed. Each href is a screen route (#ask, #plans, #guides, #checklists, #settings (Saved), #emergency, #calculators, #towing, #solar, #supplies). 'anchor' (optional) scrolls to an element id on the home screen instead of opening a screen. 'icon' is the name of an inline SVG symbol in index.html (i-<icon>). 'availability' is offline, online or mixed. 'screens' sets how many saved questions and plans show before 'Show all'.",
+  "note": "Home screen tiles. Edit this file to change, reorder, rename or hide a tile; no code change is needed. Each href is a screen route (#ask, #plans, #guides, #checklists, #settings (Saved), #emergency, #calculators, #towing, #solar, #supplies, #fuel). 'anchor' (optional) scrolls to an element id on the home screen instead of opening a screen. 'icon' is the name of an inline SVG symbol in index.html (i-<icon>). 'availability' is offline, online or mixed. 'screens' sets how many saved questions and plans show before 'Show all'.",
   "title": "What do you need?",
   "availability_labels": {
     "offline": "Works without signal",
@@ -72,7 +72,7 @@
     {
       "id": "calculators",
       "title": "Calculators",
-      "hint": "Towing, solar and supplies",
+      "hint": "Towing, solar, supplies and fuel range",
       "icon": "calculator",
       "href": "#calculators",
       "availability": "offline",

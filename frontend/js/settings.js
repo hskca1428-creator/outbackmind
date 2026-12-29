@@ -248,8 +248,9 @@
       setTimeout(function () { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1000);
       var nt = (d.towing_setups || []).length, ns = (d.solar_setups || []).length;
       var nsup = (d.supplies_setups || []).length;
-      var n = d.history.length + d.plans.length + d.checklists.length + nt + ns + nsup;
-      setStatus("Backup file created with " + d.history.length + " questions, " + d.plans.length + " plans and " + d.checklists.length + " checklists" + (nt || ns ? S.calculatorText("exported", { towing: nt, solar: ns }) : ".") + (nsup ? S.calculatorText("exported_supplies", { count: nsup }) : ""));
+      var nfuel = (d.fuel_setups || []).length;
+      var n = d.history.length + d.plans.length + d.checklists.length + nt + ns + nsup + nfuel;
+      setStatus("Backup file created with " + d.history.length + " questions, " + d.plans.length + " plans and " + d.checklists.length + " checklists" + (nt || ns ? S.calculatorText("exported", { towing: nt, solar: ns }) : ".") + (nsup ? S.calculatorText("exported_supplies", { count: nsup }) : "") + (nfuel ? S.calculatorText("exported_fuel", { count: nfuel }) : ""));
       var m = document.getElementById("importMsg"); if (m) m.textContent = "Backup file created (" + n + " saved items). Keep it somewhere private.";
     });
   }
@@ -259,6 +260,7 @@
       if (!r.ok) { msg.textContent = r.error; return; }
       var a = r.added;
       var calcMsg = (a.towing || a.solar) ? S.calculatorText("restored", { towing: a.towing || 0, solar: a.solar || 0 }) : "";
+      if (a.fuel) calcMsg += S.calculatorText("restored_fuel", { count: a.fuel });
       if (a.supplies) calcMsg += S.calculatorText("restored_supplies", { count: a.supplies });
       if (r.calculator_skipped) calcMsg += S.calculatorText("skipped", { count: r.calculator_skipped });
       msg.textContent = "Restored. Added " + a.history + " questions, " + a.plans + " plans and " + a.checklists + " checklists. Existing items were kept." + calcMsg + (useId && r.client_id ? " This phone now uses the ID from the backup." : "");

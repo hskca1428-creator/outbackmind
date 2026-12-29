@@ -1,0 +1,350 @@
+{
+  "schema": 1,
+  "figures_reviewed": "2026-12-29",
+  "enabled": true,
+  "storage_key": "om_fuel_setups_v1",
+  "max_setups": 10,
+  "max_name_chars": 60,
+  "max_items": 12,
+  "constants": {
+    "close_percent": 10,
+    "diesel_kg_min": 0.82,
+    "diesel_kg_max": 0.85
+  },
+  "sections": [
+    {
+      "id": "vehicle",
+      "title": "Your fuel",
+      "fields": [
+        "tank_capacity",
+        "tank_fuel",
+        "consumption",
+        "use_jerry",
+        "jerry_count",
+        "jerry_fuel"
+      ]
+    },
+    {
+      "id": "reserve",
+      "title": "Reserve and conditions",
+      "fields": [
+        "reserve_mode",
+        "reserve_litres",
+        "reserve_percent",
+        "allowance"
+      ]
+    },
+    {
+      "id": "cost",
+      "title": "Trip fuel cost (optional)",
+      "fields": [
+        "price"
+      ],
+      "collapsed": true
+    }
+  ],
+  "fields": {
+    "tank_capacity": {
+      "label": "Tank capacity (L)",
+      "default": 80,
+      "min": 1,
+      "max": 2000,
+      "hint": "Editable example. Check your vehicle manual. Include built-in auxiliary tanks if you use them."
+    },
+    "tank_fuel": {
+      "label": "Fuel now in the tank (L)",
+      "default": 80,
+      "min": 0,
+      "max": 2000,
+      "hint": "Editable example. Enter the fuel you have now, not including jerry cans."
+    },
+    "consumption": {
+      "label": "Fuel consumption (L/100 km)",
+      "default": 18,
+      "min": 0.1,
+      "max": 200,
+      "hint": "Editable example, not a figure for your vehicle. If you are towing, use your own measured consumption while towing. You can work it out with the helper below."
+    },
+    "use_jerry": {
+      "label": "Are you carrying jerry cans?",
+      "type": "select",
+      "options": {
+        "no": "No",
+        "yes": "Yes"
+      },
+      "default": "no"
+    },
+    "jerry_count": {
+      "label": "Number of jerry cans",
+      "default": 1,
+      "min": 0,
+      "max": 20,
+      "hint": "Editable example.",
+      "whole": true
+    },
+    "jerry_fuel": {
+      "label": "Fuel now in each jerry can (L)",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "hint": "Editable example. Enter the fuel actually in each can. If the cans hold different amounts, enter one can and put the total fuel in all cans here."
+    },
+    "reserve_mode": {
+      "label": "Set your reserve as",
+      "type": "select",
+      "options": {
+        "litres": "Litres",
+        "percent": "Percentage of tank capacity"
+      },
+      "default": "litres"
+    },
+    "reserve_litres": {
+      "label": "Reserve to keep unused (L)",
+      "default": 20,
+      "min": 0,
+      "max": 2000,
+      "hint": "Editable example. This is the fuel you want left on arrival at each fuel stop. Increase it for remote trips."
+    },
+    "reserve_percent": {
+      "label": "Reserve to keep unused (% of tank capacity)",
+      "default": 25,
+      "min": 0,
+      "max": 100,
+      "hint": "Editable example. This percentage is based on the tank capacity, not including jerry cans."
+    },
+    "allowance": {
+      "label": "Extra fuel use for conditions (%)",
+      "default": "",
+      "min": 0,
+      "max": 300,
+      "hint": "Optional. Soft sand, muddy tracks and slow, hilly terrain increase fuel use. You can also allow for headwinds or corrugations. For example, entering 20 adds 20% to your consumption. Leave blank or enter 0 to add nothing. If your measured consumption already includes these conditions, do not add them again.",
+      "optional": true
+    },
+    "price": {
+      "label": "Fuel price (cents per litre)",
+      "default": "",
+      "min": 0.1,
+      "max": 2000,
+      "hint": "Optional. Type a price yourself. For example, enter 220 for $2.20 per litre. This calculator does not look up prices or fuel stations.",
+      "optional": true
+    }
+  },
+  "columns": {
+    "distance": {
+      "label": "Distance to next fuel or end of leg (km)",
+      "default": 250,
+      "min": 0.1,
+      "max": 10000
+    },
+    "start": {
+      "label": "Before starting this leg",
+      "type": "select",
+      "options": {
+        "carry": "Do not refuel: continue with the fuel left",
+        "tank": "Fill the main tank only",
+        "all": "Fill the main tank and refill jerry cans to starting amounts"
+      },
+      "default": "tank"
+    },
+    "allowance": {
+      "label": "Different conditions allowance for this leg (%)",
+      "default": "",
+      "min": 0,
+      "max": 300,
+      "hint": "Optional. Leave blank to use the allowance for all legs. A number here replaces that allowance; enter 0 for no extra fuel use.",
+      "optional": true
+    }
+  },
+  "lists": {
+    "legs": [
+      "distance",
+      "start",
+      "allowance"
+    ]
+  },
+  "starter": {
+    "legs": [
+      {
+        "name": "Example first fuel stop",
+        "distance": 250,
+        "start": "tank",
+        "allowance": ""
+      }
+    ]
+  },
+  "custom": {
+    "legs": {
+      "name": "Next fuel stop",
+      "distance": "",
+      "start": "tank",
+      "allowance": ""
+    }
+  },
+  "helper": {
+    "litres": {
+      "label": "Litres added to refill",
+      "default": "",
+      "min": 0.1,
+      "max": 5000
+    },
+    "km": {
+      "label": "Distance driven (km)",
+      "default": "",
+      "min": 0.1,
+      "max": 100000
+    }
+  },
+  "caveat": {
+    "title": "This is a guide only",
+    "text": "This is a guide only. Actual fuel use changes with towing, load, weather and road conditions. Before leaving, and again before each long stretch, confirm that remote roadhouses will be open when you arrive and have the fuel you need.",
+    "jerry_title": "Carrying jerry cans",
+    "jerry": "WorkSafe WA advises carrying petrol in approved jerry cans that meet AS 2906. Secure containers in a trailer or ute tray where possible. Otherwise seal them tightly, secure them upright and ventilate the vehicle. Do not smoke or vape nearby, and keep petrol away from fertilisers and oxidising agents. Follow local rules and the container instructions.",
+    "weight_title": "Weight",
+    "weight": "Fuel adds weight, including fuel carried in jerry cans. Check your vehicle and trailer weight limits before carrying extra fuel. Figures and sources were last reviewed on 29 December 2026, Melbourne time."
+  },
+  "sources": {
+    "sa-outback": {
+      "source_name": "South Australia Landscape Board: Outback safety",
+      "source_url": "https://www.landscape.sa.gov.au/saal/get-involved/visiting-our-region/outback-safety",
+      "used_for": "Fuel use varies on remote tracks and increases in soft sand, mud and slow, hilly terrain.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "npws-outback": {
+      "source_name": "NSW National Parks: Stay safe in Outback NSW",
+      "source_url": "https://www.nationalparks.nsw.gov.au/safety/outback-safety",
+      "used_for": "Checking local fuel supplies and carrying suitable fuel containers.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "qld-4wd": {
+      "source_name": "Queensland Parks: Four-wheel drive with care",
+      "source_url": "https://parks.qld.gov.au/before-you-visit/visit-with-care/four-wheel-drive-with-care",
+      "used_for": "Calculating distances and checking refuelling points.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "wa": {
+      "source_name": "WorkSafe WA: Transporting containers of petrol",
+      "source_url": "https://www.worksafe.wa.gov.au/transporting-containers-petrol",
+      "used_for": "Approved fuel containers and safe carriage of petrol.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "diesel": {
+      "source_name": "Australian Government: Fuel Quality Standards (Conventional Diesel) Determination 2025",
+      "source_url": "https://www.legislation.gov.au/F2025L00164/latest",
+      "used_for": "Conventional diesel density of 0.82 to 0.85 kg per litre at 15 degrees Celsius.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    }
+  },
+  "text": {
+    "calculators": "Back to Calculators",
+    "saved_title": "Saved setups",
+    "name": "Setup name",
+    "name_hint": "Saving under the same name updates that setup.",
+    "saved_label": "Saved setups on this phone",
+    "choose": "Choose a saved setup",
+    "load": "Load",
+    "delete": "Delete",
+    "save": "Save this setup",
+    "clear": "Start again",
+    "work_out": "Work out",
+    "remove": "Remove",
+    "remove_item": "Remove {name}",
+    "results": "Results",
+    "assumptions_title": "How this is worked out",
+    "sources_title": "Sources",
+    "source_reviewed": "Last reviewed {date}.",
+    "invalid": "Check {field}: enter {whole} from {min} to {max}.",
+    "invalid_choice": "Check {field}: choose one of the listed options.",
+    "need_name": "Give this setup a short name before saving.",
+    "saved": "Saved on this phone. Saved setups are included when you make a backup from the Saved screen.",
+    "save_failed": "This phone could not save the change. Storage may be full or blocked.",
+    "saved_full": "You already have {max} saved setups. Delete one to save another.",
+    "deleted": "Saved setup deleted.",
+    "choose_first": "Choose a saved setup first.",
+    "stale": "You have changed some entries. Select Work out to update the results.",
+    "whole_number": "a whole number",
+    "a_number": "a number",
+    "title": "Fuel range",
+    "intro": "Estimate how far your fuel will take you while keeping a reserve. The starting figures are editable examples: replace them with figures for your vehicle and trip.",
+    "legs_title": "Legs of your trip",
+    "legs_hint": "Add each stretch to the next fuel stop, including detours. For each later leg, choose whether you will refuel before starting it. To see only your safe range, remove all legs.",
+    "leg_name": "Leg name or destination",
+    "add_leg": "Add a leg",
+    "invalid_name": "Give each leg a name or destination.",
+    "too_many": "You can add up to {max} legs.",
+    "tank_error": "Fuel now in the tank cannot be more than the tank capacity.",
+    "reserve_error": "The reserve cannot be more than the fuel you can carry with a full tank and the jerry fuel entered at the start.",
+    "load_failed": "The fuel range calculator could not load its settings. Emergency and your other screens are still available.",
+    "helper_title": "Work out your own fuel consumption",
+    "helper_hint": "Fill the tank completely and reset your trip meter. Drive with your usual load; measure while towing if your trip involves towing. Then fill the tank completely again. Enter the litres used to refill and the kilometres driven. Include any fuel transferred from jerry cans during that drive.",
+    "helper_calc": "Calculate consumption",
+    "helper_use": "Use this consumption figure",
+    "helper_result": "Your measured consumption is {value} L/100 km, rounded up to two decimal places.",
+    "helper_used": "Fuel consumption is now {value} L/100 km. Select Work out to update the results.",
+    "helper_range": "The measured consumption must be between {min} and {max} L/100 km to use it here.",
+    "range_title": "Safe range: {range} km",
+    "range_detail": "You have {total} L: {tank} L in the tank and {jerry} L in jerry cans. Safe range keeps {reserve} L unused.",
+    "range_full": "With a full tank and your starting jerry can fuel: {range} km.",
+    "range_consumption": "Consumption used for this range: {value} L/100 km, including {allowance}% extra for conditions.",
+    "range_zero_reserve": "You have set the reserve to zero. Keep extra fuel for detours, rough tracks or a closed fuel stop.",
+    "range_below_reserve": "You have no fuel available above your reserve. Refuel before starting.",
+    "summary_ok": "OK: every leg leaves your reserve and some extra fuel.",
+    "summary_close": "Close: at least one leg leaves very little fuel above your reserve.",
+    "summary_far": "Too far: at least one leg would use part of your reserve or run out of fuel. Change your plan before leaving.",
+    "no_legs": "No legs entered. Add a leg to check the distance to your next fuel stop.",
+    "leg_title": "Leg {number}: {name} ({distance} km)",
+    "ok": "OK",
+    "close": "Close",
+    "far": "Too far",
+    "leg_start_initial": "Starts with the fuel now in the tank and jerry cans: {fuel} L.",
+    "leg_start_carry": "Starts with fuel left from the previous leg, without refuelling: {fuel} L.",
+    "leg_start_tank": "Starts after filling the main tank only: {fuel} L.",
+    "leg_start_all": "Starts after filling the main tank and restoring jerry cans to their starting amounts: {fuel} L.",
+    "leg_needed": "Fuel needed for driving: {fuel} L (at {consumption} L/100 km).",
+    "leg_left": "Fuel left on arrival: {fuel} L. Reserve to keep: {reserve} L.",
+    "leg_left_empty": "Fuel left on arrival: none. The fuel would run out before the end of this leg.",
+    "leg_ok": "You would arrive with your reserve and more than {margin} L extra.",
+    "leg_close": "You would arrive with your reserve, but no more than {margin} L extra. Refuel earlier or carry extra fuel.",
+    "leg_far": "Extra fuel needed before starting: {extra} L, so you can arrive with your reserve intact.",
+    "leg_beyond": "Even a full tank with the jerry fuel entered at the start would not cover this leg and keep your reserve. Add an earlier fuel stop or change the route.",
+    "leg_tank_space": "If you add this extra fuel, do not fill the tank beyond its capacity. Carry any fuel that does not fit in suitable fuel containers.",
+    "leg_earlier": "An earlier leg would run out of fuel. This later result only applies if you first change the plan or add fuel so that you can reach this leg.",
+    "leg_deficit": "The previous leg would run out of fuel. The extra litres shown for this leg include the earlier shortage.",
+    "totals": "All legs: {distance} km, using {fuel} L of fuel.",
+    "cost": "Estimated trip fuel cost: {cost}.",
+    "cost_detail": "Based on {fuel} L used across all legs at {price} cents per litre. Fuel prices can differ between stops.",
+    "cost_empty": "Add a leg to estimate the cost of your trip.",
+    "weight_title": "Fuel weight",
+    "weight_diesel": "If your vehicle uses conventional diesel, the fuel at the start weighs roughly {low} to {high} kg. This estimate excludes jerry cans and other containers.",
+    "weight_note": "Fuel adds weight. Include extra fuel and its containers in your vehicle or trailer load, and do not count fuel twice if it is already included in a weighed load.",
+    "results_note": "Range and fuel left are rounded down. Fuel needed, reserve and extra fuel are rounded up. Fuel left includes any remaining jerry can fuel.",
+    "assumptions": [
+      "Fuel consumption for conditions = consumption entered multiplied by (1 + allowance divided by 100).",
+      "Safe range = (fuel in the tank + fuel in jerry cans - reserve) divided by consumption for conditions, multiplied by 100. If the result is below zero, safe range is zero.",
+      "Fuel needed for a leg = distance divided by 100, multiplied by consumption for that leg's conditions.",
+      "The calculator treats tank fuel as used first, then jerry can fuel. Only count jerry can fuel that you can safely transfer to the tank.",
+      "Filling the main tank only keeps any remaining jerry can fuel. Each refill choice is shown in the result for that leg.",
+      "Too far means arriving with less than your reserve. Close means arriving with your reserve and no more than 10% of the tank capacity above it (8 L for an 80 L tank). OK means arriving with more than that. The 10% close margin is a calculator setting, not an official safety standard.",
+      "The reserve is kept for arrival; it is not subtracted again for every leg. Trip cost counts only fuel used while driving, and does not add the cost of the reserve.",
+      "Starting values, reserve and allowances have no published source. They are editable examples, not recommendations for a particular vehicle."
+    ],
+    "guide": "Read: Use the fuel range calculator",
+    "existing_guide": "Read: Plan your fuel stops",
+    "towing_link": "Check fuel weight in Towing",
+    "legs_announced": "{name} {action}.",
+    "added": "added",
+    "removed": "removed",
+    "source_note": "The starting fuel figures and reserve are editable examples without a published source. This calculator does not use live fuel prices or a list of fuel stations.",
+    "leg_label": "Leg {number}: {name}",
+    "updated": "Saved setup updated on this phone. Saved setups are included when you make a backup from the Saved screen.",
+    "range_detail_tank": "You have {tank} L in the tank. Safe range keeps {reserve} L unused.",
+    "range_consumption_none": "Consumption used for this range: {value} L/100 km.",
+    "range_full_tank": "Safe range with a full tank: {range} km.",
+    "leg_start_initial_tank": "Starts with the fuel now in the tank: {fuel} L.",
+    "leg_start_tank_only": "Starts after filling the main tank: {fuel} L."
+  }
+}

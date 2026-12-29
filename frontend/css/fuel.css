@@ -1,0 +1,31 @@
+/* Fuel range calculator. Shared calculator styles come from towing.css and solar.css. */
+#view-fuel [hidden] { display: none !important; }
+#view-fuel fieldset, #view-fuel .tow-field, #view-fuel .sol-details { min-width: 0; }
+#view-fuel .wrap { overflow-wrap: break-word; }
+#view-fuel summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600; color: var(--text); }
+#view-fuel input, #view-fuel select { box-sizing: border-box; width: 100%; min-height: 44px; font-size: 16px; }
+#view-fuel button { min-height: 44px; white-space: normal; }
+#view-fuel a:not(.back-link) { color: var(--accent-2); text-decoration: underline; }
+#view-fuel [aria-invalid="true"] { border-color: var(--danger); outline: 2px solid var(--danger); outline-offset: 1px; }
+.fuel-view .fuel-legs { list-style: none; padding: 0; margin-top: 12px; }
+.fuel-view .sol-item-head .tow-field { margin-bottom: 0; }
+#fuelSources li, #view-fuel .sol-details li { margin-bottom: 8px; line-height: 1.5; color: var(--muted); }
+#fuelResultsTitle { scroll-margin-top: 90px; }
+#fuelMsg ul { margin: 0; padding-left: 1.3rem; }
+#fuelSummary h3 { margin: 0; font-size: 1.3rem; }
+#fuelSummary .fuel-summary-status { font-weight: 700; }
+.fuel-block { margin-bottom: 18px; }
+.fuel-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#view-fuel a { overflow-wrap: anywhere; }
+@media (forced-colors: active) {
+  #view-fuel .tow-check, #view-fuel .tow-overall { border: 2px solid CanvasText; }
+}
+@media (min-width: 720px) and (max-width: 1099px) {
+  #view-calculators .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  #view-calculators .calc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+#fuelSummary .fuel-range { font-size: 1.3rem; }
+#view-fuel .fuel-status { display: inline-block; border: 1px solid currentColor; border-radius: 999px; padding: 2px 12px; }

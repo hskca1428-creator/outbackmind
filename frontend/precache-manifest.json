@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "004c873c90a5",
-  "built_at": "2026-12-29T09:47:28Z",
+  "version": "95486b348905",
+  "built_at": "2026-12-29T10:45:48Z",
   "content_reviewed_from": "2026-11-18",
   "content_reviewed_to": "2026-12-29",
   "draft_items": [],
@@ -15,14 +15,20 @@
     {
       "url": "/config/calculators.json",
       "path": "config/calculators.json",
-      "hash": "05b37fad5a3cb017",
-      "size": 739
+      "hash": "280063a653fceb52",
+      "size": 913
+    },
+    {
+      "url": "/config/fuel.json",
+      "path": "config/fuel.json",
+      "hash": "97d1cc82863c7aee",
+      "size": 16993
     },
     {
       "url": "/config/home.json",
       "path": "config/home.json",
-      "hash": "86368c08bcadabd6",
-      "size": 2401
+      "hash": "346bac693a68e475",
+      "size": 2420
     },
     {
       "url": "/config/nav.json",
@@ -49,10 +55,16 @@
       "size": 18622
     },
     {
+      "url": "/css/fuel.css",
+      "path": "css/fuel.css",
+      "hash": "d856f4530454b015",
+      "size": 1953
+    },
+    {
       "url": "/css/offline.css",
       "path": "css/offline.css",
-      "hash": "5b1a3569e09c6a42",
-      "size": 41456
+      "hash": "60f0291f7b483a61",
+      "size": 41515
     },
     {
       "url": "/css/solar.css",
@@ -87,14 +99,14 @@
     {
       "url": "/data/knowledge.json",
       "path": "data/knowledge.json",
-      "hash": "986d1fabbb0669ea",
-      "size": 143598
+      "hash": "19e697be0e66f732",
+      "size": 148300
     },
     {
       "url": "/data/settings.json",
       "path": "data/settings.json",
-      "hash": "15215b7bb930330b",
-      "size": 3145
+      "hash": "0c8b0d799ab18fce",
+      "size": 3306
     },
     {
       "url": "/data/synonyms.json",
@@ -153,14 +165,14 @@
     {
       "url": "/",
       "path": "index.html",
-      "hash": "1c9fe4ad2d912b07",
-      "size": 102318
+      "hash": "3c3f1587fd12b7c0",
+      "size": 119821
     },
     {
       "url": "/index.html",
       "path": "index.html",
-      "hash": "1c9fe4ad2d912b07",
-      "size": 102318
+      "hash": "3c3f1587fd12b7c0",
+      "size": 119821
     },
     {
       "url": "/js/app.js",
@@ -171,8 +183,8 @@
     {
       "url": "/js/boot.js",
       "path": "js/boot.js",
-      "hash": "595f690b08084d77",
-      "size": 1463
+      "hash": "f2e1942a984e3da3",
+      "size": 1499
     },
     {
       "url": "/js/checklists.js",
@@ -193,6 +205,18 @@
       "size": 26015
     },
     {
+      "url": "/js/fuel-calc.js",
+      "path": "js/fuel-calc.js",
+      "hash": "54129a1e1e4859cf",
+      "size": 6703
+    },
+    {
+      "url": "/js/fuel-ui.js",
+      "path": "js/fuel-ui.js",
+      "hash": "edb8017398a6d8e7",
+      "size": 17467
+    },
+    {
       "url": "/js/guides.js",
       "path": "js/guides.js",
       "hash": "4a89800f0e07e867",
@@ -201,8 +225,8 @@
     {
       "url": "/js/home.js",
       "path": "js/home.js",
-      "hash": "3e2f5c1a48622a68",
-      "size": 9000
+      "hash": "5fcd908f6efdf8a9",
+      "size": 9022
     },
     {
       "url": "/js/offline-page.js",
@@ -213,8 +237,8 @@
     {
       "url": "/js/offline.js",
       "path": "js/offline.js",
-      "hash": "a4b515c0b8c22791",
-      "size": 17656
+      "hash": "4b3f457bbf483fec",
+      "size": 17891
     },
     {
       "url": "/js/print.js",
@@ -243,8 +267,8 @@
     {
       "url": "/js/settings.js",
       "path": "js/settings.js",
-      "hash": "4c4ed97679d7daad",
-      "size": 18918
+      "hash": "6fcab13ac3c47a6b",
+      "size": 19126
     },
     {
       "url": "/js/solar-calc.js",
@@ -261,8 +285,8 @@
     {
       "url": "/js/store.js",
       "path": "js/store.js",
-      "hash": "7161aea57d9ba78c",
-      "size": 32787
+      "hash": "0665cb49f6331340",
+      "size": 35157
     },
     {
       "url": "/js/supplies-calc.js",
