@@ -1,0 +1,29 @@
+/* Water, gas and food planner and the Calculators screen. Shared calculator styles come from towing.css and solar.css. */
+#view-supplies [hidden] { display: none !important; }
+#view-supplies fieldset, #view-supplies .tow-field, #view-supplies .sol-details { min-width: 0; }
+#view-supplies .wrap { overflow-wrap: anywhere; }
+#view-supplies summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600; color: var(--text); }
+#view-supplies input, #view-supplies select { box-sizing: border-box; width: 100%; min-height: 44px; font-size: 16px; }
+#view-supplies button { min-height: 44px; white-space: normal; }
+#view-supplies a:not(.back-link) { color: var(--accent-2); text-decoration: underline; }
+#view-supplies [aria-invalid="true"] { border-color: var(--danger); outline: 2px solid var(--danger); outline-offset: 1px; }
+.sup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; margin-top: 12px; }
+.sup-subhead { margin: 22px 0 8px; }
+.sup-item-hint:empty { display: none; }
+.supplies-view .sol-item-head .tow-field { margin-bottom: 0; }
+.sup-weights { margin-top: 18px; }
+#supSources li { margin-bottom: 8px; line-height: 1.5; color: var(--muted); }
+#supResultsTitle { scroll-margin-top: 90px; }
+#supMsg ul { margin: 0; padding-left: 1.3rem; }
+#supSummary h3 { margin: 0; font-size: 1.25rem; }
+.calc-nav { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; }
+.calc-grid { grid-template-columns: minmax(0, 1fr); }
+#view-calculators .tile-title, #view-calculators .tile-hint { display: block; }
+@media (min-width: 720px) {
+  .sup-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sup-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .calc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 359px) {
+  .sup-grid { grid-template-columns: minmax(0, 1fr); }
+}

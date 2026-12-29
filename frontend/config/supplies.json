@@ -1,0 +1,689 @@
+{
+  "schema": 1,
+  "figures_reviewed": "2026-12-29",
+  "enabled": true,
+  "storage_key": "om_supplies_setups_v1",
+  "max_setups": 10,
+  "max_name_chars": 60,
+  "max_items": 12,
+  "constants": {
+    "water_kg_per_l": 1,
+    "mj_per_kg": 49
+  },
+  "water_plans": {
+    "sa": {
+      "normal": 6,
+      "hot": 10,
+      "extra": 0
+    },
+    "nsw": {
+      "normal": 4,
+      "hot": 4,
+      "extra": 20
+    }
+  },
+  "sections": [
+    {
+      "id": "trip",
+      "title": "Your trip",
+      "fields": [
+        "people",
+        "pets",
+        "trip_days",
+        "reserve_days",
+        "conditions"
+      ]
+    },
+    {
+      "id": "water",
+      "title": "Water",
+      "fields": [
+        "water_plan",
+        "water_per_person",
+        "water_per_pet",
+        "extra_water",
+        "water_carried"
+      ]
+    },
+    {
+      "id": "gas",
+      "title": "LPG gas",
+      "fields": [
+        "use_gas"
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food",
+      "fields": [
+        "food_days",
+        "food_per_person",
+        "food_per_pet"
+      ]
+    },
+    {
+      "id": "waste",
+      "title": "Grey and black water (optional)",
+      "fields": [
+        "use_waste",
+        "grey_capacity",
+        "grey_current",
+        "grey_daily",
+        "black_capacity",
+        "black_current",
+        "black_daily"
+      ],
+      "collapsed": true
+    },
+    {
+      "id": "payload",
+      "title": "Weight and payload",
+      "fields": [
+        "other_weight",
+        "payload_source",
+        "payload_manual",
+        "towing_id",
+        "towing_part",
+        "payload_share",
+        "payload_includes"
+      ]
+    }
+  ],
+  "fields": {
+    "people": {
+      "label": "People",
+      "default": 2,
+      "min": 1,
+      "max": 30,
+      "whole": true
+    },
+    "pets": {
+      "label": "Pets",
+      "default": 0,
+      "min": 0,
+      "max": 20,
+      "whole": true
+    },
+    "trip_days": {
+      "label": "Trip days off grid",
+      "default": 3,
+      "min": 0.5,
+      "max": 365
+    },
+    "reserve_days": {
+      "label": "Reserve days",
+      "default": 3,
+      "min": 0,
+      "max": 30,
+      "hint": "Extra days of water, gas and food kept as a reserve. South Australian outback advice is to carry enough water plus a three to four day reserve. Change this for your route."
+    },
+    "conditions": {
+      "label": "Conditions",
+      "type": "select",
+      "options": {
+        "normal": "Normal or mild weather",
+        "hot": "Hot weather"
+      },
+      "default": "normal",
+      "hint": "Changing conditions updates daily water use to the starting figure for that weather. You can then edit it."
+    },
+    "water_plan": {
+      "label": "Water guideline",
+      "type": "select",
+      "options": {
+        "sa": "South Australian outback advice: 6 L mild, 10 L warm",
+        "nsw": "NSW National Parks and Queensland: 4 L plus 20 L emergency water"
+      },
+      "default": "sa"
+    },
+    "water_per_person": {
+      "label": "Water per person per day (L)",
+      "default": 6,
+      "min": 0.1,
+      "max": 100,
+      "hint": "Includes your allowance for drinking, cooking and washing. Increase it for heat, walking or more washing."
+    },
+    "water_per_pet": {
+      "label": "Water per pet per day (L)",
+      "default": 1,
+      "min": 0,
+      "max": 100,
+      "hint": "Editable estimate, not from a published source. It depends on the animal's size and the weather. Allow more in hot weather. Include extra washing water above if needed."
+    },
+    "extra_water": {
+      "label": "Additional emergency water for the group (L)",
+      "default": 0,
+      "min": 0,
+      "max": 1000,
+      "hint": "Fixed extra amount, added on top of reserve days. Set to 20 L to match the separate emergency amount in the NSW and Queensland advice."
+    },
+    "water_carried": {
+      "label": "Water carried (L)",
+      "default": 100,
+      "min": 0,
+      "max": 5000
+    },
+    "use_gas": {
+      "label": "Do you use LPG on this trip?",
+      "type": "select",
+      "options": {
+        "yes": "Yes",
+        "no": "No, do not include gas"
+      },
+      "default": "yes"
+    },
+    "food_days": {
+      "label": "Food carried (days for the whole group)",
+      "default": 6,
+      "min": 0,
+      "max": 365,
+      "hint": "Number of days of food packed for everyone, including the people and pets."
+    },
+    "food_per_person": {
+      "label": "Food per person per day (kg)",
+      "default": 1,
+      "min": 0,
+      "max": 20,
+      "hint": "Editable estimate, not from a published source. Weigh your packed food, including packaging, and change this figure to match."
+    },
+    "food_per_pet": {
+      "label": "Food per pet per day (kg)",
+      "default": 0.4,
+      "min": 0,
+      "max": 20,
+      "hint": "Editable estimate, not from a published source. Use the amount your pet eats and include packaging."
+    },
+    "other_weight": {
+      "label": "Other containers and packaging (kg)",
+      "default": 0,
+      "min": 0,
+      "max": 2000,
+      "hint": "Optional extra weight, such as water jerry cans or an esky. Leave at 0 to exclude it."
+    },
+    "use_waste": {
+      "label": "Include grey and black water tanks?",
+      "type": "select",
+      "options": {
+        "no": "No",
+        "yes": "Yes"
+      },
+      "default": "no"
+    },
+    "grey_capacity": {
+      "label": "Grey water tank capacity (L)",
+      "default": 40,
+      "min": 0,
+      "max": 2000
+    },
+    "grey_current": {
+      "label": "Grey water already in tank (L)",
+      "default": 0,
+      "min": 0,
+      "max": 2000
+    },
+    "grey_daily": {
+      "label": "Grey water added per day (L)",
+      "default": 5,
+      "min": 0,
+      "max": 2000,
+      "hint": "Editable example. Estimate your own dishwashing and washing water, up to the water you use."
+    },
+    "black_capacity": {
+      "label": "Black water tank or toilet cassette (L)",
+      "default": 20,
+      "min": 0,
+      "max": 2000
+    },
+    "black_current": {
+      "label": "Black water already in tank (L)",
+      "default": 0,
+      "min": 0,
+      "max": 2000
+    },
+    "black_daily": {
+      "label": "Black water added per day (L)",
+      "default": 3,
+      "min": 0,
+      "max": 2000,
+      "hint": "Editable example. Use your own figures."
+    },
+    "payload_source": {
+      "label": "Compare with remaining payload",
+      "type": "select",
+      "options": {
+        "none": "Do not compare",
+        "manual": "Enter a figure myself",
+        "towing": "Use a saved Towing setup"
+      },
+      "default": "none"
+    },
+    "payload_manual": {
+      "label": "Remaining payload (kg)",
+      "default": "",
+      "min": -20000,
+      "max": 20000,
+      "hint": "Enter the remaining payload. A negative figure means the vehicle or caravan is already over its limit."
+    },
+    "towing_id": {
+      "label": "Saved Towing setup",
+      "type": "select",
+      "options": {
+        "": "Choose a saved Towing setup"
+      },
+      "default": ""
+    },
+    "towing_part": {
+      "label": "Which remaining payload?",
+      "type": "select",
+      "options": {
+        "van": "Caravan (ATM)",
+        "vehicle": "Towing vehicle (GVM)"
+      },
+      "default": "van"
+    },
+    "payload_share": {
+      "label": "Supplies carried in this vehicle or caravan (kg)",
+      "default": "",
+      "min": 0,
+      "max": 20000,
+      "hint": "Optional. Leave blank to include all supplies. If some supplies are carried elsewhere, enter only the weight carried here.",
+      "optional": true
+    },
+    "payload_includes": {
+      "label": "Were these supplies already counted in the load when you worked out your remaining payload?",
+      "type": "select",
+      "options": {
+        "": "Choose one",
+        "no": "No, subtract them now",
+        "yes": "Yes, they were already counted",
+        "unsure": "I am not sure"
+      },
+      "default": "",
+      "hint": "Choose yes if the load used to work out your remaining payload already counted these supplies, for example the load saved in a Towing setup or measured on a weighbridge. Choose no if that load did not count them."
+    }
+  },
+  "columns": {
+    "count": {
+      "label": "Number",
+      "default": 1,
+      "min": 0,
+      "max": 20,
+      "whole": true
+    },
+    "capacity": {
+      "label": "Gas in each full bottle (kg)",
+      "default": 8.5,
+      "min": 0.1,
+      "max": 100
+    },
+    "fill": {
+      "label": "How full (%)",
+      "default": 100,
+      "min": 0,
+      "max": 100
+    },
+    "tare": {
+      "label": "Empty weight of each bottle (kg)",
+      "default": 9,
+      "min": 0,
+      "max": 200
+    },
+    "qty": {
+      "label": "Number used together",
+      "default": 1,
+      "min": 0,
+      "max": 20,
+      "whole": true
+    },
+    "rate": {
+      "label": "Consumption",
+      "default": 160,
+      "min": 0,
+      "max": 2000
+    },
+    "unit": {
+      "label": "Consumption unit",
+      "type": "select",
+      "options": {
+        "g": "grams per hour",
+        "mj": "MJ per hour"
+      },
+      "default": "g"
+    },
+    "hours": {
+      "label": "Hours actually burning per day",
+      "default": 1,
+      "min": 0,
+      "max": 24
+    }
+  },
+  "bottles": [
+    {
+      "id": "lpg9",
+      "name": "9 kg LPG bottle",
+      "capacity": 8.5,
+      "count": 1,
+      "fill": 100,
+      "tare": 9,
+      "source": "elgas",
+      "hint": "Example from Elgas: an exchange bottle can hold 8.5 kg of gas. Empty bottle weights vary; check the weight stamped on yours."
+    },
+    {
+      "id": "lpg4",
+      "name": "4 kg LPG bottle",
+      "capacity": 3.7,
+      "count": 1,
+      "fill": 100,
+      "tare": 5.5,
+      "source": "elgas",
+      "hint": "Example from Elgas: an exchange bottle can hold 3.7 kg of gas. Empty bottle weights vary; check the weight stamped on yours."
+    }
+  ],
+  "appliances": [
+    {
+      "id": "stove",
+      "name": "Stove burner",
+      "qty": 1,
+      "rate": 160,
+      "unit": "g",
+      "hours": 1,
+      "source": "truma",
+      "hint": "Top of a published range of 50 to 160 g per hour. Add another row if several burners run at once."
+    },
+    {
+      "id": "oven",
+      "name": "Oven",
+      "qty": 1,
+      "rate": 120,
+      "unit": "g",
+      "hours": 0.5,
+      "source": "truma",
+      "hint": "Top of a published range of 80 to 120 g per hour."
+    },
+    {
+      "id": "hotwater",
+      "name": "Hot water system",
+      "qty": 1,
+      "rate": 120,
+      "unit": "g",
+      "hours": 0.5,
+      "source": "truma",
+      "hint": "Published example of a storage hot water unit: 120 g per hour. Instant hot water systems can use much more; check the label."
+    },
+    {
+      "id": "fridge",
+      "name": "Gas fridge",
+      "qty": 1,
+      "rate": 20,
+      "unit": "g",
+      "hours": 24,
+      "source": "truma",
+      "hint": "Top of a published range of 14 to 20 g per hour, shown running all day as a cautious estimate. Reduce the hours if your fridge cycles."
+    },
+    {
+      "id": "heater",
+      "name": "Heater",
+      "qty": 1,
+      "rate": 500,
+      "unit": "g",
+      "hours": 3,
+      "source": "truma",
+      "hint": "Top of a published range of 150 to 500 g per hour."
+    },
+    {
+      "id": "bbq",
+      "name": "Barbecue",
+      "qty": 1,
+      "rate": 400,
+      "unit": "g",
+      "hours": 0.5,
+      "source": "truma",
+      "hint": "Top of a published range of 300 to 400 g per hour. Use outdoor barbecues outdoors only."
+    }
+  ],
+  "starter": {
+    "bottles": [
+      "lpg9"
+    ],
+    "appliances": [
+      "stove",
+      "hotwater"
+    ]
+  },
+  "custom": {
+    "bottles": {
+      "name": "Custom gas bottle",
+      "count": 1,
+      "capacity": "",
+      "fill": 100,
+      "tare": ""
+    },
+    "appliances": {
+      "name": "Custom gas appliance",
+      "qty": 1,
+      "rate": "",
+      "unit": "g",
+      "hours": 1,
+      "hint": "Enter the consumption and unit shown on the appliance label."
+    }
+  },
+  "caveat": {
+    "title": "This is a guide only",
+    "text": "This is a guide only. Water, gas and food use vary, so check actual supplies before leaving and carry extra in remote areas. Do not rely on waterholes or natural water sources.",
+    "gas_title": "Gas safety",
+    "gas": "Carry and store LPG bottles upright, secure them in transit and keep them away from heat and direct sunlight. Do not use damaged or leaking bottles, valves or hoses; turn off the gas and stop using the system if you suspect a leak. Keep gas appliances properly ventilated, use outdoor-only appliances outdoors and follow the manufacturer's instructions. Have gas system repairs and installations done by a licensed gasfitter. Figures and sources were last reviewed on 29 December 2026, Melbourne time."
+  },
+  "text": {
+    "title": "Water, gas and food",
+    "intro": "Estimate how long your supplies will last off grid, how much you need for the trip and how much they weigh. The starting figures are examples: change them to match what you carry.",
+    "calculators": "Back to Calculators",
+    "home": "Back to NomadMate",
+    "saved_title": "Saved setups",
+    "name": "Setup name",
+    "name_hint": "Saving under the same name updates that setup.",
+    "saved_label": "Saved setups on this phone",
+    "choose": "Choose a saved setup",
+    "load": "Load",
+    "delete": "Delete",
+    "save": "Save this setup",
+    "clear": "Start again",
+    "work_out": "Work out",
+    "bottles": "Gas bottles",
+    "add_bottle_label": "Gas bottle to add",
+    "add_bottle": "Add gas bottle",
+    "appliances": "Gas appliances",
+    "add_appliance_label": "Gas appliance to add",
+    "add_appliance": "Add gas appliance",
+    "custom_bottle": "Add custom bottle",
+    "custom_appliance": "Add custom appliance",
+    "item_name": "Name",
+    "remove": "Remove",
+    "remove_item": "Remove {name}",
+    "gas_hint": "Enter gas hours as they apply to the whole group; they do not change automatically with the number of people. Hours are examples. Check the tare weight stamped on each bottle and the appliance label. Cycling appliances such as fridges and heaters may burn for less time.",
+    "water_guide": "Read: How much water to carry",
+    "guide": "Read: Water, gas and food planner",
+    "results": "Results",
+    "daily": "Daily use",
+    "carried": "Carried",
+    "needed": "Needed for the trip",
+    "assumptions_title": "How this is worked out",
+    "sources_title": "Sources",
+    "source_reviewed": "Last reviewed {date}.",
+    "source_note": "Named products are examples only. Food weights and pet water are editable estimates without a published source.",
+    "invalid": "Check {field}: enter {whole} from {min} to {max}.",
+    "invalid_choice": "Check {field}: choose one of the listed options.",
+    "invalid_name": "Give each gas bottle and appliance a name.",
+    "too_many": "You can add up to {max} items to this list.",
+    "need_name": "Give this setup a short name before saving.",
+    "saved": "Saved on this phone. Saved setups are included when you make a backup from the Saved screen.",
+    "save_failed": "This phone could not save the change. Storage may be full or blocked.",
+    "saved_full": "You already have {max} saved setups. Delete one to save another.",
+    "deleted": "Saved setup deleted.",
+    "choose_first": "Choose a saved setup first.",
+    "load_failed": "The supplies planner could not load its settings. Emergency and your other screens are still available.",
+    "stale": "You have changed some entries. Select Work out to update the results.",
+    "condition_changed": "Daily water use was updated for the selected conditions and guideline. You can edit it.",
+    "water": "Water",
+    "gas": "LPG gas",
+    "food": "Food",
+    "grey": "Grey water tank",
+    "black": "Black water tank",
+    "days": "{days} days",
+    "unlimited": "Not being used",
+    "supply_detail": "Carried: {carried}. Daily use: {daily}. Needed for the trip and reserve: {needed}.",
+    "until_empty": "Runs out completely after about {days} days.",
+    "enough": "Enough for the trip and reserve. Spare: {amount}.",
+    "short": "Short for the trip and reserve by {amount}.",
+    "gas_off": "Gas is not included in this plan.",
+    "gas_unused": "No gas appliance use is entered, so gas does not run out in this estimate.",
+    "first": "{items} {verb} first",
+    "first_action": "runs out",
+    "first_actions": "run out",
+    "first_detail": "Without keeping any reserve, the first supply runs out after about {duration}.",
+    "reserve_first": "Keeping your reserve, the first limit is reached after about {duration}.",
+    "covered": "Your supplies cover the {days}-day trip and your reserve.",
+    "not_covered": "Your supplies do not cover the {days}-day trip and your reserve.",
+    "plan_days": "Planned days: {trip}, plus {reserve} reserve days.",
+    "hot_note": "Hot weather: people and pets may need more water, especially when active. The figures are a starting point, not an upper limit.",
+    "low_water": "Your daily water use per person is below the starting figure for the selected guideline and conditions ({amount} L).",
+    "waste_detail": "Space left: {space} L. A full tank will need emptying at an approved dump point.",
+    "waste_full": "This tank is already full.",
+    "waste_error": "Check {field}: the amount already in the tank is more than its capacity.",
+    "weight_title": "Weight of supplies carried",
+    "weight_detail": "Water {water} kg; gas {gas} kg plus empty bottles {tare} kg; food {food} kg; other containers {other} kg.",
+    "waste_weight": "Waste water already in the tanks: {amount} kg.",
+    "planned_weight": "Weight of the supplies needed for the trip and reserve: {amount} kg. This uses the same number of gas bottles and adds only the gas, water and food needed.",
+    "weight_note": "Payload is the weight you can carry. Check both the caravan and the towing vehicle if you split supplies between them. Built-in tanks and gas bottles may already be included in your caravan's tare weight.",
+    "payload_title": "Payload check",
+    "payload_before": "Remaining payload entered or read from your Towing setup: {amount} kg.",
+    "payload_excluded": "These supplies were not counted in the load, so {amount} kg has been subtracted.",
+    "payload_included": "These supplies were already counted in the load, so nothing has been subtracted.",
+    "payload_left": "{amount} kg remaining",
+    "payload_over": "{amount} kg over the limit",
+    "payload_choose": "Choose whether these supplies were already counted in the load when you worked out your remaining payload. No payload result is shown until you choose.",
+    "payload_unsure": "No payload result is shown because it is unclear whether these supplies were already counted in the load. If they were not counted, {before} kg would remain after subtracting them. If they were already counted, {after} kg would remain with nothing subtracted. Check your Towing figures or weigh your rig.",
+    "payload_missing": "The selected Towing setup or its payload figures are not available. Choose another setup or enter the remaining payload yourself.",
+    "payload_readonly": "This only reads your saved Towing setup. It does not change it.",
+    "towing_info": "Read-only: saved Towing setup has {amount} kg remaining for the {part}.",
+    "share_error": "Supplies carried in this vehicle or caravan cannot weigh more than all the supplies carried.",
+    "assumptions": [
+      "Water needed = (people × litres per person + pets × litres per pet) × (trip days + reserve days) + any additional emergency water.",
+      "Changing between normal and hot weather changes the South Australian starting figure from 6 to 10 litres per person per day. The alternative NSW and Queensland starting figure is 4 litres per person per day plus 20 litres for the group; it does not give a separate hot-weather figure, so increase it yourself in the heat.",
+      "Gas used per day = number of appliances × gas per hour × hours actually burning. MJ per hour is converted at 49 MJ per kg.",
+      "The first supply to run out is the one that lasts the fewest days if all of it is used. Waste tanks are shown separately.",
+      "Weight = water × 1 kg per litre + gas in the bottles + empty gas bottles + food + other containers + any waste water already in the tanks.",
+      "Food weights and pet water are editable estimates without a published source. Gas use is not adjusted automatically for weather; adjust appliance hours as needed."
+    ],
+    "whole_number": "a whole number",
+    "a_number": "a number",
+    "food_detail": "Carried: {carried} days. Needed for the trip and reserve: {needed} days.",
+    "days_one": "1 day",
+    "no_first": "No limited supply is being used.",
+    "waste_unlimited": "No daily waste is entered.",
+    "amount": "{amount} {unit}",
+    "kg": "{amount} kg",
+    "days_less": "less than 0.1 days",
+    "food_weight": "Estimated food weight: {amount} kg.",
+    "waste_title": "Grey and black water",
+    "waste_days": "Fills in about {days}",
+    "waste_near": "This tank may fill before the end of the trip. Plan to empty it.",
+    "join": " and ",
+    "towing_unavailable": "Unavailable saved Towing setup",
+    "towing_none": "No saved Towing setups were found. Save one in Towing or enter a remaining payload yourself.",
+    "payload_reset": "The payload choice changed. Choose again whether these supplies were already counted in the load.",
+    "payload_from": "Payload read from saved Towing setup: {name} ({part}).",
+    "payload_manual_from": "Payload entered by you.",
+    "vehicle_note": "If additional supplies go in the caravan, the extra tow-ball load is also carried by the towing vehicle. Use a manual figure for the vehicle if you need to allow for that change.",
+    "results_note": "Days are rounded down and amounts needed are rounded up, so the displayed figures do not overstate what you have. The starting figures are examples.",
+    "waste_note": "Only waste water already in the tanks is added to the weight. Fresh water that becomes waste during the trip does not add weight again.",
+    "no_payload": "No payload comparison was selected.",
+    "small_amount": "less than 0.1 {unit}",
+    "first_one": "Without keeping any reserve, the first supply runs out after about 1 day."
+  },
+  "sources": {
+    "sa": {
+      "source_name": "South Australian Landscape Board: Outback safety",
+      "source_url": "https://www.landscape.sa.gov.au/saal/get-involved/visiting-our-region/outback-safety",
+      "used_for": "6 L per person per day in mild weather, 10 L in warmer weather, and a three to four day reserve.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "nsw": {
+      "source_name": "NSW National Parks: Stay safe in Outback NSW",
+      "source_url": "https://www.nationalparks.nsw.gov.au/safety/outback-safety",
+      "used_for": "20 L emergency water plus 4 L per person per day; the same figures are attributed to Queensland Transport in the NomadMate water guide.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "qld": {
+      "source_name": "Queensland Government: Road safety and vehicle maintenance for long trips",
+      "source_url": "https://www.qld.gov.au/transport/safety/holiday-travel/long-trips",
+      "used_for": "Alternative water figures listed in the existing water guide.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "truma": {
+      "source_name": "Truma: How to calculate gas consumption in your motor home",
+      "source_url": "https://www.truma.com/truma-guides/how-to-calculate-gas-consumption-in-your-motor-home/",
+      "used_for": "Example gas consumption of cooking, hot water, fridge and heating appliances.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "elgas": {
+      "source_name": "Elgas: 9 kg and 4 kg gas bottle dimensions and weights",
+      "source_url": "https://www.elgas.com.au/swapngo/9kg-gas-bottle-4kg-gas-bottle-dimensions-size/",
+      "used_for": "Example full gas contents and empty cylinder weights. Bottle weights vary.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "conversion": {
+      "source_name": "Elgas: LPG gas unit conversions",
+      "source_url": "https://www.elgas.com.au/elgas-knowledge-hub/residential-lpg/lpg-gas-unit-conversions/",
+      "used_for": "Approximate mass of water (1 kg per litre) and energy in LPG (49 MJ per kg).",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "safety": {
+      "source_name": "Queensland Government: Gas cylinder safety",
+      "source_url": "https://www.qld.gov.au/emergency/safety/home/gas/cylinder-safety",
+      "used_for": "Storing and carrying gas cylinders upright, avoiding heat and sunlight, and checking for leaks.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "transport": {
+      "source_name": "Queensland Government: Gas safety checks before a camping or caravanning holiday",
+      "source_url": "https://statements.qld.gov.au/statements/96851",
+      "used_for": "Checking cylinders and hoses, and securing gas bottles in transit.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    },
+    "ventilation": {
+      "source_name": "Queensland Government: Gas flue terminals in recreational vehicles",
+      "source_url": "https://www.qld.gov.au/emergency/safety/home/gas/gas-flue-terminals",
+      "used_for": "Ventilation of gas appliances in caravans and campervans.",
+      "last_reviewed": "2026-12-29",
+      "status": "approved"
+    }
+  },
+  "lists": {
+    "bottles": [
+      "count",
+      "capacity",
+      "fill",
+      "tare"
+    ],
+    "appliances": [
+      "qty",
+      "rate",
+      "unit",
+      "hours"
+    ]
+  },
+  "units": {
+    "water": "L",
+    "gas": "kg",
+    "food": "days"
+  },
+  "towing_config": "/config/towing.json",
+  "towing_storage_key": "om_towing_setups_v1"
+}

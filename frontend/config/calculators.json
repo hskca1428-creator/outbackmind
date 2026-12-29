@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "title": "Calculators",
+  "intro": "Plan your rig and your time off grid. All of these calculators work without signal.",
+  "back": "Back to Calculators",
+  "home": "Back to NomadMate",
+  "items": [
+    {
+      "href": "#towing",
+      "icon": "van",
+      "title": "Towing",
+      "hint": "Check vehicle and caravan weights, tow-ball mass and payload."
+    },
+    {
+      "href": "#solar",
+      "icon": "sun",
+      "title": "Solar",
+      "hint": "Estimate battery and solar needs for your 12 V and 240 V appliances."
+    },
+    {
+      "href": "#supplies",
+      "icon": "drop",
+      "title": "Water, gas and food",
+      "hint": "See how long your supplies will last off grid and how much they weigh."
+    }
+  ]
+}

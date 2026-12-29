@@ -277,15 +277,19 @@
   // ---- calculator setups (optional fields; schema 1 keeps older backups readable) ----
   var CALC = {
     towing: { field: "towing_setups", key: "om_towing_setups_v1", max: 10 },
-    solar: { field: "solar_setups", key: "om_solar_setups_v1", max: 10 }
+    solar: { field: "solar_setups", key: "om_solar_setups_v1", max: 10 },
+    supplies: { field: "supplies_setups", key: "om_supplies_setups_v1", max: 10 }
   };
   var TOW_FIELDS = ["veh_tare", "veh_gvm", "veh_gcm", "veh_tow_cap", "veh_tbm_limit", "veh_towbar",
     "van_tare", "van_atm", "van_gtm", "trip_veh_load", "trip_van_load", "trip_tbm",
     "wb_veh_unhitched", "wb_veh_hitched", "wb_van_unhitched", "wb_van_hitched", "wb_tbm", "wb_combo"];
   var SOL_SETTINGS = ["battery_type", "days", "region", "season", "custom_sun", "inverter", "system_loss", "heat_loss", "existing_battery", "existing_solar", "charge"];
+  var SUP_FIELDS = ["people", "pets", "trip_days", "reserve_days", "conditions", "water_plan", "water_per_person", "water_per_pet", "extra_water", "water_carried", "use_gas", "food_days", "food_per_person", "food_per_pet", "other_weight", "use_waste", "grey_capacity", "grey_current", "grey_daily", "black_capacity", "black_current", "black_daily", "payload_source", "payload_manual", "towing_id", "towing_part", "payload_share", "payload_includes"];
   var calcMessages = {
     invalid: "The backup contains invalid {type} setups, so nothing was restored.",
-    solar: "solar", towing: "towing",
+    solar: "solar", towing: "towing", supplies: "supplies",
+    restored_supplies: " Added {count} supplies setup(s).",
+    exported_supplies: " Added {count} supplies setup(s) to the backup.",
     restored: " Added {towing} towing setup(s) and {solar} solar setup(s).",
     restored_suffix: "restored",
     exported: ", plus {towing} towing setup(s) and {solar} solar setup(s).",
@@ -324,6 +328,27 @@
       if (!isObj(fields)) return null;
       out.fields = copy(fields, TOW_FIELDS, {});
       out.fields.name = out.name;
+    } else if (type === "supplies") {
+      if (!isObj(x.settings)) return null;
+      out.settings = copy(x.settings, SUP_FIELDS, {});
+      var columns = { bottles: ["count", "capacity", "fill", "tare"], appliances: ["qty", "rate", "unit", "hours"] };
+      Object.keys(columns).forEach(function (kind) {
+        var list = x[kind];
+        if (!Array.isArray(list) || list.length > 12) { bad = true; return; }
+        out[kind] = list.map(function (it) {
+          if (!isObj(it) || typeof it.name !== "string" || !it.name.trim() || it.name.length > 60) { bad = true; return null; }
+          var preset = it.preset === undefined ? "custom" : it.preset;
+          if (typeof preset !== "string" || !/^[a-z0-9_]{1,60}$/.test(preset)) { bad = true; return null; }
+          var item = { preset: preset, name: it.name.trim() };
+          columns[kind].forEach(function (k) {
+            var v = ownKey(it, k) ? scalar(it[k]) : null;
+            if (v === null) bad = true;
+            item[k] = v;
+          });
+          if (kind === "appliances" && item.unit !== "g" && item.unit !== "mj" && out.settings.use_gas !== "no") bad = true;
+          return item;
+        });
+      });
     } else {
       if (!isObj(x.settings) || !Array.isArray(x.items) || !x.items.length || x.items.length > 30) return null;
       out.settings = copy(x.settings, SOL_SETTINGS, {});
@@ -361,18 +386,29 @@
     return data;
   }
   function calcContent(type, x) {
-    return JSON.stringify(type === "towing" ? x.fields : [x.settings, x.items]);
+    return JSON.stringify(type === "towing" ? x.fields : (type === "supplies" ? [x.settings, x.bottles, x.appliances] : [x.settings, x.items]));
   }
   // Compare key-independent content: imported and original objects use the same whitelisted order.
   function restoreCalc(d, added, skipped) {
     var changed = false;
+    var towingMap = Object.create(null);
     Object.keys(CALC).forEach(function (type) {
       var incoming = d[CALC[type].field];
       if (!incoming) return;
       added[type] = 0;
       try {
         var list = readCalc(type), count = 0, miss = 0;
-        incoming.forEach(function (x) {
+        incoming.forEach(function (original) {
+          var x = original;
+          if (type === "supplies" && original.settings.payload_source === "towing") {
+            var ref = original.settings.towing_id;
+            if (ref && Object.prototype.hasOwnProperty.call(towingMap, ref) && towingMap[ref] !== ref) {
+              x = JSON.parse(JSON.stringify(original));
+              x.settings.towing_id = towingMap[ref] || "";
+              // The linked Towing setup changed during merging; ask again about included supplies.
+              x.settings.payload_includes = "";
+            }
+          }
           var content = calcContent(type, x), name = x.name;
           function existing(nm) {
             return list.filter(function (s) { return typeof s.name === "string" && s.name.trim().toLowerCase() === nm.toLowerCase(); })[0];
@@ -393,8 +429,14 @@
             n++;
             if (n > 100) break;
           }
-          if (match) return;
-          if (list.length >= CALC[type].max) { miss++; return; }
+          if (match) {
+            if (type === "towing" && x.id) towingMap[x.id] = match.id;
+            return;
+          }
+          if (list.length >= CALC[type].max) {
+            if (type === "towing" && x.id) towingMap[x.id] = "";
+            miss++; return;
+          }
           var used = {};
           list.forEach(function (s) { used[String(s.id)] = true; });
           var rec = JSON.parse(JSON.stringify(x)), id = rec.id;
@@ -403,6 +445,7 @@
           rec.name = name;
           if (type === "towing") rec.fields.name = name;
           list.push(rec); count++;
+          if (type === "towing" && x.id) towingMap[x.id] = id;
         });
         if (count) {
           localStorage.setItem(CALC[type].key, JSON.stringify(list));

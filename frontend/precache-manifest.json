@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "ef5fca4b0686",
-  "built_at": "2026-12-29T09:00:50Z",
+  "version": "004c873c90a5",
+  "built_at": "2026-12-29T09:47:28Z",
   "content_reviewed_from": "2026-11-18",
   "content_reviewed_to": "2026-12-29",
   "draft_items": [],
@@ -13,10 +13,16 @@
       "size": 1303
     },
     {
+      "url": "/config/calculators.json",
+      "path": "config/calculators.json",
+      "hash": "05b37fad5a3cb017",
+      "size": 739
+    },
+    {
       "url": "/config/home.json",
       "path": "config/home.json",
-      "hash": "71e4693b7e01e399",
-      "size": 2563
+      "hash": "86368c08bcadabd6",
+      "size": 2401
     },
     {
       "url": "/config/nav.json",
@@ -31,6 +37,12 @@
       "size": 26776
     },
     {
+      "url": "/config/supplies.json",
+      "path": "config/supplies.json",
+      "hash": "bbac04dacdfd60ce",
+      "size": 25916
+    },
+    {
       "url": "/config/towing.json",
       "path": "config/towing.json",
       "hash": "10c00d96767a02bf",
@@ -39,14 +51,20 @@
     {
       "url": "/css/offline.css",
       "path": "css/offline.css",
-      "hash": "45458303fa886a93",
-      "size": 41294
+      "hash": "5b1a3569e09c6a42",
+      "size": 41456
     },
     {
       "url": "/css/solar.css",
       "path": "css/solar.css",
       "hash": "0de2e6139d20a252",
       "size": 1940
+    },
+    {
+      "url": "/css/supplies.css",
+      "path": "css/supplies.css",
+      "hash": "477a51f10705400c",
+      "size": 1894
     },
     {
       "url": "/css/towing.css",
@@ -69,14 +87,14 @@
     {
       "url": "/data/knowledge.json",
       "path": "data/knowledge.json",
-      "hash": "9ac593fea7c69d94",
-      "size": 139566
+      "hash": "986d1fabbb0669ea",
+      "size": 143598
     },
     {
       "url": "/data/settings.json",
       "path": "data/settings.json",
-      "hash": "cf652bbddd8c0d25",
-      "size": 2951
+      "hash": "15215b7bb930330b",
+      "size": 3145
     },
     {
       "url": "/data/synonyms.json",
@@ -135,14 +153,14 @@
     {
       "url": "/",
       "path": "index.html",
-      "hash": "889615064b406733",
-      "size": 71127
+      "hash": "1c9fe4ad2d912b07",
+      "size": 102318
     },
     {
       "url": "/index.html",
       "path": "index.html",
-      "hash": "889615064b406733",
-      "size": 71127
+      "hash": "1c9fe4ad2d912b07",
+      "size": 102318
     },
     {
       "url": "/js/app.js",
@@ -153,8 +171,8 @@
     {
       "url": "/js/boot.js",
       "path": "js/boot.js",
-      "hash": "4b2bf28d1433cd40",
-      "size": 1369
+      "hash": "595f690b08084d77",
+      "size": 1463
     },
     {
       "url": "/js/checklists.js",
@@ -183,8 +201,8 @@
     {
       "url": "/js/home.js",
       "path": "js/home.js",
-      "hash": "46daf71f08eadb2d",
-      "size": 8934
+      "hash": "3e2f5c1a48622a68",
+      "size": 9000
     },
     {
       "url": "/js/offline-page.js",
@@ -195,8 +213,8 @@
     {
       "url": "/js/offline.js",
       "path": "js/offline.js",
-      "hash": "2768cfe7a2deffa2",
-      "size": 17005
+      "hash": "a4b515c0b8c22791",
+      "size": 17656
     },
     {
       "url": "/js/print.js",
@@ -225,8 +243,8 @@
     {
       "url": "/js/settings.js",
       "path": "js/settings.js",
-      "hash": "8cd69afc205c88a6",
-      "size": 18694
+      "hash": "4c4ed97679d7daad",
+      "size": 18918
     },
     {
       "url": "/js/solar-calc.js",
@@ -243,8 +261,20 @@
     {
       "url": "/js/store.js",
       "path": "js/store.js",
-      "hash": "f7d1544ff5620651",
-      "size": 29997
+      "hash": "7161aea57d9ba78c",
+      "size": 32787
+    },
+    {
+      "url": "/js/supplies-calc.js",
+      "path": "js/supplies-calc.js",
+      "hash": "6918ad2ed459ce05",
+      "size": 8230
+    },
+    {
+      "url": "/js/supplies-ui.js",
+      "path": "js/supplies-ui.js",
+      "hash": "1793b09b7bf8337d",
+      "size": 24754
     },
     {
       "url": "/js/towing-calc.js",

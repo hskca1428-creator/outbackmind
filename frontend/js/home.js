@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var ROUTE_RE = /^#(emergency|guides|checklists|settings|saved|ask|plans|towing|solar)?(\/.*)?$/;   // routes handled by js/offline.js
+  var ROUTE_RE = /^#(emergency|guides|checklists|settings|saved|ask|plans|towing|solar|supplies|calculators)?(\/.*)?$/;   // routes handled by js/offline.js
   function norm(h) { return h === "#saved" ? "#settings" : h; }   // #saved and #settings are the same screen
   var anchors = {};   // "#ask" -> { id, focus }
 
@@ -100,7 +100,7 @@
     if (/^#guides(\/|$)/.test(h)) return "#guides";
     if (/^#checklists(\/|$)/.test(h)) return "#checklists";
     if (h === "#settings" || h === "#saved") return "#settings";
-    if (h === "#emergency" || h === "#ask" || h === "#plans" || h === "#towing" || h === "#solar") return h;
+    if (h === "#emergency" || h === "#ask" || h === "#plans" || h === "#towing" || h === "#solar" || h === "#supplies" || h === "#calculators") return h;
     if (anchors[h]) return h;
     return "#";
   }

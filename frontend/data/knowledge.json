@@ -58,7 +58,7 @@
    "id": "caravan",
    "title": "Caravans and towing",
    "blurb": "Weights, rules, sway, loading and checks.",
-   "count": 9
+   "count": 10
   },
   {
    "id": "fire-flood",
@@ -1528,7 +1528,7 @@
    "id": "caravan-calculator",
    "kind": "guide",
    "title": "Towing and payload calculator",
-   "text": "NomadMate includes a Towing calculator that works without signal. Open Towing from the Home screen, or go to the Towing screen in this app. The result is a guide only.\n- Enter the ratings from your vehicle and van plates, the compliance plate and the owner's manuals: ATM, GTM, GVM, GCM if supplied, braked towing capacity and the tow-ball limit.\n- Add this trip's loads, or optional weighbridge figures, including tow-ball mass.\n- The calculator checks those figures against the ratings and against NSW government guidance that, as a general rule, about 5 to 10 percent of the loaded van mass should sit on the coupling.\n- Always weigh the packed vehicle and van at a weighbridge, or with a calibrated mobile service, before you rely on the numbers. Rules vary by state.\n- Sources used by the calculator include Transport for NSW, the NSW Government towing page, Vehicle Standards Bulletin 1 (Revision 6, August 2026) and the National Heavy Vehicle Regulator. Figures were last reviewed on 11 December 2026.",
+   "text": "NomadMate includes a Towing calculator that works without signal. Open Calculators from the Home screen, then Towing. The result is a guide only.\n- Enter the ratings from your vehicle and van plates, the compliance plate and the owner's manuals: ATM, GTM, GVM, GCM if supplied, braked towing capacity and the tow-ball limit.\n- Add this trip's loads, or optional weighbridge figures, including tow-ball mass.\n- The calculator checks those figures against the ratings and against NSW government guidance that, as a general rule, about 5 to 10 percent of the loaded van mass should sit on the coupling.\n- Always weigh the packed vehicle and van at a weighbridge, or with a calibrated mobile service, before you rely on the numbers. Rules vary by state.\n- Sources used by the calculator include Transport for NSW, the NSW Government towing page, Vehicle Standards Bulletin 1 (Revision 6, August 2026) and the National Heavy Vehicle Regulator. Figures were last reviewed on 11 December 2026.",
    "category": "caravan",
    "region": "NSW guidance is cited; check other states",
    "tags": [
@@ -1727,7 +1727,7 @@
    "id": "caravan-solar-calculator",
    "kind": "guide",
    "title": "Solar and 12 V power calculator",
-   "text": "NomadMate includes a Solar calculator that works without signal. Open Solar from the Home screen. The result is a guide only.\n- Add your appliances and change the typical figures to match their labels or your own measurements. Daily watt-hours equal watts multiplied by hours of actual use. A fridge cycles on and off; 240 V appliances also lose some energy through the inverter.\n- Choose lithium (LiFePO4) or AGM and how many days you want the battery to last without solar charging.\n- Choose the nearest Australian location and a season or month. The sunlight figures are long-term NASA averages for a flat surface. Actual sunlight varies with the weather.\n- Shade, dust and heat reduce the power from solar panels (Australian Government YourHome). Allow extra power for cloudy days and check how your own setup performs before relying on it.\n- Have fixed wiring and battery installations done by a qualified auto electrician. AS/NZS 3001.2:2022 covers electrical installations in connectable structures such as caravans.\n- Do not rely on estimates alone for a medical device such as a CPAP machine. Measure your device, test your setup and carry backup power.\n- Save up to 10 setups on this phone. They are included in backups made from the Saved screen.\n- Sources and figures were last reviewed on 29 December 2026.",
+   "text": "NomadMate includes a Solar calculator that works without signal. Open Calculators from the Home screen, then Solar. The result is a guide only.\n- Add your appliances and change the typical figures to match their labels or your own measurements. Daily watt-hours equal watts multiplied by hours of actual use. A fridge cycles on and off; 240 V appliances also lose some energy through the inverter.\n- Choose lithium (LiFePO4) or AGM and how many days you want the battery to last without solar charging.\n- Choose the nearest Australian location and a season or month. The sunlight figures are long-term NASA averages for a flat surface. Actual sunlight varies with the weather.\n- Shade, dust and heat reduce the power from solar panels (Australian Government YourHome). Allow extra power for cloudy days and check how your own setup performs before relying on it.\n- Have fixed wiring and battery installations done by a qualified auto electrician. AS/NZS 3001.2:2022 covers electrical installations in connectable structures such as caravans.\n- Do not rely on estimates alone for a medical device such as a CPAP machine. Measure your device, test your setup and carry backup power.\n- Save up to 10 setups on this phone. They are included in backups made from the Saved screen.\n- Sources and figures were last reviewed on 29 December 2026.",
    "category": "caravan",
    "region": "Australia-wide",
    "tags": [
@@ -1760,6 +1760,54 @@
     }
    ],
    "source_type": "government"
+  },
+  {
+   "id": "caravan-supplies-planner",
+   "kind": "guide",
+   "title": "Water, gas and food planner",
+   "text": "NomadMate includes a water, gas and food planner that works without signal. Open Calculators from the Home screen, then Water, gas and food. The result is a guide only.\n- Enter the people and pets on your trip, the days off grid and the reserve days. The starting reserve is three days.\n- South Australian outback advice is to carry adequate water plus a reserve for three to four days: 6 litres per person per day in mild weather and 10 litres per person per day in warmer weather.\n- NSW National Parks and Queensland advice is 4 litres per person per day, plus 20 litres for emergency use. Choose the matching water guideline in the planner, or edit the daily water use. The alternative guideline does not give a separate hot-weather figure, so increase it yourself in hot weather. See the guide \"How much water to carry\" for other agencies.\n- Add gas bottles and gas appliances, using the appliance label and the hours each appliance actually burns gas. Starting consumption figures come from Truma, and example bottle weights come from Elgas.\n- Food weights and pet water and food are editable estimates without a published source. Change them to suit your group and pets.\n- The planner shows how many days each supply lasts, which supply runs out first, and how much of each you need for the trip and reserve. You can also check optional grey and black water tanks.\n- Water weighs about 1 kg per litre. Total weight includes water, gas, empty gas bottles, food and any other containers you enter.\n- Compare that weight with the remaining payload from a saved Towing setup or a figure you enter. Say whether these supplies were already counted in the load when you worked out your remaining payload. Choose \"No, subtract them now\" if they were not counted, or \"Yes, they were already counted\" if they were, so they are not counted twice. The planner does not change your Towing setup. Weigh the packed rig before relying on the figures.\n- Carry and store LPG bottles upright, secure them in transit and keep them away from heat and direct sunlight. Do not use damaged or leaking bottles, valves or hoses. Keep gas appliances ventilated, use outdoor-only appliances outdoors and use a licensed gasfitter for repairs and installations.\n- Save up to 10 setups on this phone. They are included in backups made from the Saved screen.\n- Sources and figures were last reviewed on 29 December 2026, Melbourne time. Check actual supplies before leaving and carry extra in remote areas.",
+   "category": "caravan",
+   "region": "Australia-wide",
+   "tags": [
+    "calculator",
+    "supplies",
+    "water",
+    "gas",
+    "LPG",
+    "food",
+    "pets",
+    "off grid",
+    "payload",
+    "weight",
+    "grey water"
+   ],
+   "source_file": "knowledge/guides-caravan.txt",
+   "last_reviewed": "2026-12-29",
+   "status": "approved",
+   "source_name": "South Australia Landscape Board: Outback safety",
+   "source_url": "https://www.landscape.sa.gov.au/saal/get-involved/visiting-our-region/outback-safety",
+   "extra_sources": [
+    {
+     "source_name": "NSW National Parks: Stay safe in Outback NSW",
+     "source_url": "https://www.nationalparks.nsw.gov.au/safety/outback-safety"
+    },
+    {
+     "source_name": "Queensland Government: Road safety and vehicle maintenance for long trips",
+     "source_url": "https://www.qld.gov.au/transport/safety/holiday-travel/long-trips"
+    },
+    {
+     "source_name": "Queensland Government: Gas cylinder safety",
+     "source_url": "https://www.qld.gov.au/emergency/safety/home/gas/cylinder-safety"
+    },
+    {
+     "source_name": "Queensland Government: Gas safety checks before a camping or caravanning holiday",
+     "source_url": "https://statements.qld.gov.au/statements/96851"
+    }
+   ],
+   "source_type": "government",
+   "source_notes": [
+    "This page still names an older South Australian transport department. Agency names may have changed."
+   ]
   },
   {
    "id": "fire-total-ban",
