@@ -158,7 +158,7 @@
   }
   function showFix(pos) {
     var c = pos.coords;
-    gps.last = { lat: c.latitude, lon: c.longitude, acc: c.accuracy, ts: pos.timestamp || Date.now() };
+    gps.last = { lat: c.latitude, lon: c.longitude, acc: c.accuracy, ts: pos.timestamp || Date.now(), originalTs: pos.timestamp };
     gpsEls.dec.textContent = c.latitude.toFixed(5) + ", " + c.longitude.toFixed(5);
     gpsEls.dms.textContent = toDMS(c.latitude, "N", "S") + ", " + toDMS(c.longitude, "E", "W");
     gpsEls.say.textContent = readout(c.latitude, c.longitude);
@@ -458,7 +458,28 @@
   /* ---------------------------------------------------------------- render */
   // Moving the optional personal card entry must never interrupt the Emergency screen.
   var savedCardEntry = null;
+  var savedMessageEntry = null;
+  function preserveMessageEntry() {
+    try {
+      savedMessageEntry = document.getElementById("emmsgEntry") || savedMessageEntry;
+      if (savedMessageEntry && root.contains(savedMessageEntry)) {
+        if (root.parentNode) root.parentNode.insertBefore(savedMessageEntry, root.nextSibling);
+        else root.removeChild(savedMessageEntry);
+      }
+    } catch (e) { /* Continue rendering Emergency. */ }
+  }
+  function placeMessageEntry(before) {
+    try {
+      if (!savedMessageEntry) return;
+      if (savedCardEntry && savedCardEntry.parentNode === root) {
+        savedCardEntry.appendChild(savedMessageEntry);
+        savedCardEntry.classList.add("emm-paired");
+      } else if (before) root.insertBefore(savedMessageEntry, before);
+      else root.appendChild(savedMessageEntry);
+    } catch (e) { /* Keep the rendered Emergency content. */ }
+  }
   function preserveCardEntry() {
+    preserveMessageEntry();
     try {
       savedCardEntry = document.getElementById("emcEntry") || savedCardEntry;
       if (savedCardEntry && root.contains(savedCardEntry)) {
@@ -486,6 +507,7 @@
     root.appendChild(buildFooter());
     // One compact link directly after the operator guidance and before first aid.
     placeCardEntry(firstAid);
+    placeMessageEntry(firstAid);
     document.dispatchEvent(new CustomEvent("om:emergency-rendered"));
     if (location.hash === "#emergency") maybeAutoStartGps();
   }
@@ -502,6 +524,7 @@
     s.appendChild(el("p", { class: "callout callout-warn", text: "With no mobile coverage on any network, a call to 000 or 112 will not connect. The full Emergency screen could not load. Reload this page while you have signal." }));
     root.appendChild(s);
     placeCardEntry(null);
+    placeMessageEntry(null);
   }
 
   // A guide that mirrors a first-aid card can ask for that card to be opened (window.OM.openCard = "card-<id>").
@@ -517,6 +540,15 @@
   document.addEventListener("om:emergency-shown", function () { if (data) { maybeAutoStartGps(); openRequestedCard(); } });
   document.addEventListener("om:emergency-hidden", function () { if (gps.watchId != null) { stopGps(true); gps.started = false; } });
   window.addEventListener("pagehide", function () { if (gps.watchId != null) stopGps(true); });
+
+  // Share the last in-memory fix, including its original time, with the on-device message screen.
+  try {
+    window.OMEmergencyLocation = {
+      last: function () {
+        return gps.last ? { lat: gps.last.lat, lon: gps.last.lon, acc: gps.last.acc, ts: gps.last.originalTs || null } : null;
+      }
+    };
+  } catch (e) { /* Emergency remains available without this optional interface. */ }
 
   var cfgP = fetch("/config/app-config.json").then(function (r) { return r.json(); }).catch(function () { return null; });
   var dataP = fetch("/data/emergency.json").then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });

@@ -149,11 +149,12 @@
     if (h === "#supplies") return "supplies";
     if (h === "#fuel") return "fuel";
     if (h === "#emcard") return "emcard";
+    if (h === "#emmsg") return "emmsg";
     if (h === "#calculators") return "calculators";
     return "home";
   }
   var lastView = null;
-  var TITLES = { emergency: "Emergency | NomadMate by OutbackMind", guides: "Guides | NomadMate by OutbackMind", checklists: "Checklists | NomadMate by OutbackMind", settings: "Saved | NomadMate by OutbackMind", ask: "Ask | NomadMate by OutbackMind", plans: "Trip plans | NomadMate by OutbackMind", towing: "Towing | NomadMate by OutbackMind", solar: "Solar and 12 V | NomadMate by OutbackMind", supplies: "Water, gas and food | NomadMate by OutbackMind", fuel: "Fuel range | NomadMate by OutbackMind", emcard: "Personal emergency card | NomadMate by OutbackMind", calculators: "Calculators | NomadMate by OutbackMind", home: "NomadMate by OutbackMind" };
+  var TITLES = { emergency: "Emergency | NomadMate by OutbackMind", guides: "Guides | NomadMate by OutbackMind", checklists: "Checklists | NomadMate by OutbackMind", settings: "Saved | NomadMate by OutbackMind", ask: "Ask | NomadMate by OutbackMind", plans: "Trip plans | NomadMate by OutbackMind", towing: "Towing | NomadMate by OutbackMind", solar: "Solar and 12 V | NomadMate by OutbackMind", supplies: "Water, gas and food | NomadMate by OutbackMind", fuel: "Fuel range | NomadMate by OutbackMind", emcard: "Personal emergency card | NomadMate by OutbackMind", emmsg: "Emergency message | NomadMate by OutbackMind", calculators: "Calculators | NomadMate by OutbackMind", home: "NomadMate by OutbackMind" };
   function route() {
     var v = currentView();
     var home = $("view-home"), em = $("view-emergency"), gd = $("view-guides"), cl = $("view-checklists"), st = $("view-settings"), ak = $("view-ask"), pl = $("view-plans"), tw = $("view-towing");
@@ -173,7 +174,7 @@
     var sol = $("view-solar");
     if (sol) sol.hidden = v !== "solar";
     if (!sol && v === "solar") home.hidden = false;
-    ["supplies", "fuel", "emcard", "calculators"].forEach(function (name) {
+    ["supplies", "fuel", "emcard", "emmsg", "calculators"].forEach(function (name) {
       var screen = $("view-" + name);
       if (screen) screen.hidden = v !== name;
       if (!screen && v === name) home.hidden = false;
@@ -191,6 +192,7 @@
       if (v === "supplies") target = $("suppliesTitle") || $("main");
       if (v === "fuel") target = $("fuelTitle") || $("main");
       if (v === "emcard") target = $("emcardTitle") || $("main");
+      if (v === "emmsg") target = $("emmsgTitle") || $("main");
       if (v === "calculators") target = $("calculatorsTitle") || $("main");
       if (target) { try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); } }
     }
@@ -204,6 +206,7 @@
     if (v === "solar") document.dispatchEvent(new CustomEvent("om:solar-shown"));
     if (v === "supplies") document.dispatchEvent(new CustomEvent("om:supplies-shown"));
     if (v === "fuel") document.dispatchEvent(new CustomEvent("om:fuel-shown"));
+    if (v === "emmsg") document.dispatchEvent(new CustomEvent("om:emmsg-shown"));
     if (v === "emcard") document.dispatchEvent(new CustomEvent("om:emcard-shown"));
     if (v === "towing") document.dispatchEvent(new CustomEvent("om:towing-shown"));
     lastView = v;

@@ -365,6 +365,7 @@
   <link rel="stylesheet" href="/css/supplies.css" />
   <link rel="stylesheet" href="/css/fuel.css" />
   <link rel="stylesheet" href="/css/emcard.css" />
+  <link rel="stylesheet" href="/css/emmsg.css" />
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
@@ -918,11 +919,23 @@
     <div class="tow-form-msg" id="emcMsg" role="status" tabindex="-1" hidden></div>
     <p class="emc-sr" id="emcLive" role="status"></p>
     <div id="emcContent"></div>
-    <p class="emc-links"><a href="#guides/g/plan-medical">Read: Medical readiness for remote travel</a><a href="#settings">Back up this card from Saved</a></p>
+    <p class="emc-links"><a href="#emmsg" id="emcMessageLink">Prepare an emergency message from this card</a><a href="#guides/g/plan-medical">Read: Medical readiness for remote travel</a><a href="#settings">Back up this card from Saved</a></p>
     <ul class="emc-sources"><li><a href="https://www.healthdirect.gov.au/healthcare-and-services/emergency-and-urgent-care/calling-triple-zero" rel="noopener noreferrer" target="_blank">healthdirect: Calling triple zero (000)</a></li><li><a href="https://www.flyingdoctor.org.au/support-us/visit-us/preparing-to-travel/" rel="noopener noreferrer" target="_blank">Royal Flying Doctor Service: Travelling Outback</a></li></ul>
   </div>
 </section>
 <!-- emcard:end -->
+<!-- emmsg:start -->
+<section id="view-emmsg" class="guides-view towing-view emmsg-view" aria-labelledby="emmsgTitle" data-load-failed="The emergency message could not load. You can go back to the Emergency screen." hidden>
+  <div class="wrap">
+    <a class="back-link" href="#emergency" id="backEmergencyEmmsg">Back to Emergency</a>
+    <h1 id="emmsgTitle" tabindex="-1">Emergency message</h1>
+    <aside class="emm-safety" role="note" id="emmsgSafety"><h2>Get emergency help first</h2><p>Call 000 if you can. If your life is in danger and you cannot call, activate your PLB or your device&#x27;s SOS function straight away. Do not rely on a text message to a friend or family member.</p><p>Preparing, copying or opening the share sheet does not send this message. You must send it yourself.</p><p>You cannot send a text message directly to 000 or 112. If you are deaf or have a hearing or speech difficulty, you can use the National Relay Service (NRS) to reach 000, including its SMS Relay service.</p><a class="btn-primary emm-call" href="tel:000">Call 000</a></aside>
+    <div id="emmsgContent"><p>Loading emergency message...</p></div>
+    <p class="emm-hint">Safety information reviewed 2026-12-30. Device limits and services can change.</p>
+    <ul class="emm-sources"><li><a href="https://www.acma.gov.au/emergency-calls" rel="noopener noreferrer" target="_blank">ACMA: Emergency calls</a></li><li><a href="https://www.amsa.gov.au/safety-navigation/search-and-rescue/land" rel="noopener noreferrer" target="_blank">Australian Maritime Safety Authority: Land</a></li><li><a href="https://support.apple.com/en-au/101573" rel="noopener noreferrer" target="_blank">Apple: Emergency SOS via satellite</a></li><li><a href="https://www.accesshub.gov.au/about-the-nrs/nrs-call-numbers-and-links" rel="noopener noreferrer" target="_blank">National Relay Service: Call numbers and links</a></li><li><a href="https://support.garmin.com/en-US/?faq=xOtsbIdAYu8be8Mv5m2Om6" rel="noopener noreferrer" target="_blank">Garmin: Character limits of inReach text messages</a></li></ul>
+  </div>
+</section>
+<!-- emmsg:end -->
 <section id="view-emergency" class="emergency-view" aria-labelledby="emergencyTitle" hidden>
   <div class="wrap">
     <a class="back-link" href="#" id="backHome"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Back to NomadMate</a>
@@ -932,8 +945,11 @@
       <p class="loading-note">Loading emergency information...</p>
     </div>
 <!-- emcard-entry:start -->
-<div class="emc-entry" id="emcEntry"><a href="#emcard" id="emcEntryLink">Open personal emergency card</a></div>
+<div class="emc-entry" id="emcEntry"><a href="#emcard" id="emcEntryLink">Emergency card</a></div>
 <!-- emcard-entry:end -->
+<!-- emmsg-entry:start -->
+<div id="emmsgEntry"><a href="#emmsg" id="emmsgEntryLink">Emergency message</a></div>
+<!-- emmsg-entry:end -->
   </div>
 </section>
 <section id="view-guides" class="guides-view" aria-labelledby="guidesTitle" hidden>
@@ -1028,6 +1044,7 @@
 <script src="/js/fuel-calc.js"></script>
 <script src="/js/fuel-ui.js"></script>
 <script src="/js/emcard-ui.js"></script>
+<script src="/js/emmsg-ui.js"></script>
 <script src="/js/app.js"></script>
 </body>
 </html>

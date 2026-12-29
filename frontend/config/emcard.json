@@ -157,7 +157,9 @@
     "saved_link": "Back up this card from Saved",
     "load_failed": "The personal emergency card could not load. The Emergency screen is still available.",
     "discard": "You have unsaved changes. Select Discard changes to lose them.",
-    "person_removed": "Person removed from the form. Select Save card to keep this change."
+    "person_removed": "Person removed from the form. Select Save card to keep this change.",
+    "message_link": "Prepare an emergency message from this card",
+    "entry_compact": "Emergency card"
   },
   "sources": [
     {

@@ -640,9 +640,9 @@ textarea, #stateSelect, input[type="text"], input[type="search"] { border-radius
    every screen keeps the footer below the first screen while its content arrives, and the top bar has a fixed height. */
 html[data-boot]:not([data-boot="home"]) #view-home { display: none; }
 html[data-boot="ask"] #view-ask, html[data-boot="plans"] #view-plans, html[data-boot="guides"] #view-guides, html[data-boot="checklists"] #view-checklists,
-html[data-boot="settings"] #view-settings, html[data-boot="emergency"] #view-emergency, html[data-boot="towing"] #view-towing, html[data-boot="solar"] #view-solar, html[data-boot="supplies"] #view-supplies, html[data-boot="fuel"] #view-fuel, html[data-boot="emcard"] #view-emcard, html[data-boot="calculators"] #view-calculators { display: block !important; }
-#view-ask, #view-plans, #view-guides, #view-checklists, #view-settings, #view-emergency, #view-towing, #view-solar, #view-supplies, #view-fuel, #view-emcard, #view-calculators { min-height: calc(100vh - 72px); }
-@supports (height: 100svh) { #view-ask, #view-plans, #view-guides, #view-checklists, #view-settings, #view-emergency, #view-towing, #view-solar, #view-supplies, #view-fuel, #view-emcard, #view-calculators { min-height: calc(100svh - 72px); } }
+html[data-boot="settings"] #view-settings, html[data-boot="emergency"] #view-emergency, html[data-boot="towing"] #view-towing, html[data-boot="solar"] #view-solar, html[data-boot="supplies"] #view-supplies, html[data-boot="fuel"] #view-fuel, html[data-boot="emcard"] #view-emcard, html[data-boot="emmsg"] #view-emmsg, html[data-boot="calculators"] #view-calculators { display: block !important; }
+#view-ask, #view-plans, #view-guides, #view-checklists, #view-settings, #view-emergency, #view-towing, #view-solar, #view-supplies, #view-fuel, #view-emcard, #view-emmsg, #view-calculators { min-height: calc(100vh - 72px); }
+@supports (height: 100svh) { #view-ask, #view-plans, #view-guides, #view-checklists, #view-settings, #view-emergency, #view-towing, #view-solar, #view-supplies, #view-fuel, #view-emcard, #view-emmsg, #view-calculators { min-height: calc(100svh - 72px); } }
 .topbar { min-height: 65px; }
 .conn-pill { min-width: 88px; justify-content: center; }
 @media (max-width: 699px) { html[data-nav-boot] #guidesBtn { display: none; } }

@@ -1,0 +1,167 @@
+/* Emergency message. Drafts remain in memory only. */
+#view-emmsg [hidden], #emmsgEntry[hidden] { display: none !important; }
+#emcEntry.emm-paired {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: 8px;
+}
+#emcEntry.emm-paired > #emcEntryLink { justify-content: center; text-align: center; }
+#emmsgEntry { min-width: 0; display: flex; }
+#emmsgEntry > a { width: 100%; }
+#emcEntry.emm-paired > #emmsgEntry { display: flex; }
+#emmsgEntryLink {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid #64748b;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--accent-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#emmsgEntry { margin: 0 0 10px; }
+#emcEntry #emmsgEntry { margin: 0; }
+#view-emmsg .wrap { max-width: 860px; overflow-wrap: anywhere; }
+#view-emmsg .emm-safety {
+  border: 2px solid #f87171;
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 0 0 16px;
+  color: var(--text);
+}
+#view-emmsg .emm-safety h2 { margin: 0 0 8px; font-size: 1.15rem; }
+#view-emmsg .emm-safety p { margin: 0 0 8px; line-height: 1.45; }
+#view-emmsg a.emm-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+  min-height: 44px;
+  padding: 10px 18px;
+  font-weight: 700;
+  color: #0b1220;
+  text-decoration: none;
+}
+#view-emmsg .emm-group {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 0 0 16px;
+}
+#view-emmsg legend, #view-emmsg .emm-preview-label {
+  display: block;
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+#view-emmsg legend {
+  float: left;
+  width: 100%;
+  box-sizing: border-box;
+}
+#view-emmsg legend + * { clear: both; }
+#view-emmsg fieldset.emm-group::after { content: ""; display: block; clear: both; }
+.emm-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+#view-emmsg .emm-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 48px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #64748b;
+  border-radius: 10px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+#view-emmsg .emm-choice:has(input:checked) { border-color: var(--accent-2); box-shadow: inset 0 0 0 1px var(--accent-2); }
+#view-emmsg .emm-choice:focus-within { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+#view-emmsg input[type="radio"], #view-emmsg input[type="checkbox"] {
+  width: 22px; height: 22px; flex: 0 0 22px; margin: 0; accent-color: var(--accent-2);
+}
+#view-emmsg .emm-check { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 0; padding: 6px 0; cursor: pointer; font-weight: 600; }
+.emm-field { margin-top: 12px; }
+.emm-field > label { display: block; font-weight: 600; margin-bottom: 6px; }
+#view-emmsg textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-height: 64px;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid #64748b;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  resize: vertical;
+}
+#view-emmsg .emm-hint { color: var(--muted); line-height: 1.5; font-size: 0.93rem; margin: 6px 0 8px; }
+#view-emmsg .emm-location { line-height: 1.5; margin: 10px 0; }
+#view-emmsg .emm-count { font-weight: 700; margin: 8px 0; }
+#view-emmsg .emm-warning {
+  border-left: 4px solid var(--accent);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 10px 12px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+#view-emmsg .emm-warning p { margin: 0 0 10px; }
+.emm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+#view-emmsg button { min-height: 44px; white-space: normal; max-width: 100%; }
+#view-emmsg button:disabled { cursor: not-allowed; opacity: 0.65; }
+#emmStatus:empty, #emmGpsProgress:empty { margin: 0; }
+#emmStatus { line-height: 1.5; }
+.emm-sources { padding-left: 1.2rem; }
+.emm-sources a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-2); text-decoration: underline; }
+#view-emmsg a:not(.back-link):not(.emm-call) { color: var(--accent-2); }
+#emmsgEntryLink:focus-visible, #emcEntryLink:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+@media (min-width: 720px) {
+  .emm-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .emm-actions > * { flex: 0 1 auto; }
+}
+@media (max-width: 719px) {
+  #emmPreviewSection .emm-actions > * { flex: 1 1 130px; }
+}
+@media (forced-colors: active) {
+  #view-emmsg .emm-safety, #view-emmsg .emm-group, #emmsgEntryLink, #view-emmsg .emm-choice { border: 2px solid CanvasText; }
+  #view-emmsg .emm-choice:has(input:checked) { outline: 2px solid Highlight; }
+}
+@media print {
+  #emmsgEntry { display: none !important; }
+}
+
+@media (max-width: 379px) {
+  #emcEntry.emm-paired > #emcEntryLink, #emcEntry.emm-paired #emmsgEntryLink { padding-left: 3px; padding-right: 3px; font-size: 0.875rem; }
+  #view-emmsg .emm-choice { padding: 8px 6px; gap: 6px; }
+}
+#view-emmsg #emmNote, #view-emmsg #emmManual { max-height: none; }
+
+#view-emmsg #emmCopy, #view-emmsg #emmShare { padding-left: 8px; padding-right: 8px; }
+
+/* Keep the sources and footer below the first screen while the form loads. */
+#emmsgContent { min-height: 100vh; }

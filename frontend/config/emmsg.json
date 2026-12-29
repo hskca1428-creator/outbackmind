@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "last_reviewed": "2026-12-30",
+  "limits": {
+    "note_max": 160,
+    "manual_location_max": 200,
+    "warn_after_chars": 160,
+    "coordinate_decimals": 5
+  },
+  "gps": {
+    "enable_high_accuracy": true,
+    "maximum_age_ms": 5000,
+    "timeout_ms": 30000,
+    "stale_after_s": 60,
+    "good_accuracy_m": 50
+  },
+  "incidents": [
+    {
+      "id": "injury",
+      "label": "Injury or illness",
+      "message": "NEED HELP. Injury or illness."
+    },
+    {
+      "id": "breakdown",
+      "label": "Breakdown",
+      "message": "Vehicle breakdown."
+    },
+    {
+      "id": "bogged",
+      "label": "Bogged",
+      "message": "Vehicle bogged."
+    },
+    {
+      "id": "lost",
+      "label": "Lost",
+      "message": "Lost, need help."
+    },
+    {
+      "id": "fire_flood",
+      "label": "Fire or flood",
+      "message": "Fire or flood, need help."
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "message": "Need help."
+    }
+  ],
+  "format": {
+    "gps": "GPS {coords}; accuracy {accuracy}; fix {time}.",
+    "accuracy": "{metres} m",
+    "manual": "Location: {location}.",
+    "group_one": "1 person.",
+    "group": "{count} people.",
+    "vehicle": "Vehicle: {details}.",
+    "caravan": "Caravan: {details}.",
+    "rego": "rego {rego}",
+    "person": "Person {number}",
+    "names": "Names: {names}.",
+    "medical": "{person}: {details}.",
+    "conditions": "conditions {value}",
+    "allergies": "allergies {value}",
+    "medications": "medications {value}",
+    "notes": "other notes {value}"
+  },
+  "text": {
+    "title": "Emergency message",
+    "back": "Back to Emergency",
+    "entry": "Emergency message",
+    "safety_title": "Get emergency help first",
+    "safety_call": "Call 000 if you can. If your life is in danger and you cannot call, activate your PLB or your device's SOS function straight away. Do not rely on a text message to a friend or family member.",
+    "safety_send": "Preparing, copying or opening the share sheet does not send this message. You must send it yourself.",
+    "safety_sms": "You cannot send a text message directly to 000 or 112. If you are deaf or have a hearing or speech difficulty, you can use the National Relay Service (NRS) to reach 000, including its SMS Relay service.",
+    "call": "Call 000",
+    "incident": "What happened?",
+    "note": "Short note (optional)",
+    "note_hint": "For example, one person is hurt. Maximum {max} characters. Leave out private details you do not want to share.",
+    "location": "Location",
+    "use_gps": "Use phone location",
+    "update_gps": "Update phone location",
+    "stop_gps": "Stop looking for GPS",
+    "manual_label": "Or type your location",
+    "manual_hint": "Type a road, nearest town, landmark or coordinates.",
+    "no_location": "No location added yet. Use your phone's location or type one.",
+    "searching": "Looking for your location. GPS works without phone signal but can take a minute or more.",
+    "denied": "Location is blocked. You can type your location instead.",
+    "gps_error": "Your phone could not find its location. Try again in the open or type your location.",
+    "gps_unavailable": "Location is not available on this device. Type your location instead.",
+    "gps_status": "GPS: {coords}. Accuracy: {accuracy}. Fix time: {time}.",
+    "gps_status_reuse": "GPS location from the Emergency screen: {coords}. Accuracy: {accuracy}. Fix time: {time}.",
+    "unknown": "unknown",
+    "time_unknown": "time unknown",
+    "metres": "{metres} metres",
+    "stale": "This GPS fix is more than {seconds} seconds old. Update your location if you have moved. The GPS time in a generated message is the time of that fix.",
+    "manual_status": "Typed location: {location}",
+    "card_title": "Details from your personal emergency card",
+    "card_none": "No personal emergency card is available. You can still prepare a message.",
+    "include_group": "Include group size",
+    "include_vehicle": "Include vehicle and caravan",
+    "include_names": "Include people's names in this message",
+    "include_medical": "Include medical details in this message",
+    "private_hint": "Names and medical details are left out unless you tick these boxes. Ask other people before sharing their medical details. These choices reset when you leave this screen or start a new message.",
+    "private_warning": "This message includes private details from your card. Check who you send it to.",
+    "preview": "Your message (you can edit it)",
+    "preview_hint": "Check every detail before copying or sharing. NomadMate does not send, queue or save this message.",
+    "count": "{count} characters",
+    "count_one": "1 character",
+    "long": "This message is longer than {limit} characters. Nothing has been cut off. Check the limit of your device and shorten the message if needed. Keep the full coordinates.",
+    "limit_info": "Garmin says most inReach devices send up to 160 characters per outgoing message. Limits vary by device. Some symbols, emoji and accented letters can reduce the number of characters that fit.",
+    "special": "This message contains characters that may reduce how much fits in one satellite message.",
+    "missing_location": "This message does not include a location.",
+    "missing_coords": "You changed or removed the location text in your edited message. Check that the message still gives the full location you intend to share.",
+    "edited": "The details have changed, but your edited message has not. Check it before copying or sharing.",
+    "rebuild": "Rebuild message from details",
+    "rebuild_confirm": "Rebuilding replaces your edits. Select Rebuild message from details again to replace them.",
+    "keep": "Keep my edited message",
+    "copy": "Copy message",
+    "share": "Share message",
+    "clear": "Clear message",
+    "copied": "Copied to your clipboard. It has not been sent.",
+    "copy_failed": "Could not copy automatically. The full message is selected below. Copy it by hand.",
+    "share_failed": "Could not open sharing. Copy the message instead.",
+    "share_closed": "Sharing was cancelled. The message has not been sent by NomadMate.",
+    "shared": "The share sheet has closed. Check your sharing app to make sure the message was sent.",
+    "privacy_reset": "Your personal emergency card changed, so this message was rebuilt. Private details are no longer included unless you choose them again.",
+    "load_failed": "The emergency message could not load. You can go back to the Emergency screen.",
+    "loading": "Loading emergency message...",
+    "phone_time": "GPS times use your phone's time zone.",
+    "sources": "Sources",
+    "reviewed": "Safety information reviewed {date}. Device limits and services can change.",
+    "manual_long": "This typed location is longer than {max} characters. Nothing has been cut off. Shorten it if needed, and keep any full coordinates.",
+    "edited_privacy": "Changing whether names or medical details are included rebuilds the message and replaces any edits you made."
+  },
+  "sources": [
+    {
+      "source_name": "ACMA: Emergency calls",
+      "source_url": "https://www.acma.gov.au/emergency-calls",
+      "last_reviewed": "2026-12-30",
+      "status": "approved"
+    },
+    {
+      "source_name": "Australian Maritime Safety Authority: Land",
+      "source_url": "https://www.amsa.gov.au/safety-navigation/search-and-rescue/land",
+      "last_reviewed": "2026-12-30",
+      "status": "approved"
+    },
+    {
+      "source_name": "Apple: Emergency SOS via satellite",
+      "source_url": "https://support.apple.com/en-au/101573",
+      "last_reviewed": "2026-12-30",
+      "status": "approved"
+    },
+    {
+      "source_name": "National Relay Service: Call numbers and links",
+      "source_url": "https://www.accesshub.gov.au/about-the-nrs/nrs-call-numbers-and-links",
+      "last_reviewed": "2026-12-30",
+      "status": "approved"
+    },
+    {
+      "source_name": "Garmin: Character limits of inReach text messages",
+      "source_url": "https://support.garmin.com/en-US/?faq=xOtsbIdAYu8be8Mv5m2Om6",
+      "last_reviewed": "2026-12-30",
+      "status": "approved"
+    }
+  ]
+}
