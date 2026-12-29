@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "last_reviewed": "2026-12-30",
+  "storage_key": "om_emergency_card_v1",
+  "max_people": 20,
+  "group_size": {
+    "label": "Number of people in your group",
+    "min": 1,
+    "max": 999,
+    "hint": "Count everyone on this trip, even if you do not add details for each person."
+  },
+  "fields": {
+    "person": {
+      "name": {
+        "label": "Name",
+        "max": 100,
+        "type": "text"
+      },
+      "age": {
+        "label": "Age",
+        "max": 30,
+        "type": "text",
+        "hint": "For example, 42 or 8 months."
+      },
+      "conditions": {
+        "label": "Medical conditions",
+        "max": 500,
+        "type": "textarea"
+      },
+      "allergies": {
+        "label": "Allergies",
+        "max": 500,
+        "type": "textarea"
+      },
+      "medications": {
+        "label": "Medications",
+        "max": 500,
+        "type": "textarea"
+      },
+      "notes": {
+        "label": "Other notes",
+        "max": 500,
+        "type": "textarea"
+      }
+    },
+    "contact": {
+      "name": {
+        "label": "Contact name",
+        "max": 100,
+        "type": "text"
+      },
+      "phone": {
+        "label": "Contact phone number",
+        "max": 40,
+        "type": "tel"
+      },
+      "relationship": {
+        "label": "Relationship",
+        "max": 60,
+        "type": "text"
+      }
+    },
+    "vehicle": {
+      "make_model": {
+        "label": "Make and model",
+        "max": 100,
+        "type": "text"
+      },
+      "colour": {
+        "label": "Colour",
+        "max": 60,
+        "type": "text"
+      },
+      "rego": {
+        "label": "Rego",
+        "max": 30,
+        "type": "text",
+        "hint": "Include the state or territory if useful."
+      }
+    },
+    "caravan": {
+      "make_model": {
+        "label": "Make and model",
+        "max": 100,
+        "type": "text"
+      },
+      "colour": {
+        "label": "Colour",
+        "max": 60,
+        "type": "text"
+      },
+      "rego": {
+        "label": "Rego",
+        "max": 30,
+        "type": "text",
+        "hint": "Include the state or territory if useful."
+      }
+    }
+  },
+  "order": [
+    "person",
+    "contact",
+    "vehicle",
+    "caravan"
+  ],
+  "sections": {
+    "people": "People",
+    "contact": "Emergency contact",
+    "vehicle": "Vehicle",
+    "caravan": "Caravan",
+    "group": "Your group"
+  },
+  "text": {
+    "title": "Personal emergency card",
+    "back": "Back to Emergency",
+    "entry_link": "Open personal emergency card",
+    "intro": "In an emergency, call 000 first. This card does not replace calling 000 or the Medical ID on your phone's lock screen.",
+    "privacy_title": "Private to this phone",
+    "privacy": "This card is saved only in this browser on this phone. NomadMate does not send these details to its server or to AI, and does not sync them. Anyone with access to your unlocked phone can see this card. The browser can clear its storage, and then the card will be lost.",
+    "backup_note": "The card is left out of backups unless you choose to include it on the Saved screen. Printed copies and PDF files contain readable private details.",
+    "empty": "You have not saved an emergency card on this phone. Fill in only the details you want to keep.",
+    "create": "Create emergency card",
+    "edit": "Edit",
+    "delete": "Delete card",
+    "print": "Print or save as PDF",
+    "save": "Save card",
+    "cancel": "Cancel editing",
+    "all_optional": "All fields are optional. Include only what you are comfortable sharing with anyone who uses this unlocked phone. Ask other people before adding their medical details.",
+    "read_hint": "Tell the 000 operator where you are and what has happened first. Then read out any details below that help, and follow the operator's instructions.",
+    "person": "Person {number}",
+    "group": "People in the group",
+    "group_mismatch": "You have added details for more people than the group size entered. Check that the group size counts everyone.",
+    "add_person": "Add a person",
+    "remove_person": "Remove person",
+    "remove_person_label": "Remove person {number}",
+    "too_many": "You can add details for up to {max} people.",
+    "saved": "Emergency card saved on this phone.",
+    "deleted": "Emergency card deleted from this phone. Printed copies, PDF files and backups you made earlier are not deleted.",
+    "save_failed": "This phone could not save the card. Browser storage may be full or blocked. Your entries are still here so you can try again.",
+    "read_failed": "The saved emergency card could not be read. You can delete it using the button below. NomadMate will not overwrite it unless you do.",
+    "delete_failed": "This phone could not delete the emergency card. Try again.",
+    "delete_title": "Delete this emergency card?",
+    "delete_text": "This removes the card and all its details from this phone. It cannot be undone unless you have a backup that includes the card.",
+    "delete_confirm": "Yes, delete card",
+    "delete_cancel": "Keep card",
+    "invalid_group": "Enter the group size as a whole number from {min} to {max}, or leave it blank.",
+    "invalid_field": "Check {field}: use no more than {max} characters.",
+    "invalid": "No details were entered. Fill in at least one field, or cancel editing.",
+    "invalid_data": "Some details could not be saved. Check the card and try again.",
+    "last_saved": "Last saved: {date} (Melbourne time)",
+    "blank_note": "Details left blank are not shown. A blank allergy or medical field does not mean the person has no allergies or medical conditions.",
+    "updated_elsewhere": "The emergency card was changed or deleted elsewhere on this phone.",
+    "conflict": "The saved emergency card changed while you were editing. Cancel editing to see the latest card before making more changes.",
+    "print_failed": "Printing is not available right now. You can still read the card on this screen.",
+    "print_footer": "Private information. This card does not replace calling 000 or the Medical ID on your phone's lock screen.",
+    "medical_guide": "Read: Medical readiness for remote travel",
+    "saved_link": "Back up this card from Saved",
+    "load_failed": "The personal emergency card could not load. The Emergency screen is still available.",
+    "discard": "You have unsaved changes. Select Discard changes to lose them.",
+    "person_removed": "Person removed from the form. Select Save card to keep this change."
+  },
+  "sources": [
+    {
+      "source_name": "healthdirect: Calling triple zero (000)",
+      "source_url": "https://www.healthdirect.gov.au/healthcare-and-services/emergency-and-urgent-care/calling-triple-zero",
+      "last_reviewed": "2026-12-30",
+      "status": "approved"
+    },
+    {
+      "source_name": "Royal Flying Doctor Service: Travelling Outback",
+      "source_url": "https://www.flyingdoctor.org.au/support-us/visit-us/preparing-to-travel/",
+      "last_reviewed": "2026-11-18",
+      "status": "approved"
+    }
+  ],
+  "cancel_confirm": "Discard changes"
+}

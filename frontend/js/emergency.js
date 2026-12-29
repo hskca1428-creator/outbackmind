@@ -456,19 +456,42 @@
   }
 
   /* ---------------------------------------------------------------- render */
+  // Moving the optional personal card entry must never interrupt the Emergency screen.
+  var savedCardEntry = null;
+  function preserveCardEntry() {
+    try {
+      savedCardEntry = document.getElementById("emcEntry") || savedCardEntry;
+      if (savedCardEntry && root.contains(savedCardEntry)) {
+        if (root.parentNode) root.parentNode.insertBefore(savedCardEntry, root.nextSibling);
+        else root.removeChild(savedCardEntry);
+      }
+    } catch (e) { /* Continue rendering Emergency. */ }
+  }
+  function placeCardEntry(before) {
+    try {
+      if (!savedCardEntry) return;
+      if (before) root.insertBefore(savedCardEntry, before);
+      else root.appendChild(savedCardEntry);
+    } catch (e) { /* Keep the rendered Emergency content. */ }
+  }
   function render() {
+    preserveCardEntry();
     root.textContent = "";
     root.appendChild(buildCall());
     root.appendChild(buildLocation());
     root.appendChild(buildScript());
-    root.appendChild(buildCards());
+    var firstAid = buildCards();
+    root.appendChild(firstAid);
     root.appendChild(buildStates());
     root.appendChild(buildFooter());
+    // One compact link directly after the operator guidance and before first aid.
+    placeCardEntry(firstAid);
     document.dispatchEvent(new CustomEvent("om:emergency-rendered"));
     if (location.hash === "#emergency") maybeAutoStartGps();
   }
 
   function renderFallback() {
+    preserveCardEntry();
     root.textContent = "";
     var s = section("em-call", "Call for help");
     s.appendChild(el("p", { class: "em-lead", text: "If someone is in danger, call 000 now." }));
@@ -478,6 +501,7 @@
     ]));
     s.appendChild(el("p", { class: "callout callout-warn", text: "With no mobile coverage on any network, a call to 000 or 112 will not connect. The full Emergency screen could not load. Reload this page while you have signal." }));
     root.appendChild(s);
+    placeCardEntry(null);
   }
 
   // A guide that mirrors a first-aid card can ask for that card to be opened (window.OM.openCard = "card-<id>").

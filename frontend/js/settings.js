@@ -135,6 +135,16 @@
     // --- backup
     var s4 = section("Back up and restore", "setBackupTitle");
     s4.appendChild(el("p", { text: c.backup }));
+    var E = c.emergency_card;
+    function cardCheck(id, label) {
+      var input = el("input", { type: "checkbox", id: id, "aria-describedby": id + "Hint" });
+      var wrap = el("label", { class: "emc-check", for: id }, [input, el("span", { text: label })]);
+      return { input: input, wrap: wrap };
+    }
+    var backupCard = cardCheck("backupEmergencyCard", E.backup_include);
+    s4.appendChild(el("p", { text: E.backup_info }));
+    s4.appendChild(backupCard.wrap);
+    s4.appendChild(el("p", { id: "backupEmergencyCardHint", class: "emc-setting-warning", text: E.backup_warning }));
     var expBtn = btn("Back up now", "i-download", "btn-primary", "exportBtn");
     var file = el("input", { type: "file", id: "importFile", accept: "application/json,.json", class: "sr-only", tabindex: "-1", "aria-hidden": "true" });
     var impBtn = btn("Restore from a backup", "i-refresh", "btn-secondary", "importBtn");
@@ -144,28 +154,48 @@
     file.addEventListener("change", function () { if (file.files && file.files[0]) readImport(file.files[0], impMsg); file.value = ""; });
     s4.appendChild(el("div", { class: "actions" }, [expBtn, impBtn, file]));
     s4.appendChild(impMsg);
+    s4.appendChild(el("div", { id: "emcRestoreConflict" }));
     frag.appendChild(s4);
 
     // --- clear
     var s5 = section("Clear saved data", "setClearTitle");
     s5.appendChild(el("p", { text: c.clear }));
+    s5.appendChild(el("p", { id: "clearEmergencyCardHint", text: E.clear_info }));
+    var clearCard = cardCheck("clearEmergencyCard", E.clear_include);
+    s5.appendChild(clearCard.wrap);
+    s5.appendChild(el("a", { href: "#emcard", class: "emc-setting-link", text: E.open }));
     var clearBtn = btn("Clear saved data", null, "btn-secondary btn-danger", "clearBtn");
     var clearMsg = el("div", { id: "clearMsg", class: "status", role: "status", "aria-live": "polite" });
     var armed = false, t;
     clearBtn.addEventListener("click", function () {
       if (!armed) {
         armed = true; clearBtn.textContent = "Tap again to clear";
-        clearMsg.textContent = "Tap the button again within 5 seconds to remove everything you saved on this device.";
+        clearMsg.textContent = clearCard.input.checked ? E.clear_warning_delete : E.clear_warning_keep;
         t = setTimeout(function () { armed = false; clearBtn.textContent = "Clear saved data"; clearMsg.textContent = ""; }, 5000);
         return;
       }
       clearTimeout(t); armed = false; clearBtn.textContent = "Clear saved data";
+      var deleteCard = clearCard.input.checked;
+      clearCard.input.checked = false;
       S.clearLocalData().then(function () {
         if (window.OMQueue) window.OMQueue.clearAll();
-        clearMsg.textContent = "Cleared. Your saved questions, plans, checklists and ticks are gone from this device.";
+        var text = "Cleared. Your saved questions, plans, checklists and ticks are gone from this device.";
+        if (deleteCard) {
+          var success = !!(window.OMEmcard && window.OMEmcard.remove());
+          var pending = document.getElementById("emcRestoreConflict");
+          if (pending) pending.textContent = "";
+          text += success ? E.cleared_deleted : " " + E.cleared_failed;
+        } else {
+          var state = window.OMEmcard ? window.OMEmcard.load() : null;
+          if (state && (state.card || !state.ok)) text += E.cleared_kept;
+        }
+        clearMsg.textContent = text;
         document.dispatchEvent(new CustomEvent("om:local-data-changed"));
         refreshCounts(dl);
       });
+    });
+    clearCard.input.addEventListener("change", function () {
+      clearTimeout(t); armed = false; clearBtn.textContent = "Clear saved data"; clearMsg.textContent = "";
     });
     s5.appendChild(el("div", { class: "actions" }, [clearBtn]));
     s5.appendChild(clearMsg);
@@ -237,7 +267,10 @@
   /* ---------------------------------------------------------- backup */
   function doExport() {
     var S = window.OMStore;
-    S.exportData().then(function (d) {
+    var choice = document.getElementById("backupEmergencyCard");
+    var includeCard = !!(choice && choice.checked);
+    if (choice) choice.checked = false;
+    S.exportData({ includeEmergencyCard: includeCard }).then(function (d) {
       var cid = (OM().getClientId && OM().getClientId()) || d.client_id;
       if (cid) d.client_id = cid;
       var blob = new Blob([JSON.stringify(d, null, 1)], { type: "application/json" });
@@ -251,7 +284,13 @@
       var nfuel = (d.fuel_setups || []).length;
       var n = d.history.length + d.plans.length + d.checklists.length + nt + ns + nsup + nfuel;
       setStatus("Backup file created with " + d.history.length + " questions, " + d.plans.length + " plans and " + d.checklists.length + " checklists" + (nt || ns ? S.calculatorText("exported", { towing: nt, solar: ns }) : ".") + (nsup ? S.calculatorText("exported_supplies", { count: nsup }) : "") + (nfuel ? S.calculatorText("exported_fuel", { count: nfuel }) : ""));
-      var m = document.getElementById("importMsg"); if (m) m.textContent = "Backup file created (" + n + " saved items). Keep it somewhere private.";
+      var included = !!d.emergency_card;
+      var m = document.getElementById("importMsg"); if (m) m.textContent = "Backup file created (" + (n + (included ? 1 : 0)) + " saved items). Keep it somewhere private." + (included ? cfg.emergency_card.backup_added : "");
+    }).catch(function () {
+      var m = document.getElementById("importMsg");
+      var text = includeCard ? cfg.emergency_card.backup_failed : "The backup could not be created. Try again.";
+      if (m) m.textContent = text;
+      setStatus(text);
     });
   }
   function finishImport(obj, useId, msg) {
@@ -263,6 +302,30 @@
       if (a.fuel) calcMsg += S.calculatorText("restored_fuel", { count: a.fuel });
       if (a.supplies) calcMsg += S.calculatorText("restored_supplies", { count: a.supplies });
       if (r.calculator_skipped) calcMsg += S.calculatorText("skipped", { count: r.calculator_skipped });
+      var E = cfg.emergency_card;
+      var conflict = document.getElementById("emcRestoreConflict");
+      if (conflict) conflict.textContent = "";
+      if (r.emergency_card === "restored") calcMsg += E.restored;
+      else if (r.emergency_card === "conflict") {
+        calcMsg += E.kept;
+        if (conflict) {
+          var checked = S.validateBackup(obj);
+          var incoming = checked.data ? checked.data.emergency_card : null;
+          conflict.appendChild(el("p", { text: E.conflict_text }));
+          var keep = btn(E.keep, null, "btn-secondary", "emcRestoreKeep");
+          var replace = btn(E.replace, null, "btn-secondary btn-danger", "emcRestoreReplace");
+          keep.addEventListener("click", function () {
+            incoming = null; conflict.textContent = "";
+            conflict.appendChild(el("p", { role: "status", text: E.kept.trim() }));
+          });
+          replace.addEventListener("click", function () {
+            var ok = !!(incoming && window.OMEmcard && window.OMEmcard.replace(incoming));
+            incoming = null; conflict.textContent = "";
+            conflict.appendChild(el("p", { role: "status", text: ok ? E.replaced : E.restore_failed.trim() }));
+          });
+          conflict.appendChild(el("div", { class: "actions" }, [keep, replace]));
+        }
+      } else if (r.emergency_card) calcMsg += E.restore_failed;
       msg.textContent = "Restored. Added " + a.history + " questions, " + a.plans + " plans and " + a.checklists + " checklists. Existing items were kept." + calcMsg + (useId && r.client_id ? " This phone now uses the ID from the backup." : "");
       if (useId && r.client_id && OM().setClientId) OM().setClientId(r.client_id);
       document.dispatchEvent(new CustomEvent("om:local-data-changed"));
@@ -314,6 +377,16 @@
     if (location.hash === "#settings") show();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+
+  window.addEventListener("hashchange", function () {
+    if (location.hash === "#settings" || location.hash === "#saved") return;
+    ["backupEmergencyCard", "clearEmergencyCard"].forEach(function (id) {
+      var input = document.getElementById(id);
+      if (input) input.checked = false;
+    });
+    var conflict = document.getElementById("emcRestoreConflict");
+    if (conflict) conflict.textContent = "";
+  });
 
   window.OMSettings = { iosNote: function () { return ready().then(function (c) { return iosNote(c, true); }); }, isIos: isIos, isStandalone: isStandalone };
 })();

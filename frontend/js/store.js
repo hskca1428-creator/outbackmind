@@ -500,7 +500,9 @@
 
   // ---- export / import ------------------------------------------------------------------------------------
   var BACKUP_KIND = "nomadmate-local-backup";
-  function exportData() {
+  function exportData(options) {
+    // Health data is included only when this particular export explicitly opts in.
+    var includeCard = !!(options && options.includeEmergencyCard === true);
     return Promise.all([getAll("history"), getAll("plans"), getAll("checklists"), getAll("templates_state"), getMeta("client_id", null), getMeta("om_state", null)]).then(function (r) {
       return {
         app: "NomadMate", kind: BACKUP_KIND, schema: 1, exported_at: nowIso(),
@@ -511,7 +513,13 @@
         checklists: r[2].map(function (x) { return { id: x.id, request: x.request, text: x.text, created_at: x.created_at, saved_at: x.saved_at, ticks: x.ticks || {} }; }),
         template_ticks: r[3].map(function (x) { return { id: x.id, ticks: x.ticks || {} }; })
       };
-    }).then(addCalcExport);
+    }).then(addCalcExport).then(function (data) {
+      if (!includeCard) return data;
+      var E = window.OMEmcard, state = E ? E.load() : null;
+      if (!state || !state.ok) throw new Error("emergency card unavailable");
+      if (state.card) data.emergency_card = state.card;
+      return data;
+    });
   }
 
   function str(v, max) { return typeof v === "string" ? v.slice(0, max) : ""; }
@@ -565,6 +573,11 @@
       out[field] = cleaned;
     });
     if (calcError) return { error: calcError };
+    if (ownKey(obj, "emergency_card")) {
+      var card = window.OMEmcard ? window.OMEmcard.clean(obj.emergency_card) : null;
+      if (!card) return { error: "The backup contains an invalid personal emergency card, so nothing was restored." };
+      out.emergency_card = card;
+    }
     return { data: out };
   }
 
@@ -600,7 +613,11 @@
       }).then(function () {
         var skipped = { count: 0 };
         restoreCalc(d, added, skipped);
-        return { ok: true, added: added, client_id: d.client_id, calculator_skipped: skipped.count };
+        var result = { ok: true, added: added, client_id: d.client_id, calculator_skipped: skipped.count };
+        if (d.emergency_card) {
+          result.emergency_card = window.OMEmcard ? window.OMEmcard.restore(d.emergency_card) : "failed";
+        }
+        return result;
       });
   }
 

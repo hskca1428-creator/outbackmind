@@ -26,6 +26,7 @@
   function prepare(spec) {
     var a = area();
     a.textContent = "";
+    a.removeAttribute("data-private");
     add(a, "h1", spec.title || "NomadMate");
     (spec.lines || []).forEach(function (t) { add(a, "p", t, "print-meta"); });
     (spec.sections || []).forEach(function (s) {

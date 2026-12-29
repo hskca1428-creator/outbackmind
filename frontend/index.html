@@ -364,6 +364,7 @@
   <link rel="stylesheet" href="/css/solar.css" />
   <link rel="stylesheet" href="/css/supplies.css" />
   <link rel="stylesheet" href="/css/fuel.css" />
+  <link rel="stylesheet" href="/css/emcard.css" />
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
@@ -907,6 +908,21 @@
   </div>
 </section>
 <!-- fuel:end -->
+<!-- emcard:start -->
+<section id="view-emcard" class="guides-view towing-view emcard-view" aria-labelledby="emcardTitle" data-load-failed="The personal emergency card could not load. The Emergency screen is still available." hidden>
+  <div class="wrap">
+    <a class="back-link" href="#emergency" id="backEmergencyEmcard">Back to Emergency</a>
+    <h1 id="emcardTitle" tabindex="-1">Personal emergency card</h1>
+    <p class="emc-intro">In an emergency, call 000 first. This card does not replace calling 000 or the Medical ID on your phone&#x27;s lock screen.</p>
+    <aside class="emc-privacy" role="note" id="emcPrivacy"><h2>Private to this phone</h2><p>This card is saved only in this browser on this phone. NomadMate does not send these details to its server or to AI, and does not sync them. Anyone with access to your unlocked phone can see this card. The browser can clear its storage, and then the card will be lost.</p><p>The card is left out of backups unless you choose to include it on the Saved screen. Printed copies and PDF files contain readable private details.</p></aside>
+    <div class="tow-form-msg" id="emcMsg" role="status" tabindex="-1" hidden></div>
+    <p class="emc-sr" id="emcLive" role="status"></p>
+    <div id="emcContent"></div>
+    <p class="emc-links"><a href="#guides/g/plan-medical">Read: Medical readiness for remote travel</a><a href="#settings">Back up this card from Saved</a></p>
+    <ul class="emc-sources"><li><a href="https://www.healthdirect.gov.au/healthcare-and-services/emergency-and-urgent-care/calling-triple-zero" rel="noopener noreferrer" target="_blank">healthdirect: Calling triple zero (000)</a></li><li><a href="https://www.flyingdoctor.org.au/support-us/visit-us/preparing-to-travel/" rel="noopener noreferrer" target="_blank">Royal Flying Doctor Service: Travelling Outback</a></li></ul>
+  </div>
+</section>
+<!-- emcard:end -->
 <section id="view-emergency" class="emergency-view" aria-labelledby="emergencyTitle" hidden>
   <div class="wrap">
     <a class="back-link" href="#" id="backHome"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Back to NomadMate</a>
@@ -915,6 +931,9 @@
       <noscript><p>This screen needs JavaScript. If you are in danger, call 000 (or 112 on a mobile phone).</p></noscript>
       <p class="loading-note">Loading emergency information...</p>
     </div>
+<!-- emcard-entry:start -->
+<div class="emc-entry" id="emcEntry"><a href="#emcard" id="emcEntryLink">Open personal emergency card</a></div>
+<!-- emcard-entry:end -->
   </div>
 </section>
 <section id="view-guides" class="guides-view" aria-labelledby="guidesTitle" hidden>
@@ -991,6 +1010,7 @@
 <script src="/js/emergency.js"></script>
 <script src="/js/search.js"></script>
 <script src="/js/guides.js"></script>
+<script src="/js/emcard-data.js"></script>
 <script src="/js/store.js"></script>
 <script src="/js/print.js"></script>
 <script src="/js/checklists.js"></script>
@@ -1007,6 +1027,7 @@
 <script src="/js/supplies-ui.js"></script>
 <script src="/js/fuel-calc.js"></script>
 <script src="/js/fuel-ui.js"></script>
+<script src="/js/emcard-ui.js"></script>
 <script src="/js/app.js"></script>
 </body>
 </html>

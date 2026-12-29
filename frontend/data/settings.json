@@ -30,5 +30,27 @@
     "fuel": "fuel",
     "restored_fuel": " Added {count} fuel setup(s).",
     "exported_fuel": " Added {count} fuel setup(s) to the backup."
+  },
+  "emergency_card": {
+    "backup_info": "Your personal emergency card is left out of backups unless you tick the box below.",
+    "backup_include": "Include my personal emergency card in this backup",
+    "backup_warning": "Warning: the backup file is not encrypted. Anyone who opens it can read the medical and other private details on your personal emergency card. Keep the file somewhere private.",
+    "backup_added": " Your personal emergency card is included in this backup. The file is readable, so keep it private.",
+    "backup_failed": "The backup was not created because your personal emergency card could not be read. You can untick the emergency card option to back up your other data.",
+    "restored": " Personal emergency card restored.",
+    "kept": " The personal emergency card on this phone was kept.",
+    "conflict_text": "This backup contains a different personal emergency card. The card already on this phone has been kept. Do you want to replace it with the card from the backup?",
+    "replace": "Replace with card from backup",
+    "keep": "Keep the card on this phone",
+    "replaced": "Personal emergency card replaced with the card from the backup.",
+    "restore_failed": " The personal emergency card could not be restored.",
+    "clear_info": "Clear saved data keeps your personal emergency card unless you tick the box below. You can also delete the card from the Emergency screen.",
+    "clear_include": "Also delete my personal emergency card",
+    "clear_warning_keep": "Tap the button again within 5 seconds to clear saved questions, plans, checklists and ticks. Your personal emergency card will be kept.",
+    "clear_warning_delete": "Tap the button again within 5 seconds to clear saved questions, plans, checklists and ticks, and permanently delete your personal emergency card.",
+    "cleared_kept": " Your personal emergency card was kept.",
+    "cleared_deleted": " Your personal emergency card was deleted.",
+    "cleared_failed": "Your saved questions, plans, checklists and ticks were cleared, but your personal emergency card could not be deleted. Open the card and try to delete it again.",
+    "open": "Open personal emergency card"
   }
 }

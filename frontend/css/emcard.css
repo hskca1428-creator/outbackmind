@@ -1,0 +1,97 @@
+/* Personal emergency card. Shared form styles come from towing.css and solar.css. */
+#view-emcard [hidden] { display: none !important; }
+#view-emcard .wrap { max-width: 860px; overflow-wrap: anywhere; }
+.emc-intro { color: var(--muted); line-height: 1.55; margin: 0 0 16px; }
+.emc-privacy {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 0 0 20px;
+}
+.emc-privacy h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.emc-privacy p { margin: 0; color: var(--muted); line-height: 1.5; font-size: 0.95rem; }
+.emc-privacy p + p { margin-top: 8px; }
+.emc-read-hint { color: var(--muted); line-height: 1.5; margin: 0 0 16px; }
+.emc-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 0 0 16px;
+}
+.emc-entry { margin: -8px 0 10px; }
+#emcEntryLink {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid #64748b;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--accent-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.emc-card h2 { margin: 0 0 10px; font-size: 1.25rem; line-height: 1.3; }
+.emc-card dl { margin: 0; }
+.emc-row { padding: 10px 0; border-top: 1px solid var(--border); }
+.emc-row:last-child { padding-bottom: 0; }
+.emc-row dt { color: var(--muted-2); font-size: 0.9rem; font-weight: 700; margin-bottom: 3px; }
+.emc-row dd { margin: 0; color: var(--text); font-size: 1.1rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.emc-allergy { border-left: 3px solid var(--accent-2); padding-left: 12px; }
+.emc-confirm { border: 2px solid #f87171; }
+#view-emcard fieldset, #view-emcard .tow-field, #view-emcard .sol-details { min-width: 0; }
+.emc-person { margin-top: 12px; padding-bottom: 16px; }
+#view-emcard .emc-person legend { font-size: 1.1rem; font-weight: 700; }
+.emc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 16px; }
+#view-emcard input, #view-emcard textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid #64748b;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 16px;
+}
+#view-emcard textarea { resize: vertical; }
+#view-emcard .emc-group { max-width: 32rem; margin-bottom: 20px; }
+#view-emcard summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600; color: var(--text); }
+#view-emcard .emc-details { margin-bottom: 16px; }
+#view-emcard button, .emc-confirm + * { min-height: 44px; white-space: normal; }
+#view-emcard a:not(.back-link), .emc-setting-link { color: var(--accent-2); text-decoration: underline; }
+.emc-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 24px 0 12px; }
+.emc-links a, .emc-sources a, .emc-setting-link { display: inline-flex; align-items: center; min-height: 44px; }
+.emc-sources { padding-left: 1.2rem; }
+#view-emcard [aria-invalid="true"] { border-color: #f87171; outline: 2px solid #f87171; outline-offset: 1px; }
+.emc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.emc-check { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 0; cursor: pointer; font-weight: 600; }
+#view-settings .emc-check input { width: 22px; height: 22px; flex: 0 0 22px; margin: 0; accent-color: var(--accent-2); }
+.emc-setting-warning { color: var(--muted); line-height: 1.5; margin-top: 0; }
+#emcRestoreConflict:not(:empty) { border: 1px solid var(--accent); border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
+#emcRestoreConflict button { min-height: 44px; white-space: normal; }
+@media (min-width: 720px) {
+  .emc-grid { grid-template-columns: 1fr 1fr; }
+  .emc-grid .emc-wide { grid-column: 1 / -1; }
+  .emc-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 16px; }
+  .emc-row dt { margin-bottom: 0; padding-top: 2px; }
+}
+@media (forced-colors: active) {
+  .emc-card, .emc-privacy, #emcEntryLink { border: 2px solid CanvasText; }
+}
+@media print {
+  .emc-entry { display: none !important; }
+  #printArea[data-private] p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 4pt; }
+  #printArea[data-private] h2 { margin: 10pt 0 4pt; }
+  #printArea[data-private] .print-foot { margin-top: 10pt; }
+  #printArea[data-private] h2 { break-after: avoid; page-break-after: avoid; }
+}
