@@ -282,8 +282,9 @@
       var nt = (d.towing_setups || []).length, ns = (d.solar_setups || []).length;
       var nsup = (d.supplies_setups || []).length;
       var nfuel = (d.fuel_setups || []).length;
-      var n = d.history.length + d.plans.length + d.checklists.length + nt + ns + nsup + nfuel;
-      setStatus("Backup file created with " + d.history.length + " questions, " + d.plans.length + " plans and " + d.checklists.length + " checklists" + (nt || ns ? S.calculatorText("exported", { towing: nt, solar: ns }) : ".") + (nsup ? S.calculatorText("exported_supplies", { count: nsup }) : "") + (nfuel ? S.calculatorText("exported_fuel", { count: nfuel }) : ""));
+      var nw = (d.weighbridge_history || []).length;
+      var n = d.history.length + d.plans.length + d.checklists.length + nt + ns + nsup + nfuel + nw;
+      setStatus("Backup file created with " + d.history.length + " questions, " + d.plans.length + " plans and " + d.checklists.length + " checklists" + (nt || ns ? S.calculatorText("exported", { towing: nt, solar: ns }) : ".") + (nsup ? S.calculatorText("exported_supplies", { count: nsup }) : "") + (nfuel ? S.calculatorText("exported_fuel", { count: nfuel }) : "") + (nw ? S.calculatorText("exported_weigh", { count: nw }) : ""));
       var included = !!d.emergency_card;
       var m = document.getElementById("importMsg"); if (m) m.textContent = "Backup file created (" + (n + (included ? 1 : 0)) + " saved items). Keep it somewhere private." + (included ? cfg.emergency_card.backup_added : "");
     }).catch(function () {
@@ -301,6 +302,8 @@
       var calcMsg = (a.towing || a.solar) ? S.calculatorText("restored", { towing: a.towing || 0, solar: a.solar || 0 }) : "";
       if (a.fuel) calcMsg += S.calculatorText("restored_fuel", { count: a.fuel });
       if (a.supplies) calcMsg += S.calculatorText("restored_supplies", { count: a.supplies });
+      if (a.weigh) calcMsg += S.calculatorText("restored_weigh", { count: a.weigh });
+      if (r.weighbridge_skipped) calcMsg += S.calculatorText("skipped_weigh", { count: r.weighbridge_skipped });
       if (r.calculator_skipped) calcMsg += S.calculatorText("skipped", { count: r.calculator_skipped });
       var E = cfg.emergency_card;
       var conflict = document.getElementById("emcRestoreConflict");

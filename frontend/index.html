@@ -366,6 +366,7 @@
   <link rel="stylesheet" href="/css/fuel.css" />
   <link rel="stylesheet" href="/css/emcard.css" />
   <link rel="stylesheet" href="/css/emmsg.css" />
+  <link rel="stylesheet" href="/css/weigh.css" />
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
@@ -589,6 +590,9 @@
       <h2 id="towCaveatTitle">This is a guide only</h2>
       <p id="towCaveatText">This is a guide only. The result is a guide, not a certificate, and not legal or engineering advice. Check the figures on your vehicle and van plates, the compliance plate and the owner's manuals. Weigh the packed vehicle and van at a weighbridge, or with a calibrated mobile service, before you rely on the numbers. Rules vary by state and territory. Manufacturer ratings, a lower towbar or coupling rating, and tyre ratings all apply: the lowest relevant figure is the one that counts. Figures and quotations from government sources on this screen were last reviewed on 11 December 2026, Australia/Sydney time, and can change.</p>
     </aside>
+    <!-- weigh-entry:start -->
+<div class="wh-entry" id="weighEntry"><a href="#weigh" id="weighEntryLink">Weighbridge history</a><span>Save measured readings, compare weigh-ins and print a report.</span></div>
+<!-- weigh-entry:end -->
     <form id="towForm" class="tow-form" action="#" method="get">
       <fieldset>
         <legend id="towSecSetup">This setup</legend>
@@ -729,6 +733,9 @@
     <div id="towResults" hidden></div>
     <h2 id="towSecPayload">Payload remaining</h2>
     <div id="towPayload" hidden></div>
+    <!-- weigh-results:start -->
+<div class="wh-entry" id="weighResultsEntry"><a href="#weigh" id="weighResultsLink">Weighbridge history</a><span>Save measured readings, compare weigh-ins and print a report.</span></div>
+<!-- weigh-results:end -->
     <aside class="tow-caveat" id="towCaveatFoot" role="note">
       <h2 id="towCaveatTitle2">This is a guide only</h2>
       <p id="towCaveatText2">This is a guide only. The result is a guide, not a certificate, and not legal or engineering advice. Check the figures on your vehicle and van plates, the compliance plate and the owner's manuals. Weigh the packed vehicle and van at a weighbridge, or with a calibrated mobile service, before you rely on the numbers. Rules vary by state and territory. Manufacturer ratings, a lower towbar or coupling rating, and tyre ratings all apply: the lowest relevant figure is the one that counts. Figures and quotations from government sources on this screen were last reviewed on 11 December 2026, Australia/Sydney time, and can change.</p>
@@ -936,6 +943,19 @@
   </div>
 </section>
 <!-- emmsg:end -->
+<!-- weigh:start -->
+<section id="view-weigh" class="guides-view weigh-view" aria-labelledby="weighTitle" data-load-failed="Weighbridge history could not load. You can go back to Towing." hidden>
+  <div class="wrap">
+    <a class="back-link" href="#towing" id="backTowingWeigh">Back to Towing</a>
+    <h1 id="weighTitle" tabindex="-1">Weighbridge history</h1>
+    <p class="wh-intro">Keep a dated history of your weigh-ins. After loading, weigh the rig, make changes and weigh it again, then compare the records.</p>
+    <aside class="wh-caveat" role="note"><p>This is a guide only. This is your personal weighbridge record. It is not an official weighbridge certificate.</p></aside>
+    <p class="wh-hint">Records stay in this browser on this device. Download a backup from Saved to keep a copy.</p>
+    <div id="whMessage" class="wh-message" role="status" aria-live="polite" tabindex="-1" hidden></div>
+    <div id="weighContent"><div class="wh-card"><p class="wh-hint">Only readings in the Weighbridge section of Towing are saved, together with the limits entered there. Tare weights and estimated trip loads are not saved or used.</p><p>Loading weighbridge history...</p></div></div>
+  </div>
+</section>
+<!-- weigh:end -->
 <section id="view-emergency" class="emergency-view" aria-labelledby="emergencyTitle" hidden>
   <div class="wrap">
     <a class="back-link" href="#" id="backHome"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Back to NomadMate</a>
@@ -1027,6 +1047,7 @@
 <script src="/js/search.js"></script>
 <script src="/js/guides.js"></script>
 <script src="/js/emcard-data.js"></script>
+<script src="/js/weigh-data.js"></script>
 <script src="/js/store.js"></script>
 <script src="/js/print.js"></script>
 <script src="/js/checklists.js"></script>
@@ -1045,6 +1066,7 @@
 <script src="/js/fuel-ui.js"></script>
 <script src="/js/emcard-ui.js"></script>
 <script src="/js/emmsg-ui.js"></script>
+<script src="/js/weigh-ui.js"></script>
 <script src="/js/app.js"></script>
 </body>
 </html>

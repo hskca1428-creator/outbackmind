@@ -298,6 +298,9 @@
     restored: " Added {towing} towing setup(s) and {solar} solar setup(s).",
     restored_suffix: "restored",
     exported: ", plus {towing} towing setup(s) and {solar} solar setup(s).",
+    restored_weigh: " Added {count} weigh-in(s).",
+    exported_weigh: " Added {count} weigh-in(s) to the backup.",
+    skipped_weigh: " {count} weigh-in(s) could not be restored because of storage limits or an unavailable device storage.",
     skipped: " {count} calculator setup(s) could not be restored because of storage limits or an unavailable device storage."
   };
   function setCalculatorMessages(m) {
@@ -420,6 +423,15 @@
         if (list.length) data[CALC[type].field] = list;
       } catch (e) { /* Other saved data can still be backed up if this calculator's storage is unavailable. */ }
     });
+    if (window.OMWeigh) {
+      var weigh = window.OMWeigh.load();
+      if (!weigh.ok) throw new Error("weighbridge history unavailable");
+      if (weigh.records.length) data.weighbridge_history = weigh.records;
+    } else {
+      var savedWeigh = null;
+      try { savedWeigh = localStorage.getItem("om_weigh_history_v1"); } catch (e) { /* Device storage unavailable. */ }
+      if (savedWeigh) throw new Error("weighbridge history unavailable");
+    }
     return data;
   }
   function calcContent(type, x) {
@@ -573,6 +585,19 @@
       out[field] = cleaned;
     });
     if (calcError) return { error: calcError };
+    if (ownKey(obj, "weighbridge_history")) {
+      var wh = obj.weighbridge_history, cleanWh = [];
+      if (!window.OMWeigh || !Array.isArray(wh) || wh.length > window.OMWeigh.maxRecords)
+        return { error: "The backup contains invalid or unavailable weighbridge history, so nothing was restored." };
+      var whIds = Object.create(null);
+      for (var wi = 0; wi < wh.length; wi++) {
+        var wc = window.OMWeigh.clean(wh[wi]);
+        if (!wc || whIds[wc.id]) return { error: "The backup contains invalid weighbridge history, so nothing was restored." };
+        whIds[wc.id] = true;
+        cleanWh.push(wc);
+      }
+      out.weighbridge_history = cleanWh;
+    }
     if (ownKey(obj, "emergency_card")) {
       var card = window.OMEmcard ? window.OMEmcard.clean(obj.emergency_card) : null;
       if (!card) return { error: "The backup contains an invalid personal emergency card, so nothing was restored." };
@@ -613,7 +638,13 @@
       }).then(function () {
         var skipped = { count: 0 };
         restoreCalc(d, added, skipped);
-        var result = { ok: true, added: added, client_id: d.client_id, calculator_skipped: skipped.count };
+        var weighSkipped = 0;
+        if (d.weighbridge_history) {
+          var weighRestore = window.OMWeigh ? window.OMWeigh.restore(d.weighbridge_history) : { added: 0, skipped: d.weighbridge_history.length };
+          added.weigh = weighRestore.added;
+          weighSkipped = weighRestore.skipped;
+        }
+        var result = { ok: true, added: added, client_id: d.client_id, calculator_skipped: skipped.count, weighbridge_skipped: weighSkipped };
         if (d.emergency_card) {
           result.emergency_card = window.OMEmcard ? window.OMEmcard.restore(d.emergency_card) : "failed";
         }

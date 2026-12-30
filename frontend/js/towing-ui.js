@@ -329,6 +329,35 @@
     if ($("towName")) $("towName").focus();
   }
 
+  // Optional interface for the on-device weighbridge history. Does not change saved setups.
+  window.OMTowingUI = {
+    ready: function () { return !!cfg && cfg.enabled !== false; },
+    read: function () {
+      var v = formValues();
+      v.__bad_input = DFields().some(function (id) {
+        var el = $(fieldElId(id));
+        return !!(el && el.validity && el.validity.badInput);
+      });
+      v.__config = cfg;
+      return v;
+    },
+    setups: function () { return readSetups().map(function (s) { return s.name || ""; }); },
+    load: function (data, message) {
+      if (!cfg || cfg.enabled === false) return false;
+      fillForm(data);
+      if ($("towSetupSelect")) $("towSetupSelect").value = "";
+      if (!window.OMTowing) return false;
+      renderResults(window.OMTowing.calculate(formValues(), cfg));
+      var m = $("towFormMsg");
+      if (m) { m.hidden = false; m.textContent = message || ""; }
+      return true;
+    }
+  };
+  function DFields() {
+    return ["veh_gvm", "veh_gcm", "veh_tow_cap", "veh_tbm_limit", "veh_towbar", "van_atm", "van_gtm",
+      "wb_veh_unhitched", "wb_veh_hitched", "wb_van_unhitched", "wb_van_hitched", "wb_tbm", "wb_combo"];
+  }
+
   function wire() {
     if ($("towWorkOut")) $("towWorkOut").addEventListener("click", function (e) { e.preventDefault(); workOut(); });
     if ($("towSave")) $("towSave").addEventListener("click", function (e) { e.preventDefault(); saveSetup(); });
@@ -356,6 +385,7 @@
     wire();
     if (location.hash === "#towing") show();
   });
+  cfgReady.then(function () { document.dispatchEvent(new CustomEvent("om:towing-ready")); });
   document.addEventListener("om:towing-shown", function () {
     cfgReady.then(show);
   });

@@ -4,7 +4,7 @@
   "saved_here": "Saved on this device means stored inside this browser on this phone. Nothing here is sent anywhere by the Saved screen.",
   "privacy": "Questions you ask online and trip plans you make are also stored on the NomadMate server under an anonymous ID (a random code, not your name), so you can see them again. Checklists made by the generator are kept only on this device, because the server does not keep them. Ticks on the built-in checklists stay on this device only.",
   "memory_mode": "This browser is not letting NomadMate save data (private browsing can do this). Everything still works, but your ticks, saved questions and plans will be lost when you close the page. Use Back up now to keep a copy.",
-  "backup": "A backup is a file with your saved questions, plans, checklists, ticks, Towing setups, Solar and 12 V setups, water, gas and food setups, fuel range setups and the anonymous ID that links to your history on the server. Keep it private. If your phone clears this app's data, import the file to get it all back.",
+  "backup": "A backup is a file with your saved questions, plans, checklists, ticks, Towing setups, weighbridge history, Solar and 12 V setups, water, gas and food setups, fuel range setups and the anonymous ID that links to your history on the server. Keep it private. If your phone clears this app's data, import the file to get it all back.",
   "clear": "This removes your saved questions, plans, checklists and ticks from this device. It does not remove the guides, the Emergency screen or the offline pack, and it does not delete anything on the server. Your anonymous ID is kept.",
   "ios_eviction": {
     "title": "iPhone and iPad: saved data can be deleted",
@@ -29,7 +29,10 @@
     "exported_supplies": " Added {count} supplies setup(s) to the backup.",
     "fuel": "fuel",
     "restored_fuel": " Added {count} fuel setup(s).",
-    "exported_fuel": " Added {count} fuel setup(s) to the backup."
+    "exported_fuel": " Added {count} fuel setup(s) to the backup.",
+    "restored_weigh": " Added {count} weigh-in(s).",
+    "exported_weigh": " Added {count} weigh-in(s) to the backup.",
+    "skipped_weigh": " {count} weigh-in(s) could not be restored because of storage limits or an unavailable device storage."
   },
   "emergency_card": {
     "backup_info": "Your personal emergency card is left out of backups unless you tick the box below.",

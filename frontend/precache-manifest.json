@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "e96e3587cd97",
-  "built_at": "2026-12-29T22:05:03Z",
+  "version": "2d97140a4e65",
+  "built_at": "2026-12-29T22:44:50Z",
   "content_reviewed_from": "2026-11-18",
   "content_reviewed_to": "2026-12-29",
   "draft_items": [],
@@ -67,6 +67,12 @@
       "size": 18622
     },
     {
+      "url": "/config/weigh.json",
+      "path": "config/weigh.json",
+      "hash": "a43d2288122eb10f",
+      "size": 7609
+    },
+    {
       "url": "/css/emcard.css",
       "path": "css/emcard.css",
       "hash": "4d17e552b8c185fe",
@@ -87,8 +93,8 @@
     {
       "url": "/css/offline.css",
       "path": "css/offline.css",
-      "hash": "0229d7c2cac23943",
-      "size": 41645
+      "hash": "854e0469dadda266",
+      "size": 41708
     },
     {
       "url": "/css/solar.css",
@@ -107,6 +113,12 @@
       "path": "css/towing.css",
       "hash": "c5181e2002f0f93b",
       "size": 4036
+    },
+    {
+      "url": "/css/weigh.css",
+      "path": "css/weigh.css",
+      "hash": "4c6e8302960493b5",
+      "size": 5800
     },
     {
       "url": "/data/checklists.json",
@@ -129,8 +141,8 @@
     {
       "url": "/data/settings.json",
       "path": "data/settings.json",
-      "hash": "dd0d6f26c0f01783",
-      "size": 5497
+      "hash": "eb3c61dd206c9cea",
+      "size": 5765
     },
     {
       "url": "/data/synonyms.json",
@@ -189,14 +201,14 @@
     {
       "url": "/",
       "path": "index.html",
-      "hash": "0d395e05a0041d9c",
-      "size": 124422
+      "hash": "71ed6fb8e259d4b8",
+      "size": 126264
     },
     {
       "url": "/index.html",
       "path": "index.html",
-      "hash": "0d395e05a0041d9c",
-      "size": 124422
+      "hash": "71ed6fb8e259d4b8",
+      "size": 126264
     },
     {
       "url": "/js/app.js",
@@ -207,8 +219,8 @@
     {
       "url": "/js/boot.js",
       "path": "js/boot.js",
-      "hash": "735108cbcf502a40",
-      "size": 1577
+      "hash": "bba02abd09434730",
+      "size": 1615
     },
     {
       "url": "/js/checklists.js",
@@ -267,8 +279,8 @@
     {
       "url": "/js/home.js",
       "path": "js/home.js",
-      "hash": "4847f630c29e76e0",
-      "size": 9072
+      "hash": "8fe876ba84475462",
+      "size": 9096
     },
     {
       "url": "/js/offline-page.js",
@@ -279,8 +291,8 @@
     {
       "url": "/js/offline.js",
       "path": "js/offline.js",
-      "hash": "b9fb178c080b8a99",
-      "size": 18405
+      "hash": "8c7665e43fcdc3b3",
+      "size": 18657
     },
     {
       "url": "/js/print.js",
@@ -309,8 +321,8 @@
     {
       "url": "/js/settings.js",
       "path": "js/settings.js",
-      "hash": "a529968afa142262",
-      "size": 23147
+      "hash": "9ebf0e5c098cd87a",
+      "size": 23468
     },
     {
       "url": "/js/solar-calc.js",
@@ -327,8 +339,8 @@
     {
       "url": "/js/store.js",
       "path": "js/store.js",
-      "hash": "fc530ba54935b86c",
-      "size": 36065
+      "hash": "7759a35bc7878237",
+      "size": 37791
     },
     {
       "url": "/js/supplies-calc.js",
@@ -351,8 +363,20 @@
     {
       "url": "/js/towing-ui.js",
       "path": "js/towing-ui.js",
-      "hash": "eaf8d24bb802db5a",
-      "size": 14113
+      "hash": "4fee51fb0607877c",
+      "size": 15391
+    },
+    {
+      "url": "/js/weigh-data.js",
+      "path": "js/weigh-data.js",
+      "hash": "82eac32bcb7ce3e4",
+      "size": 12662
+    },
+    {
+      "url": "/js/weigh-ui.js",
+      "path": "js/weigh-ui.js",
+      "hash": "e81d13483da67ea1",
+      "size": 29399
     },
     {
       "url": "/manifest.webmanifest",
