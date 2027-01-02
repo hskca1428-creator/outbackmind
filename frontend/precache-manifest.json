@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "2d97140a4e65",
-  "built_at": "2026-12-29T22:44:50Z",
+  "version": "3e9e850ccac5",
+  "built_at": "2027-01-02T11:52:55Z",
   "content_reviewed_from": "2026-11-18",
-  "content_reviewed_to": "2026-12-29",
+  "content_reviewed_to": "2027-01-02",
   "draft_items": [],
   "files": [
     {
@@ -111,8 +111,8 @@
     {
       "url": "/css/towing.css",
       "path": "css/towing.css",
-      "hash": "c5181e2002f0f93b",
-      "size": 4036
+      "hash": "8e5ecd325073f27c",
+      "size": 4951
     },
     {
       "url": "/css/weigh.css",
@@ -135,8 +135,8 @@
     {
       "url": "/data/knowledge.json",
       "path": "data/knowledge.json",
-      "hash": "19e697be0e66f732",
-      "size": 148300
+      "hash": "9dac3a6b5c742058",
+      "size": 188002
     },
     {
       "url": "/data/settings.json",
@@ -201,14 +201,14 @@
     {
       "url": "/",
       "path": "index.html",
-      "hash": "71ed6fb8e259d4b8",
-      "size": 126264
+      "hash": "71c3160286c8d1aa",
+      "size": 127445
     },
     {
       "url": "/index.html",
       "path": "index.html",
-      "hash": "71ed6fb8e259d4b8",
-      "size": 126264
+      "hash": "71c3160286c8d1aa",
+      "size": 127445
     },
     {
       "url": "/js/app.js",

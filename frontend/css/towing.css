@@ -86,3 +86,24 @@ html[data-boot="towing"] #view-towing { display: block !important; }
 #towSourcesList { margin: 0; padding-left: 1.2rem; color: var(--muted); line-height: 1.55; }
 #towSourcesList li { margin: 0 0 8px; }
 #towSourcesList a { color: var(--accent-2); }
+
+/* Towing rules by state or territory, on the Towing screen. */
+.tow-rules {
+  margin: 0 0 18px; padding: 12px 14px 8px;
+  border: 1px solid #64748b; border-radius: 10px; background: var(--panel);
+}
+.tow-rules h2 { font-size: 1.15rem; margin: 0 0 6px; line-height: 1.3; }
+.tow-rules p { margin: 0 0 8px; line-height: 1.45; }
+.tow-rules-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+}
+.tow-rules-list a, .tow-rules-all a {
+  display: flex; align-items: center; min-height: 44px;
+  padding: 6px 10px; box-sizing: border-box;
+  border: 1px solid #64748b; border-radius: 8px;
+  color: var(--accent-2); font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+}
+.tow-rules-all { margin: 8px 0 4px; }
+.tow-rules-all a { display: inline-flex; }
+@media (max-width: 340px) { .tow-rules-list { grid-template-columns: 1fr; } }
